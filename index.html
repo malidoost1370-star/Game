@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>رنگ‌آمیزی و بازی کاشی‌کاری ایرانی</title>
+<title>رنگ‌آمیزی و بازی کاشی‌کاری با تلاوت قرآن</title>
 <style>
   * {
     box-sizing: border-box;
@@ -66,7 +66,7 @@
     display: flex;
   }
 
-  /* ================= بخش رنگ‌آمیزی (قبلی) ================= */
+  /* ================= بخش رنگ‌آمیزی ================= */
   #coloringApp {
     background: linear-gradient(135deg, #fdf2f8 0%, #ecfeff 100%);
     color: #1e293b;
@@ -273,7 +273,7 @@
   .btn-clear { background: #fee2e2; color: #b91c1c; }
   .btn-sound { background: #e0f2fe; color: #0369a1; }
 
-  /* ================= بخش بازی پسر ۱۱ ساله (کاشی‌کاری) ================= */
+  /* ================= بخش بازی پسر ۱۱ ساله ================= */
   #gameApp {
     padding-top: 10px;
   }
@@ -314,7 +314,7 @@
   .game-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(2, 6, 23, 0.82);
+    background: rgba(2, 6, 23, 0.85);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -354,6 +354,97 @@
     color: #94a3b8;
     text-align: center;
     padding: 0 10px;
+  }
+
+  /* ================= بخش تلاوت و بازگشت به بازی ================= */
+  #recitationPanel {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.96);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    z-index: 30;
+    text-align: center;
+    overflow-y: auto;
+  }
+  #recitationPanel.active { display: flex; }
+  #recitationPanel h2 {
+    margin: 0;
+    font-size: 21px;
+    color: #fde047;
+  }
+  #recitationPanel .verse-arabic {
+    font-size: 22px;
+    line-height: 1.9;
+    color: #ffffff;
+    direction: rtl;
+    font-family: 'Traditional Arabic', 'Amiri', 'Tahoma', serif;
+    background: rgba(15, 23, 42, 0.7);
+    padding: 14px 18px;
+    border-radius: 16px;
+    border: 2px solid #14b8a6;
+    max-width: 100%;
+  }
+  #recitationPanel .verse-translation {
+    font-size: 14px;
+    color: #94a3b8;
+    line-height: 1.7;
+  }
+  .recitation-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .recite-btn {
+    padding: 10px 20px;
+    border-radius: 14px;
+    border: none;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .btn-listen { background: #0ea5e9; color: white; }
+  .btn-mic { background: #ef4444; color: white; }
+  .btn-mic.recording { background: #b91c1c; animation: pulse 1s infinite; }
+  .btn-skip { background: #475569; color: #e2e8f0; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); }
+    70% { box-shadow: 0 0 0 14px rgba(239,68,68,0); }
+    100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+  }
+
+  .mic-status {
+    font-size: 15px;
+    color: #5eead4;
+    min-height: 22px;
+  }
+  .feedback-box {
+    font-size: 16px;
+    font-weight: bold;
+    min-height: 26px;
+    padding: 6px 14px;
+    border-radius: 12px;
+  }
+  .feedback-success { background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid #22c55e; }
+  .feedback-fail { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid #ef4444; }
+
+  .mic-wave {
+    width: 100%;
+    max-width: 320px;
+    height: 48px;
+    background: rgba(15, 23, 42, 0.8);
+    border-radius: 12px;
+    border: 1px solid #334155;
+  }
+
+  .quran-progress {
+    font-size: 13px;
+    color: #94a3b8;
   }
 </style>
 </head>
@@ -412,23 +503,41 @@
   </div>
 </section>
 
-<!-- ==================== ۲) بازی کاشی‌کاری برای پسر ۱۱ ساله ==================== -->
+<!-- ==================== ۲) بازی کاشی‌کاری ==================== -->
 <section id="gameApp" class="app-section">
   <div class="game-hud">
     <div class="hud-item">امتیاز: <span id="scoreVal">0</span></div>
     <div class="hud-item">مرحله: <span id="levelVal">1</span></div>
-    <div class="hud-item">جان: <span id="livesVal">❤️❤️❤️</span></div>
+    <div class="hud-item">جان: <span id="livesVal">❤️❤️</span></div>
   </div>
 
   <div class="game-wrapper">
     <canvas id="gameCanvas" width="600" height="420"></canvas>
+
+    <!-- اورلی شروع/پایان -->
     <div class="game-overlay" id="gameOverlay">
       <h2 id="overlayTitle">🕌 شکستن کاشی‌های گنبد</h2>
       <p id="overlayDesc">
-        با ماوس، لمس صفحه یا کلیدهای چپ و راست، سپر طلایی را حرکت بده و توپ را به سمت کاشی‌های فیروزه‌ای و طلایی بفرست.<br>
-        همه کاشی‌ها را بشکن تا مرحله بعد بروی!
+        با ماوس، لمس صفحه یا کلیدهای چپ و راست، سپر طلایی را حرکت بده و توپ را به سمت کاشی‌ها بفرست.<br>
+        اگر جانت تمام شد، با تلاوت درست سوره حشر دوباره جان می‌گیری!
       </p>
       <button class="play-btn" id="startBtn" onclick="startGame()">شروع بازی 🚀</button>
+    </div>
+
+    <!-- پنل تلاوت برای بازیابی جان -->
+    <div id="recitationPanel">
+      <h2>📖 برای گرفتن جان جدید، این آیه را روان بخوان</h2>
+      <div class="quran-progress" id="quranProgress"></div>
+      <div class="verse-arabic" id="verseArabic"></div>
+      <div class="verse-translation" id="verseTranslation"></div>
+      <canvas class="mic-wave" id="micWave" width="320" height="48"></canvas>
+      <div class="recitation-actions">
+        <button class="recite-btn btn-listen" onclick="playVerseAudio()">🔊 گوش دادن</button>
+        <button class="recite-btn btn-mic" id="micBtn" onclick="toggleMic()">🎤 شروع خواندن</button>
+        <button class="recite-btn btn-skip" onclick="nextVerse()">⏭️ آیه بعدی</button>
+      </div>
+      <div class="mic-status" id="micStatus">برای شروع، روی دکمه میکروفون بزنید</div>
+      <div class="feedback-box" id="feedbackBox"></div>
     </div>
   </div>
   <div class="game-hint">
@@ -438,7 +547,7 @@
 
 <script>
 // ==========================================================
-// ۱) منطق بخش رنگ‌آمیزی (حفظ شده)
+// ۱) منطق بخش رنگ‌آمیزی
 // ==========================================================
 const COLORS = [
   { hex: '#f472b6', name: 'صورتی' },
@@ -659,8 +768,38 @@ function setPaintMode(m) {
 }
 
 // ==========================================================
-// ۲) بازی کاشی‌کاری ایرانی برای پسر ۱۱ ساله (Breakout)
+// ۲) بازی کاشی‌کاری + سیستم تلاوت سوره حشر
 // ==========================================================
+
+// --- داده‌های سوره حشر (آیات کوتاه و مناسب برای تمرین) ---
+const SURAH_HASHR_VERSES = [
+  {
+    number: 1,
+    arabic: "سَبَّحَ لِلَّهِ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۖ وَهُوَ الْعَزِيزُ الْحَكِيمُ",
+    translation: "آنچه در آسمان‌ها و زمین است، خدا را تسبیح می‌گویند؛ و او عزیز و حکیم است.",
+    audioUrl: "https://quranapi.pages.dev/api/audio/59/1.json"
+  },
+  {
+    number: 2,
+    arabic: "هُوَ الَّذِي أَخْرَجَ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ مِن دِيَارِهِمْ لِأَوَّلِ الْحَشْرِ",
+    translation: "او کسانی از اهل کتاب را که کافر شدند، در نخستین گردآوری از دیارشان بیرون راند.",
+    audioUrl: "https://quranapi.pages.dev/api/audio/59/2.json"
+  },
+  {
+    number: 3,
+    arabic: "وَلَوْلَا أَن كَتَبَ اللَّهُ عَلَيْهِمُ الْجَلَاءَ لَعَذَّبَهُمْ فِي الدُّنْيَا ۖ وَلَهُمْ فِي الْآخِرَةِ عَذَابُ النَّارِ",
+    translation: "و اگر خدا آوارگی را بر آنان مقرر نکرده بود، قطعاً آن‌ها را در دنیا عذاب می‌کرد.",
+    audioUrl: "https://quranapi.pages.dev/api/audio/59/3.json"
+  },
+  {
+    number: 4,
+    arabic: "ذَٰلِكَ بِأَنَّهُمْ شَاقُّوا اللَّهَ وَرَسُولَهُ ۖ وَمَن يُشَاقِّ اللَّهَ فَإِنَّ اللَّهَ شَدِيدُ الْعِقَابِ",
+    translation: "این به خاطر آن است که آن‌ها با خدا و رسولش دشمنی کردند.",
+    audioUrl: "https://quranapi.pages.dev/api/audio/59/4.json"
+  }
+];
+
+// --- عناصر بازی ---
 const gCanvas = document.getElementById('gameCanvas');
 const gCtx = gCanvas.getContext('2d');
 const overlay = document.getElementById('gameOverlay');
@@ -670,24 +809,34 @@ const scoreVal = document.getElementById('scoreVal');
 const levelVal = document.getElementById('levelVal');
 const livesVal = document.getElementById('livesVal');
 
+const recitationPanel = document.getElementById('recitationPanel');
+const verseArabicEl = document.getElementById('verseArabic');
+const verseTranslationEl = document.getElementById('verseTranslation');
+const quranProgressEl = document.getElementById('quranProgress');
+const micStatusEl = document.getElementById('micStatus');
+const feedbackBox = document.getElementById('feedbackBox');
+const micBtn = document.getElementById('micBtn');
+const micWave = document.getElementById('micWave');
+const micWaveCtx = micWave.getContext('2d');
+
 const TILE_COLORS = [
-  '#0d9488', // فیروزه‌ای
-  '#fbbf24', // طلایی
-  '#2563eb', // لاجوردی
-  '#10b981', // زمردی
-  '#f43f5e', // یاقوتی
-  '#a855f7'  // بنفش
+  '#0d9488', '#fbbf24', '#2563eb', '#10b981', '#f43f5e', '#a855f7'
 ];
 
 let gameRunning = false;
 let score = 0;
 let level = 1;
-let lives = 3;
+let lives = 2; // شروع با ۲ جان طبق درخواست
+let isRecitationMode = false;
+let currentVerseIndex = 0;
 
 let paddle = { x: 230, y: 392, w: 110, h: 14, speed: 8 };
 let ball = { x: 300, y: 350, dx: 4.2, dy: -4.2, r: 8 };
 let bricks = [];
 let keys = { left: false, right: false };
+
+// --- صدا و تلاوت ---
+let verseAudioPlayer = null;
 
 function generateLevel(lvl) {
   bricks = [];
@@ -700,7 +849,6 @@ function generateLevel(lvl) {
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      // الگوی قوس‌دار شبیه کاشی‌کاری ایرانی در ردیف بالا
       if (lvl === 1 && r === 0 && (c === 0 || c === cols - 1)) continue;
       bricks.push({
         x: pad + c * (bw + pad),
@@ -728,11 +876,13 @@ function resetBallAndPaddle() {
 function startGame() {
   score = 0;
   level = 1;
-  lives = 3;
+  lives = 2;
   updateHUD();
   generateLevel(level);
   resetBallAndPaddle();
   overlay.classList.add('hidden');
+  recitationPanel.classList.remove('active');
+  isRecitationMode = false;
   gameRunning = true;
   playTone(600, 0.15);
 }
@@ -743,15 +893,14 @@ function updateHUD() {
   livesVal.innerText = '❤️'.repeat(Math.max(lives, 0)) || '💔';
 }
 
+// --- رسم بازی ---
 function drawGame() {
-  // پس‌زمینه شب و طرح گنبد
   const grad = gCtx.createLinearGradient(0, 0, 0, gCanvas.height);
   grad.addColorStop(0, '#020617');
   grad.addColorStop(1, '#0f172a');
   gCtx.fillStyle = grad;
   gCtx.fillRect(0, 0, gCanvas.width, gCanvas.height);
 
-  // نقش و نگار پس‌زمینه (گنبد محو)
   gCtx.save();
   gCtx.globalAlpha = 0.12;
   gCtx.fillStyle = '#fbbf24';
@@ -760,7 +909,6 @@ function drawGame() {
   gCtx.fill();
   gCtx.restore();
 
-  // کشیدن کاشی‌ها
   bricks.forEach(b => {
     if (!b.alive) return;
     gCtx.fillStyle = b.color;
@@ -778,7 +926,6 @@ function drawGame() {
     }
   });
 
-  // کشیدن سپر طلایی
   const pGrad = gCtx.createLinearGradient(paddle.x, paddle.y, paddle.x + paddle.w, paddle.y);
   pGrad.addColorStop(0, '#f59e0b');
   pGrad.addColorStop(0.5, '#fde047');
@@ -791,7 +938,6 @@ function drawGame() {
   gCtx.lineWidth = 1.5;
   gCtx.stroke();
 
-  // کشیدن توپ نورانی
   gCtx.beginPath();
   gCtx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
   gCtx.fillStyle = '#ffffff';
@@ -802,23 +948,19 @@ function drawGame() {
 }
 
 function updateGame() {
-  if (!gameRunning) return;
+  if (!gameRunning || isRecitationMode) return;
 
-  // حرکت سپر با کلید
   if (keys.left) paddle.x -= paddle.speed;
   if (keys.right) paddle.x += paddle.speed;
   paddle.x = Math.max(0, Math.min(gCanvas.width - paddle.w, paddle.x));
 
-  // حرکت توپ
   ball.x += ball.dx;
   ball.y += ball.dy;
 
-  // برخورد با دیواره‌ها
   if (ball.x - ball.r < 0) { ball.x = ball.r; ball.dx *= -1; playTone(400, 0.05); }
   if (ball.x + ball.r > gCanvas.width) { ball.x = gCanvas.width - ball.r; ball.dx *= -1; playTone(400, 0.05); }
   if (ball.y - ball.r < 0) { ball.y = ball.r; ball.dy *= -1; playTone(400, 0.05); }
 
-  // برخورد با سپر
   if (
     ball.dy > 0 &&
     ball.y + ball.r >= paddle.y &&
@@ -826,7 +968,7 @@ function updateGame() {
     ball.x >= paddle.x &&
     ball.x <= paddle.x + paddle.w
   ) {
-    const hitPos = (ball.x - paddle.x) / paddle.w; // 0 تا 1
+    const hitPos = (ball.x - paddle.x) / paddle.w;
     const angle = (hitPos - 0.5) * Math.PI * 0.7;
     const speed = Math.hypot(ball.dx, ball.dy);
     ball.dx = Math.sin(angle) * speed;
@@ -835,7 +977,6 @@ function updateGame() {
     playTone(520, 0.07);
   }
 
-  // برخورد با کاشی‌ها
   let aliveCount = 0;
   bricks.forEach(b => {
     if (!b.alive) return;
@@ -855,7 +996,6 @@ function updateGame() {
       } else {
         playTone(600, 0.06);
       }
-      // بازتاب جهت
       const overlapX = Math.min(ball.x + ball.r - b.x, b.x + b.w - (ball.x - ball.r));
       const overlapY = Math.min(ball.y + ball.r - b.y, b.y + b.h - (ball.y - ball.r));
       if (overlapX < overlapY) ball.dx *= -1;
@@ -863,7 +1003,6 @@ function updateGame() {
     }
   });
 
-  // پیروزی در مرحله
   if (aliveCount === 0) {
     gameRunning = false;
     playTone(880, 0.25);
@@ -889,24 +1028,273 @@ function updateGame() {
     playTone(200, 0.25);
     if (lives <= 0) {
       gameRunning = false;
-      overlayTitle.innerText = '💔 بازی تمام شد';
-      overlayDesc.innerText = `امتیاز نهایی شما: ${score}\nدوباره تلاش کن و رکورد بزن!`;
-      document.getElementById('startBtn').innerText = 'شروع مجدد 🔄';
-      document.getElementById('startBtn').onclick = startGame;
-      overlay.classList.remove('hidden');
+      // به جای پایان بازی، وارد حالت تلاوت می‌شویم
+      enterRecitationMode();
     } else {
       resetBallAndPaddle();
     }
   }
 }
 
+// ==========================================================
+// ۳) سیستم تلاوت سوره حشر و بازیابی جان
+// ==========================================================
+let recognition = null;
+let isRecording = false;
+let expectedNormalizedText = '';
+let audioStream = null;
+let analyser = null;
+let waveAnimationId = null;
+
+function enterRecitationMode() {
+  isRecitationMode = true;
+  overlay.classList.add('hidden');
+  recitationPanel.classList.add('active');
+  currentVerseIndex = 0;
+  showCurrentVerse();
+  micStatusEl.innerText = 'برای شروع، روی دکمه میکروفون بزنید';
+  feedbackBox.className = 'feedback-box';
+  feedbackBox.innerText = '';
+}
+
+function showCurrentVerse() {
+  const v = SURAH_HASHR_VERSES[currentVerseIndex];
+  verseArabicEl.innerText = v.arabic;
+  verseTranslationEl.innerText = v.translation;
+  quranProgressEl.innerText = `آیه ${v.number} از ${SURAH_HASHR_VERSES.length}`;
+  expectedNormalizedText = normalizeArabic(v.arabic);
+  stopRecording();
+}
+
+function normalizeArabic(text) {
+  return text
+    .replace(/[\u064B-\u065F\u0670]/g, '') // حذف اعراب
+    .replace(/[إأآا]/g, 'ا')
+    .replace(/[ىي]/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/[^\u0600-\u06FF\s]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function playVerseAudio() {
+  const v = SURAH_HASHR_VERSES[currentVerseIndex];
+  if (verseAudioPlayer) {
+    verseAudioPlayer.pause();
+    verseAudioPlayer = null;
+  }
+  // استفاده از API قرآن برای دریافت لینک صوت
+  fetch(v.audioUrl)
+    .then(res => res.json())
+    .then(data => {
+      // ساختار پاسخ ممکن است حاوی url باشد
+      const audioUrl = data.url || data.audio || (data.data && data.data.url);
+      if (!audioUrl) throw new Error('لینک صوت یافت نشد');
+      verseAudioPlayer = new Audio(audioUrl);
+      verseAudioPlayer.play();
+      micStatusEl.innerText = 'در حال پخش تلاوت صحیح...';
+    })
+    .catch(err => {
+      micStatusEl.innerText = 'پخش صوت با خطا مواجه شد. دوباره تلاش کنید.';
+    });
+}
+
+function toggleMic() {
+  if (isRecording) {
+    stopRecording();
+  } else {
+    startRecording();
+  }
+}
+
+function startRecording() {
+  if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+    micStatusEl.innerText = 'مرورگر شما از تشخیص گفتار پشتیبانی نمی‌کند.';
+    return;
+  }
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SpeechRecognition();
+  recognition.lang = 'ar-SA'; // زبان عربی برای تطبیق بهتر با آیات
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onstart = () => {
+    isRecording = true;
+    micBtn.classList.add('recording');
+    micBtn.innerText = '⏹️ توقف';
+    micStatusEl.innerText = '🎤 در حال شنیدن... آیه را روان بخوانید';
+    feedbackBox.className = 'feedback-box';
+    feedbackBox.innerText = '';
+    startMicWave();
+  };
+
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    const confidence = event.results[0][0].confidence;
+    evaluateRecitation(transcript, confidence);
+  };
+
+  recognition.onerror = (event) => {
+    micStatusEl.innerText = 'خطا در تشخیص گفتار: ' + event.error;
+    stopRecording();
+  };
+
+  recognition.onend = () => {
+    stopRecording();
+  };
+
+  try {
+    recognition.start();
+  } catch (e) {
+    micStatusEl.innerText = 'امکان شروع ضبط وجود ندارد.';
+  }
+}
+
+function stopRecording() {
+  if (recognition) {
+    try { recognition.stop(); } catch (e) {}
+    recognition = null;
+  }
+  isRecording = false;
+  micBtn.classList.remove('recording');
+  micBtn.innerText = '🎤 شروع خواندن';
+  stopMicWave();
+}
+
+function evaluateRecitation(transcript, confidence) {
+  const normalizedSpoken = normalizeArabic(transcript);
+  const target = expectedNormalizedText;
+
+  // محاسبه شباهت با استفاده از فاصله لونشتاین ساده
+  const similarity = computeSimilarity(normalizedSpoken, target);
+
+  // شرط قبولی: شباهت بالای ۶۵٪ و اطمینان بالای ۰.۶
+  if (similarity >= 0.65 && confidence >= 0.6) {
+    feedbackBox.className = 'feedback-box feedback-success';
+    feedbackBox.innerText = `✅ آفرین! تلاوت شما درست بود (شباهت ${Math.round(similarity * 100)}٪)`;
+    micStatusEl.innerText = '🎉 جان جدید دریافت شد!';
+    playTone(880, 0.3);
+
+    // بازیابی جان و بازگشت به بازی
+    lives = 2;
+    updateHUD();
+    setTimeout(() => {
+      recitationPanel.classList.remove('active');
+      isRecitationMode = false;
+      resetBallAndPaddle();
+      gameRunning = true;
+      overlay.classList.add('hidden');
+    }, 1500);
+  } else {
+    feedbackBox.className = 'feedback-box feedback-fail';
+    feedbackBox.innerText = `❌ تلاوت شما با متن آیه تطابق کافی نداشت (شباهت ${Math.round(similarity * 100)}٪). دوباره تلاش کنید.`;
+    micStatusEl.innerText = 'می‌توانید دوباره گوش دهید و مجدداً بخوانید.';
+    playTone(300, 0.2);
+  }
+}
+
+function computeSimilarity(a, b) {
+  if (!a || !b) return 0;
+  const longer = a.length > b.length ? a : b;
+  const shorter = a.length > b.length ? b : a;
+  if (longer.length === 0) return 1;
+  const distance = levenshteinDistance(longer, shorter);
+  return (longer.length - distance) / longer.length;
+}
+
+function levenshteinDistance(a, b) {
+  const matrix = [];
+  for (let i = 0; i <= b.length; i++) matrix[i] = [i];
+  for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+  for (let i = 1; i <= b.length; i++) {
+    for (let j = 1; j <= a.length; j++) {
+      if (b.charAt(i - 1) === a.charAt(j - 1)) {
+        matrix[i][j] = matrix[i - 1][j - 1];
+      } else {
+        matrix[i][j] = Math.min(
+          matrix[i - 1][j - 1] + 1,
+          matrix[i][j - 1] + 1,
+          matrix[i - 1][j] + 1
+        );
+      }
+    }
+  }
+  return matrix[b.length][a.length];
+}
+
+function nextVerse() {
+  currentVerseIndex = (currentVerseIndex + 1) % SURAH_HASHR_VERSES.length;
+  showCurrentVerse();
+  feedbackBox.className = 'feedback-box';
+  feedbackBox.innerText = '';
+}
+
+// --- موج صوتی میکروفون ---
+async function startMicWave() {
+  try {
+    audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const source = audioCtx.createMediaStreamSource(audioStream);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    source.connect(analyser);
+    drawMicWave();
+  } catch (e) {
+    // اگر دسترسی میکروفون نبود، موج نمایش داده نمی‌شود
+  }
+}
+
+function drawMicWave() {
+  if (!analyser) return;
+  const bufferLength = analyser.frequencyBinCount;
+  const dataArray = new Uint8Array(bufferLength);
+  analyser.getByteTimeDomainData(dataArray);
+
+  micWaveCtx.clearRect(0, 0, micWave.width, micWave.height);
+  micWaveCtx.lineWidth = 2;
+  micWaveCtx.strokeStyle = '#5eead4';
+  micWaveCtx.beginPath();
+
+  const sliceWidth = micWave.width / bufferLength;
+  let x = 0;
+
+  for (let i = 0; i < bufferLength; i++) {
+    const v = dataArray[i] / 128.0;
+    const y = (v * micWave.height) / 2;
+    if (i === 0) micWaveCtx.moveTo(x, y);
+    else micWaveCtx.lineTo(x, y);
+    x += sliceWidth;
+  }
+
+  micWaveCtx.lineTo(micWave.width, micWave.height / 2);
+  micWaveCtx.stroke();
+
+  waveAnimationId = requestAnimationFrame(drawMicWave);
+}
+
+function stopMicWave() {
+  if (waveAnimationId) {
+    cancelAnimationFrame(waveAnimationId);
+    waveAnimationId = null;
+  }
+  if (audioStream) {
+    audioStream.getTracks().forEach(t => t.stop());
+    audioStream = null;
+  }
+  analyser = null;
+  micWaveCtx.clearRect(0, 0, micWave.width, micWave.height);
+}
+
+// ==========================================================
+// ۴) حلقه بازی و کنترل‌ها
+// ==========================================================
 function gameLoop() {
   updateGame();
   drawGame();
   requestAnimationFrame(gameLoop);
 }
 
-// کنترل ماوس و لمس روی بوم بازی
 function movePaddleToClientX(clientX) {
   const rect = gCanvas.getBoundingClientRect();
   const scaleX = gCanvas.width / rect.width;
@@ -924,7 +1312,6 @@ gCanvas.addEventListener('touchstart', e => {
   if (e.touches[0]) movePaddleToClientX(e.touches[0].clientX);
 }, { passive: false });
 
-// کنترل با کیبورد
 window.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft' || e.key === 'Left') keys.left = true;
   if (e.key === 'ArrowRight' || e.key === 'Right') keys.right = true;
@@ -935,7 +1322,7 @@ window.addEventListener('keyup', e => {
 });
 
 // ==========================================================
-// سوییچ بین دو برنامه
+// ۵) سوییچ بین دو برنامه
 // ==========================================================
 function showApp(appName) {
   document.getElementById('navColoring').classList.toggle('active', appName === 'coloring');
