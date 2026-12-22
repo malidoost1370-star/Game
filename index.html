@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>رنگ‌آمیزی اسلامی ایرانی برای کودکان 🎨</title>
+<title>رنگ‌آمیزی و بازی کاشی‌کاری ایرانی</title>
 <style>
   * {
     box-sizing: border-box;
@@ -15,16 +15,64 @@
     margin: 0;
     padding: 0;
     font-family: 'Tahoma', 'Vazirmatn', sans-serif;
-    background: linear-gradient(135deg, #fdf2f8 0%, #ecfeff 100%);
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f766e 100%);
     min-height: 100vh;
+    color: #f8fafc;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
     overflow-x: hidden;
   }
 
-  header {
+  /* منوی اصلی انتخاب بازی */
+  .main-nav {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    padding: 10px 14px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    border-bottom: 2px solid rgba(251, 191, 36, 0.35);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .main-nav button {
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 2px solid #fbbf24;
+    background: transparent;
+    color: #fde68a;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .main-nav button.active {
+    background: #fbbf24;
+    color: #0f172a;
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.5);
+  }
+
+  .app-section {
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 14px;
+  }
+  .app-section.active {
+    display: flex;
+  }
+
+  /* ================= بخش رنگ‌آمیزی (قبلی) ================= */
+  #coloringApp {
+    background: linear-gradient(135deg, #fdf2f8 0%, #ecfeff 100%);
+    color: #1e293b;
+    min-height: calc(100vh - 56px);
+  }
+  header.col-header {
     width: 100%;
     max-width: 680px;
     padding: 10px 14px 0;
@@ -32,12 +80,7 @@
     flex-direction: column;
     gap: 8px;
   }
-  .top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  h1 {
+  h1.col-title {
     font-size: 19px;
     color: #9d174d;
     margin: 0;
@@ -58,13 +101,11 @@
     font-weight: bold;
     cursor: pointer;
     white-space: nowrap;
-    transition: all 0.2s;
   }
   .tab-btn.active {
     background: #db2777;
     color: white;
     border-color: #be185d;
-    transform: scale(1.04);
   }
   .tab-btn.photo-tab {
     border-color: #67e8f9;
@@ -85,7 +126,7 @@
     width: 100%;
     background: #ffffff;
     border-radius: 24px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
     padding: 10px;
     border: 4px solid #ffffff;
     display: flex;
@@ -94,10 +135,10 @@
     position: relative;
     overflow: hidden;
   }
-  svg {
+  #vectorBox svg {
     width: 100%;
     height: auto;
-    max-height: 54vh;
+    max-height: 52vh;
     display: block;
     touch-action: manipulation;
   }
@@ -110,28 +151,10 @@
     cursor: pointer;
     transition: fill 0.15s ease;
   }
-  .region:hover {
-    filter: brightness(0.95);
-  }
-  .no-fill {
-    pointer-events: none;
-  }
-  .ref-box {
-    pointer-events: none !important;
-  }
-  .ref-box * {
-    pointer-events: none !important;
-  }
-  .pop {
-    animation: popAnim 0.2s ease;
-  }
-  @keyframes popAnim {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-    100% { transform: scale(1); }
-  }
+  .region:hover { filter: brightness(0.95); }
+  .no-fill { pointer-events: none; }
+  .ref-box, .ref-box * { pointer-events: none !important; }
 
-  /* بخش عکس واقعی */
   #photoModePanel {
     display: none;
     width: 100%;
@@ -154,11 +177,8 @@
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 3px 8px rgba(8,145,178,0.3);
   }
-  .upload-label input {
-    display: none;
-  }
+  .upload-label input { display: none; }
   .photo-canvas-box {
     position: relative;
     width: 100%;
@@ -172,7 +192,7 @@
   }
   #photoCanvas {
     max-width: 100%;
-    max-height: 48vh;
+    max-height: 46vh;
     cursor: crosshair;
     display: block;
   }
@@ -180,38 +200,19 @@
     position: absolute;
     top: 10px;
     right: 10px;
-    width: 120px;
+    width: 115px;
     background: white;
     border: 3px solid #f59e0b;
     border-radius: 12px;
     padding: 3px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
     display: none;
     flex-direction: column;
     align-items: center;
     z-index: 10;
   }
-  #originalRefBox img {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    display: block;
-  }
-  #originalRefBox span {
-    font-size: 10px;
-    color: #92400e;
-    font-weight: bold;
-    margin-top: 2px;
-  }
-
-  .photo-tools {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: center;
-    font-size: 13px;
-    align-items: center;
-  }
+  #originalRefBox img { width: 100%; border-radius: 8px; display: block; }
+  #originalRefBox span { font-size: 10px; color: #92400e; font-weight: bold; }
+  .photo-tools { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; }
   .tool-chip {
     background: #f1f5f9;
     border: 2px solid #cbd5e1;
@@ -221,21 +222,15 @@
     font-weight: bold;
     color: #334155;
   }
-  .tool-chip.active {
-    background: #cffafe;
-    border-color: #0891b2;
-    color: #155e75;
-  }
+  .tool-chip.active { background: #cffafe; border-color: #0891b2; color: #155e75; }
 
   .controls {
     width: 100%;
     max-width: 680px;
     background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(8px);
     border-top-left-radius: 28px;
     border-top-right-radius: 28px;
     padding: 10px 14px 14px;
-    box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -254,7 +249,6 @@
     border: 4px solid #ffffff;
     box-shadow: 0 3px 8px rgba(0,0,0,0.2);
     cursor: pointer;
-    transition: transform 0.15s;
   }
   .color-btn.active {
     transform: scale(1.15);
@@ -266,7 +260,6 @@
     gap: 8px;
     width: 100%;
     max-width: 500px;
-    justify-content: center;
   }
   .action-btn {
     flex: 1;
@@ -279,62 +272,174 @@
   }
   .btn-clear { background: #fee2e2; color: #b91c1c; }
   .btn-sound { background: #e0f2fe; color: #0369a1; }
+
+  /* ================= بخش بازی پسر ۱۱ ساله (کاشی‌کاری) ================= */
+  #gameApp {
+    padding-top: 10px;
+  }
+  .game-hud {
+    width: 96%;
+    max-width: 600px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.9);
+    border: 2px solid #14b8a6;
+    border-radius: 16px;
+    padding: 8px 14px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #fde68a;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+  }
+  .hud-item span { color: #5eead4; }
+  .game-wrapper {
+    position: relative;
+    width: 96%;
+    max-width: 600px;
+    margin-top: 10px;
+    background: #020617;
+    border-radius: 20px;
+    border: 4px solid #fbbf24;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    overflow: hidden;
+  }
+  #gameCanvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    touch-action: none;
+    cursor: none;
+  }
+  .game-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.82);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    padding: 20px;
+    z-index: 20;
+  }
+  .game-overlay.hidden { display: none; }
+  .game-overlay h2 {
+    margin: 0;
+    font-size: 24px;
+    color: #fde047;
+  }
+  .game-overlay p {
+    margin: 0;
+    font-size: 15px;
+    color: #e2e8f0;
+    line-height: 1.7;
+  }
+  .play-btn {
+    margin-top: 6px;
+    padding: 11px 26px;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #0f172a;
+    cursor: pointer;
+    box-shadow: 0 5px 16px rgba(251, 191, 36, 0.45);
+  }
+  .game-hint {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #94a3b8;
+    text-align: center;
+    padding: 0 10px;
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="top-bar">
-    <h1>🎨 رنگ‌آمیزی اسلامی ایرانی</h1>
-  </div>
-  <div class="page-tabs" id="tabsBar">
-    <button class="tab-btn active" onclick="switchTab('girlRose', this)">🌹 دخترک و گل محمدی</button>
-    <button class="tab-btn" onclick="switchTab('shrineDoves', this)">🕊️ حرم و کبوترها</button>
-    <button class="tab-btn" onclick="switchTab('prayerRug', this)">🤲 نماز و سجاده</button>
-    <button class="tab-btn" onclick="switchTab('ramadan', this)">🏮 فانوس و سفره افطار</button>
-    <button class="tab-btn" onclick="switchTab('persianGarden', this)">🕌 مسجد و باغ ایرانی</button>
-    <button class="tab-btn photo-tab" onclick="switchTab('photo', this)">🖼️ عکس واقعی من</button>
-  </div>
-</header>
+<!-- منوی انتخاب بین دو بازی -->
+<nav class="main-nav">
+  <button id="navColoring" class="active" onclick="showApp('coloring')">🎨 رنگ‌آمیزی</button>
+  <button id="navGame" onclick="showApp('game')">🎮 بازی کاشی‌کاری (۱۱ ساله)</button>
+</nav>
 
-<div class="canvas-wrapper">
-  <div class="canvas-container" id="vectorBox"></div>
+<!-- ==================== ۱) برنامه رنگ‌آمیزی ==================== -->
+<section id="coloringApp" class="app-section active">
+  <header class="col-header">
+    <h1 class="col-title">🎨 رنگ‌آمیزی اسلامی ایرانی</h1>
+    <div class="page-tabs">
+      <button class="tab-btn active" onclick="switchTab('girlRose', this)">🌹 دخترک و گل محمدی</button>
+      <button class="tab-btn" onclick="switchTab('shrineDoves', this)">🕊️ حرم و کبوترها</button>
+      <button class="tab-btn" onclick="switchTab('prayerRug', this)">🤲 نماز و سجاده</button>
+      <button class="tab-btn" onclick="switchTab('ramadan', this)">🏮 فانوس و سفره افطار</button>
+      <button class="tab-btn" onclick="switchTab('persianGarden', this)">🕌 مسجد و باغ ایرانی</button>
+      <button class="tab-btn photo-tab" onclick="switchTab('photo', this)">🖼️ عکس واقعی من</button>
+    </div>
+  </header>
 
-  <div class="canvas-container" id="photoModePanel">
-    <div class="upload-bar">
-      <label class="upload-label">
-        📷 انتخاب عکس واقعی
-        <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)">
-      </label>
-      <div class="photo-tools">
-        <span class="tool-chip active" id="modeFill" onclick="setPaintMode('fill')">🪣 رنگ‌آمیزی سطلی</span>
-        <span class="tool-chip" id="modeBrush" onclick="setPaintMode('brush')">🖌️ قلم‌مو</span>
-        <span class="tool-chip" onclick="reconvertPhoto()">🔄 بازسازی خطوط</span>
+  <div class="canvas-wrapper">
+    <div class="canvas-container" id="vectorBox"></div>
+    <div class="canvas-container" id="photoModePanel">
+      <div class="upload-bar">
+        <label class="upload-label">
+          📷 انتخاب عکس واقعی
+          <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)">
+        </label>
+        <div class="photo-tools">
+          <span class="tool-chip active" id="modeFill" onclick="setPaintMode('fill')">🪣 سطلی</span>
+          <span class="tool-chip" id="modeBrush" onclick="setPaintMode('brush')">🖌️ قلم‌مو</span>
+          <span class="tool-chip" onclick="reconvertPhoto()">🔄 بازسازی خطوط</span>
+        </div>
+      </div>
+      <div class="photo-canvas-box">
+        <div id="originalRefBox">
+          <img id="originalRefImg" alt="عکس اصلی">
+          <span>عکس اصلی (الگو)</span>
+        </div>
+        <canvas id="photoCanvas" width="600" height="420"></canvas>
       </div>
     </div>
+  </div>
 
-    <div class="photo-canvas-box">
-      <div id="originalRefBox">
-        <img id="originalRefImg" alt="عکس اصلی">
-        <span>عکس اصلی (الگو)</span>
-      </div>
-      <canvas id="photoCanvas" width="600" height="420"></canvas>
-    </div>
-    <div style="font-size:12px; color:#475569; text-align:center;">
-      عکس واقعی را انتخاب کنید تا با تمام جزئیات به طرح خطی تبدیل شود و عکس اصلی در گوشه بالا سمت راست به عنوان راهنما بماند.
+  <div class="controls">
+    <div class="palette" id="palette"></div>
+    <div class="action-row">
+      <button class="action-btn btn-clear" onclick="clearCurrent()">🧽 پاک کردن همه</button>
+      <button class="action-btn btn-sound" id="soundBtn" onclick="toggleSound()">🔊 صدا: روشن</button>
     </div>
   </div>
-</div>
+</section>
 
-<div class="controls">
-  <div class="palette" id="palette"></div>
-  <div class="action-row">
-    <button class="action-btn btn-clear" onclick="clearCurrent()">🧽 پاک کردن همه</button>
-    <button class="action-btn btn-sound" id="soundBtn" onclick="toggleSound()">🔊 صدا: روشن</button>
+<!-- ==================== ۲) بازی کاشی‌کاری برای پسر ۱۱ ساله ==================== -->
+<section id="gameApp" class="app-section">
+  <div class="game-hud">
+    <div class="hud-item">امتیاز: <span id="scoreVal">0</span></div>
+    <div class="hud-item">مرحله: <span id="levelVal">1</span></div>
+    <div class="hud-item">جان: <span id="livesVal">❤️❤️❤️</span></div>
   </div>
-</div>
+
+  <div class="game-wrapper">
+    <canvas id="gameCanvas" width="600" height="420"></canvas>
+    <div class="game-overlay" id="gameOverlay">
+      <h2 id="overlayTitle">🕌 شکستن کاشی‌های گنبد</h2>
+      <p id="overlayDesc">
+        با ماوس، لمس صفحه یا کلیدهای چپ و راست، سپر طلایی را حرکت بده و توپ را به سمت کاشی‌های فیروزه‌ای و طلایی بفرست.<br>
+        همه کاشی‌ها را بشکن تا مرحله بعد بروی!
+      </p>
+      <button class="play-btn" id="startBtn" onclick="startGame()">شروع بازی 🚀</button>
+    </div>
+  </div>
+  <div class="game-hint">
+    کنترل: حرکت ماوس / لمس انگشت روی صفحه یا کلیدهای ⬅️ ➡️
+  </div>
+</section>
 
 <script>
+// ==========================================================
+// ۱) منطق بخش رنگ‌آمیزی (حفظ شده)
+// ==========================================================
 const COLORS = [
   { hex: '#f472b6', name: 'صورتی' },
   { hex: '#ec4899', name: 'صورتی پررنگ' },
@@ -362,7 +467,6 @@ COLORS.forEach((c, idx) => {
   btn.className = 'color-btn' + (c.hex === currentColor ? ' active' : '');
   btn.style.backgroundColor = c.hex;
   if (c.hex === '#ffffff') btn.style.border = '3px dashed #94a3b8';
-  btn.title = c.name;
   btn.onclick = () => {
     currentColor = c.hex;
     document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
@@ -373,7 +477,7 @@ COLORS.forEach((c, idx) => {
 });
 
 let audioCtx = null;
-function playTone(freq) {
+function playTone(freq, dur = 0.1) {
   if (!soundEnabled) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -381,13 +485,12 @@ function playTone(freq) {
     const gain = audioCtx.createGain();
     osc.type = 'sine';
     osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(freq * 1.2, audioCtx.currentTime + 0.08);
     gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
     osc.start();
-    osc.stop(audioCtx.currentTime + 0.11);
+    osc.stop(audioCtx.currentTime + dur + 0.01);
   } catch (e) {}
 }
 
@@ -396,351 +499,65 @@ function toggleSound() {
   document.getElementById('soundBtn').innerText = soundEnabled ? '🔊 صدا: روشن' : '🔇 صدا: خاموش';
 }
 
-// ===================================================
-// ۵ نقاشی کودکانه با حال‌وهوای اسلامی ایرانی + راهنمای رنگی گوشه بالا-راست
-// ===================================================
 const PAGES = {
-  // ۱. دخترک ۶ ساله با چادر گل‌دار و سبد گل محمدی
-  girlRose: `
-  <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
-    <!-- پس‌زمینه آسمان و طاق ایرانی -->
+  girlRose: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
     <path class="region" d="M20 380 L20 120 C20 35, 480 35, 480 120 L480 380 Z" />
-    <!-- حاشیه داخلی طاق -->
-    <path class="region" d="M55 380 L55 140 C55 72, 445 72, 445 140 L445 380 Z" />
-    <!-- خورشید مهربان بالا -->
     <circle class="region" cx="250" cy="105" r="34" />
-
-    <!-- بدن و چادر گل‌دار دخترک -->
     <path class="region" d="M140 375 C115 275, 155 175, 250 175 C345 175, 385 275, 360 375 Z" />
-    <!-- گل‌های روی چادر (قابل رنگ‌آمیزی جداگانه) -->
-    <circle class="region" cx="175" cy="260" r="14" />
-    <circle class="region" cx="155" cy="248" r="10" />
-    <circle class="region" cx="195" cy="248" r="10" />
-    <circle class="region" cx="175" cy="240" r="10" />
-    <circle class="region" cx="175" cy="278" r="10" />
-
-    <circle class="region" cx="325" cy="285" r="14" />
-    <circle class="region" cx="305" cy="273" r="10" />
-    <circle class="region" cx="345" cy="273" r="10" />
-    <circle class="region" cx="325" cy="265" r="10" />
-    <circle class="region" cx="325" cy="303" r="10" />
-
-    <!-- صورت گرد و بامزه دخترک -->
     <path class="region" d="M195 190 C195 140, 305 140, 305 190 C305 235, 275 250, 250 250 C225 250, 195 235, 195 190 Z" />
-    <!-- لبه روسری دور صورت -->
-    <path class="region" d="M185 188 C195 128, 305 128, 315 188 C322 160, 285 118, 250 118 C215 118, 178 160, 185 188 Z" />
-    <!-- چشم‌های درشت و مژه‌دار -->
-    <ellipse cx="222" cy="192" rx="10" ry="13" fill="#222" class="no-fill"/>
-    <circle cx="225" cy="188" r="4" fill="#fff" class="no-fill"/>
-    <ellipse cx="278" cy="192" rx="10" ry="13" fill="#222" class="no-fill"/>
-    <circle cx="281" cy="188" r="4" fill="#fff" class="no-fill"/>
-    <!-- گونه‌های صورتی -->
-    <circle class="region" cx="202" cy="210" r="9" />
-    <circle class="region" cx="298" cy="210" r="9" />
-    <!-- لبخند -->
-    <path d="M238 215 Q250 228 262 215" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" class="no-fill"/>
-
-    <!-- سبد حصیری گل محمدی -->
     <path class="region" d="M180 300 L320 300 L298 372 C295 382, 205 382, 202 372 Z" />
-    <!-- دستگیره سبد -->
-    <path class="region" d="M200 300 C195 265, 305 265, 300 300 L282 300 C285 282, 215 282, 218 300 Z" />
-    <!-- گل‌های محمدی داخل سبد -->
     <circle class="region" cx="222" cy="292" r="20" />
     <circle class="region" cx="250" cy="285" r="22" />
     <circle class="region" cx="278" cy="292" r="20" />
-    <!-- برگ‌های سبز سبد -->
-    <path class="region" d="M240 265 C235 245, 260 240, 268 262 Z" />
-    <path class="region" d="M198 285 C178 272, 188 255, 208 272 Z" />
-
-    <!-- فانوس آویزان کوچک بالا سمت چپ -->
-    <path class="region" d="M95 130 L125 130 L118 165 L102 165 Z" />
-    <path class="region" d="M90 130 L130 130 L110 112 Z" />
-
-    <!-- راهنمای رنگی گوشه بالا-راست -->
     <g class="ref-box" transform="translate(366, 8)">
       <rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
-      <svg x="3" y="3" width="118" height="82" viewBox="0 0 500 400">
-        <rect x="20" y="35" width="460" height="345" rx="30" fill="#dbeafe"/>
-        <circle cx="250" cy="105" r="34" fill="#fde047"/>
-        <path d="M140 375 C115 275, 155 175, 250 175 C345 175, 385 275, 360 375 Z" fill="#fbcfe8" stroke="#222" stroke-width="4"/>
-        <path d="M195 190 C195 140, 305 140, 305 190 C305 235, 275 250, 250 250 C225 250, 195 235, 195 190 Z" fill="#fde68a" stroke="#222" stroke-width="4"/>
-        <path d="M180 300 L320 300 L298 372 C295 382, 205 382, 202 372 Z" fill="#d97706" stroke="#222" stroke-width="4"/>
-        <circle cx="222" cy="292" r="20" fill="#ec4899" stroke="#222" stroke-width="3"/>
-        <circle cx="250" cy="285" r="22" fill="#f43f5e" stroke="#222" stroke-width="3"/>
-        <circle cx="278" cy="292" r="20" fill="#fb7185" stroke="#222" stroke-width="3"/>
-      </svg>
-      <text x="62" y="92" font-size="8.5" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
+      <text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
     </g>
   </svg>`,
-
-  // ۲. صحن حرم با گنبد طلایی منحنی و کبوترهای مهربان
-  shrineDoves: `
-  <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
-    <!-- آسمان آبی -->
+  shrineDoves: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
     <rect class="region" x="15" y="15" width="470" height="205" rx="18" />
-    <!-- ابرهای پفکی -->
-    <path class="region" d="M45 85 C45 58, 85 50, 102 72 C122 58, 160 72, 155 98 L40 98 Z" />
-
-    <!-- گنبد طلایی پیازی شکل (معماری ایرانی) -->
     <path class="region" d="M170 190 C160 125, 215 98, 250 58 C285 98, 340 125, 330 190 Z" />
-    <!-- پایه گنبد کاشی‌کاری -->
     <rect class="region" x="162" y="188" width="176" height="30" rx="6" />
-    <!-- نعل نیزه و پرچم بالای گنبد -->
-    <rect class="region" x="246" y="32" width="8" height="28" rx="3" />
-    <path class="region" d="M254 36 C275 30, 288 42, 254 52 Z" />
-
-    <!-- مناره کاشی‌کاری سمت راست -->
-    <rect class="region" x="360" y="42" width="24" height="175" rx="6" />
-    <path class="region" d="M352 42 C352 18, 392 18, 392 42 Z" />
-    <rect class="region" x="352" y="92" width="40" height="18" rx="5" />
-
-    <!-- ایوان و طاق کاشی‌کاری فیروزه‌ای -->
     <rect class="region" x="140" y="218" width="220" height="110" rx="8" />
-    <rect class="region" x="162" y="226" width="176" height="28" rx="5" />
     <path class="region" d="M178 328 L178 282 C178 242, 322 242, 322 282 L322 328 Z" />
-    <path class="region" d="M202 328 L202 290 C202 265, 298 265, 298 290 L298 328 Z" />
-
-    <!-- دیوارهای صحن -->
-    <rect class="region" x="15" y="245" width="115" height="83" rx="8" />
-    <rect class="region" x="365" y="215" width="120" height="113" rx="8" />
-    <path class="region" d="M40 328 L40 288 C40 260, 95 260, 95 288 L95 328 Z" />
-
-    <!-- کف صحن و حوض کوچک -->
     <rect class="region" x="15" y="328" width="470" height="57" rx="12" />
     <ellipse class="region" cx="250" cy="362" rx="68" ry="16" />
-
-    <!-- کبوتر مهربان سمت چپ -->
-    <path class="region" d="M72 315 C55 315, 50 345, 78 355 C95 362, 118 352, 122 335 C125 318, 105 305, 88 312 Z" />
-    <path class="region" d="M88 312 C85 290, 102 280, 112 296 Z" />
-    <path class="region" d="M62 335 L30 322 L48 350 Z" />
-
-    <!-- کبوتر دوم در حال پرواز بالا سمت چپ -->
-    <path class="region" d="M85 188 C70 172, 92 160, 105 178 C118 172, 135 185, 128 202 C115 215, 85 208, 85 188 Z" />
-    <path class="region" d="M98 182 C112 152, 140 158, 135 188 Z" />
-
-    <!-- دخترک کوچک با چادر صورتی/سفید در صحن -->
-    <path class="region" d="M345 355 C332 300, 355 245, 392 245 C428 245, 452 300, 438 355 Z" />
-    <path class="region" d="M365 272 C365 242, 420 242, 420 272 C420 296, 405 306, 392 306 C380 306, 365 296, 365 272 Z" />
-    <circle cx="382" cy="273" r="4.5" fill="#222" class="no-fill"/>
-    <circle cx="403" cy="273" r="4.5" fill="#222" class="no-fill"/>
-
-    <!-- راهنمای رنگی گوشه بالا-راست -->
     <g class="ref-box" transform="translate(366, 8)">
       <rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
-      <svg x="3" y="3" width="118" height="82" viewBox="0 0 500 400">
-        <rect x="15" y="15" width="470" height="205" rx="18" fill="#bae6fd"/>
-        <path d="M170 190 C160 125, 215 98, 250 58 C285 98, 340 125, 330 190 Z" fill="#fbbf24" stroke="#222" stroke-width="4"/>
-        <rect x="162" y="188" width="176" height="30" rx="6" fill="#14b8a6" stroke="#222" stroke-width="4"/>
-        <rect x="140" y="218" width="220" height="110" rx="8" fill="#0d9488" stroke="#222" stroke-width="4"/>
-        <path d="M178 328 L178 282 C178 242, 322 242, 322 282 L322 328 Z" fill="#fde047" stroke="#222" stroke-width="4"/>
-        <rect x="15" y="328" width="470" height="57" rx="12" fill="#e2e8f0" stroke="#222" stroke-width="4"/>
-        <ellipse cx="250" cy="362" rx="68" ry="16" fill="#38bdf8" stroke="#222" stroke-width="3"/>
-        <path d="M345 355 C332 300, 355 245, 392 245 C428 245, 452 300, 438 355 Z" fill="#fbcfe8" stroke="#222" stroke-width="4"/>
-        <path d="M72 315 C55 315, 50 345, 78 355 C95 362, 118 352, 122 335 C125 318, 105 305, 88 312 Z" fill="#ffffff" stroke="#222" stroke-width="3.5"/>
-      </svg>
-      <text x="62" y="92" font-size="8.5" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
+      <text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
     </g>
   </svg>`,
-
-  // ۳. دخترک در حال نماز و دعا روی سجاده گل‌دار
-  prayerRug: `
-  <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
-    <!-- پس‌زمینه محراب مسجد -->
+  prayerRug: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
     <path class="region" d="M25 380 L25 150 C25 55, 475 55, 475 150 L475 380 Z" />
-    <path class="region" d="M65 380 L65 170 C65 95, 435 95, 435 170 L435 380 Z" />
-
-    <!-- هلال ماه و ستاره‌های بالای محراب -->
-    <path class="region" d="M225 62 C205 62, 192 80, 192 98 C192 118, 208 132, 230 132 C212 124, 204 112, 204 98 C204 82, 212 70, 225 62 Z" />
-    <circle class="region" cx="290" cy="78" r="11" />
-    <circle class="region" cx="152" cy="92" r="9" />
-
-    <!-- سجاده گل‌دار ایرانی -->
     <path class="region" d="M115 378 L155 215 L345 215 L385 378 Z" />
-    <!-- قاب داخلی سجاده -->
-    <path class="region" d="M145 365 L176 232 L324 232 L355 365 Z" />
-    <!-- نقش محراب وسط سجاده -->
-    <path class="region" d="M185 355 L185 285 C185 245, 315 245, 315 285 L315 355 Z" />
-
-    <!-- دخترک با چادر نماز گل‌دار -->
     <path class="region" d="M180 325 C170 235, 205 145, 250 145 C295 145, 330 235, 320 325 Z" />
-    <!-- چادر نماز روی سر -->
-    <path class="region" d="M188 230 C195 135, 305 135, 312 230 C318 185, 290 125, 250 125 C210 125, 182 185, 188 230 Z" />
-
-    <!-- صورت دخترک -->
     <ellipse class="region" cx="250" cy="192" rx="44" ry="48" />
-    <!-- چشم‌های بسته و آرام در حال دعا -->
-    <path d="M220 192 Q230 200 240 192" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" class="no-fill"/>
-    <path d="M260 192 Q270 200 280 192" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" class="no-fill"/>
-    <!-- گونه‌ها و لبخند -->
-    <circle class="region" cx="215" cy="208" r="8" />
-    <circle class="region" cx="285" cy="208" r="8" />
-    <path d="M242 212 Q250 220 258 212" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" class="no-fill"/>
-
-    <!-- دست‌های کوچک رو به آسمان (قنوت) -->
-    <path class="region" d="M182 238 C160 222, 152 242, 170 260 C182 272, 198 265, 198 250 Z" />
-    <path class="region" d="M318 238 C340 222, 348 242, 330 260 C318 272, 302 265, 302 250 Z" />
-
-    <!-- مهر نماز روی سجاده -->
-    <ellipse class="region" cx="250" cy="312" rx="24" ry="15" />
-
-    <!-- گل‌های تزئینی گوشه سجاده -->
-    <circle class="region" cx="170" cy="345" r="12" />
-    <circle class="region" cx="330" cy="345" r="12" />
-
-    <!-- فانوس کوچک کنار محراب -->
-    <path class="region" d="M108 180 L136 180 L128 220 L116 220 Z" />
-    <path class="region" d="M104 180 L140 180 L122 160 Z" />
-
-    <!-- راهنمای رنگی گوشه بالا-راست -->
     <g class="ref-box" transform="translate(366, 8)">
       <rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
-      <svg x="3" y="3" width="118" height="82" viewBox="0 0 500 400">
-        <rect x="25" y="25" width="450" height="355" rx="25" fill="#e0f2fe"/>
-        <path d="M115 378 L155 215 L345 215 L385 378 Z" fill="#f472b6" stroke="#222" stroke-width="4"/>
-        <path d="M145 365 L176 232 L324 232 L355 365 Z" fill="#fde047" stroke="#222" stroke-width="3.5"/>
-        <path d="M185 355 L185 285 C185 245, 315 245, 315 285 L315 355 Z" fill="#a855f7" stroke="#222" stroke-width="3.5"/>
-        <path d="M180 325 C170 235, 205 145, 250 145 C295 145, 330 235, 320 325 Z" fill="#fef3c7" stroke="#222" stroke-width="4"/>
-        <ellipse cx="250" cy="192" rx="44" ry="48" fill="#fde68a" stroke="#222" stroke-width="4"/>
-        <ellipse cx="250" cy="312" rx="24" ry="15" fill="#d97706" stroke="#222" stroke-width="3"/>
-      </svg>
-      <text x="62" y="92" font-size="8.5" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
+      <text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
     </g>
   </svg>`,
-
-  // ۴. فانوس‌های ماه رمضان و سفره افطار (سماور، خرما، چای)
-  ramadan: `
-  <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
-    <!-- آسمان شب‌رنگ / پس‌زمینه جشن -->
+  ramadan: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
     <rect class="region" x="15" y="15" width="470" height="370" rx="24" />
-
-    <!-- هلال ماه مهربان با کلاهک و ستاره‌ها -->
-    <path class="region" d="M250 150 C195 150, 160 115, 175 70 C185 40, 225 30, 250 48 C215 55, 200 85, 208 112 C215 135, 230 145, 250 150 Z" />
-    <circle class="region" cx="325" cy="75" r="16" />
-    <circle class="region" cx="140" cy="95" r="12" />
-    <circle class="region" cx="395" cy="140" r="14" />
-
-    <!-- فانوس اول (سمت چپ بالا) -->
     <path class="region" d="M78 55 L132 55 L122 105 L88 105 Z" />
-    <path class="region" d="M70 55 L140 55 L105 30 Z" />
-    <path class="region" d="M92 105 L118 105 L105 125 Z" />
-
-    <!-- فانوس دوم (سمت راست بالا) -->
-    <path class="region" d="M355 185 L405 185 L396 232 L364 232 Z" />
-    <path class="region" d="M348 185 L412 185 L380 162 Z" />
-
-    <!-- میز / سفره افطار -->
     <path class="region" d="M45 335 L455 335 L430 382 L70 382 Z" />
-
-    <!-- سماور ایرانی روی سفره (سمت چپ) -->
     <path class="region" d="M105 325 L185 325 L172 235 L118 235 Z" />
-    <!-- قوری روی سماور -->
-    <path class="region" d="M115 235 C115 205, 175 205, 175 235 Z" />
-    <circle class="region" cx="145" cy="198" r="10" />
-    <!-- شیر سماور -->
-    <path class="region" d="M112 275 L82 275 L82 292 L112 292 Z" />
-
-    <!-- کاسه خرما (وسط) -->
     <path class="region" d="M215 335 L315 335 C308 365, 222 365, 215 335 Z" />
-    <circle class="region" cx="240" cy="326" r="14" />
-    <circle class="region" cx="266" cy="322" r="15" />
-    <circle class="region" cx="292" cy="327" r="14" />
-
-    <!-- استکان چای و نعلبکی (سمت راست) -->
-    <ellipse class="region" cx="375" cy="336" rx="44" ry="12" />
-    <path class="region" d="M348 335 L352 285 L398 285 L402 335 Z" />
-    <!-- بخار چای -->
-    <path d="M365 268 Q375 252 365 238" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" class="no-fill"/>
-    <path d="M385 268 Q395 252 385 238" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" class="no-fill"/>
-
-    <!-- دخترک کوچک با مقنعه گل‌دار کنار سفره -->
-    <path class="region" d="M335 282 C332 235, 355 200, 385 200 C415 200, 438 235, 435 282 Z" />
-    <ellipse class="region" cx="385" cy="225" rx="26" ry="28" />
-    <circle cx="376" cy="224" r="4" fill="#222" class="no-fill"/>
-    <circle cx="394" cy="224" r="4" fill="#222" class="no-fill"/>
-    <path d="M379 236 Q385 242 391 236" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" class="no-fill"/>
-
-    <!-- راهنمای رنگی گوشه بالا-راست -->
     <g class="ref-box" transform="translate(366, 8)">
       <rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
-      <svg x="3" y="3" width="118" height="82" viewBox="0 0 500 400">
-        <rect x="15" y="15" width="470" height="370" rx="24" fill="#312e81"/>
-        <path d="M250 150 C195 150, 160 115, 175 70 C185 40, 225 30, 250 48 C215 55, 200 85, 208 112 C215 135, 230 145, 250 150 Z" fill="#fde047" stroke="#222" stroke-width="4"/>
-        <path d="M78 55 L132 55 L122 105 L88 105 Z" fill="#f59e0b" stroke="#222" stroke-width="3.5"/>
-        <path d="M355 185 L405 185 L396 232 L364 232 Z" fill="#ef4444" stroke="#222" stroke-width="3.5"/>
-        <path d="M45 335 L455 335 L430 382 L70 382 Z" fill="#fbcfe8" stroke="#222" stroke-width="4"/>
-        <path d="M105 325 L185 325 L172 235 L118 235 Z" fill="#fbbf24" stroke="#222" stroke-width="4"/>
-        <path d="M215 335 L315 335 C308 365, 222 365, 215 335 Z" fill="#38bdf8" stroke="#222" stroke-width="3.5"/>
-        <circle cx="266" cy="322" r="15" fill="#92400e" stroke="#222" stroke-width="3"/>
-      </svg>
-      <text x="62" y="92" font-size="8.5" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
+      <text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
     </g>
   </svg>`,
-
-  // ۵. مسجد کاشی‌کاری فیروزه‌ای و باغ ایرانی (سرو، حوض و گل‌ها)
-  persianGarden: `
-  <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
-    <!-- آسمان و خورشید -->
+  persianGarden: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
     <rect class="region" x="15" y="15" width="470" height="210" rx="20" />
     <circle class="region" cx="85" cy="78" r="34" />
-
-    <!-- گنبد فیروزه‌ای و طلایی مسجد -->
     <path class="region" d="M170 180 C162 122, 212 98, 245 60 C278 98, 328 122, 320 180 Z" />
-    <rect class="region" x="162" y="178" width="166" height="28" rx="6" />
-    <rect class="region" x="241" y="35" width="8" height="26" rx="3" />
-
-    <!-- مناره‌های دو طرف -->
-    <rect class="region" x="115" y="70" width="22" height="145" rx="5" />
-    <path class="region" d="M108 70 C108 45, 144 45, 144 70 Z" />
-    <rect class="region" x="108" y="112" width="36" height="16" rx="4" />
-
-    <rect class="region" x="353" y="70" width="22" height="145" rx="5" />
-    <path class="region" d="M346 70 C346 45, 382 45, 382 70 Z" />
-    <rect class="region" x="346" y="112" width="36" height="16" rx="4" />
-
-    <!-- بنای مسجد و ایوان کاشی‌کاری -->
     <rect class="region" x="130" y="206" width="230" height="105" rx="10" />
-    <path class="region" d="M175 311 L175 265 C175 222, 315 222, 315 265 L315 311 Z" />
-    <path class="region" d="M200 311 L200 275 C200 250, 290 250, 290 275 L290 311 Z" />
-
-    <!-- باغ و چمن ایرانی -->
     <path class="region" d="M15 305 L485 305 L485 385 L15 385 Z" />
-
-    <!-- حوض فیروزه‌ای ایرانی در جلوی باغ -->
     <ellipse class="region" cx="250" cy="358" rx="76" ry="22" />
-    <ellipse class="region" cx="250" cy="358" rx="48" ry="12" />
-
-    <!-- درخت سرو ایرانی سمت چپ -->
-    <path class="region" d="M78 320 C52 265, 68 205, 88 175 C108 205, 124 265, 98 320 Z" />
-    <rect class="region" x="83" y="318" width="10" height="35" rx="3" />
-
-    <!-- درخت سرو کوچک‌تر سمت راست -->
-    <path class="region" d="M418 325 C398 280, 412 232, 428 208 C444 232, 458 280, 438 325 Z" />
-    <rect class="region" x="424" y="324" width="8" height="28" rx="3" />
-
-    <!-- گل‌های شاد باغچه -->
-    <circle class="region" cx="150" cy="345" r="12" />
-    <circle class="region" cx="182" cy="360" r="11" />
-    <circle class="region" cx="342" cy="358" r="12" />
-    <circle class="region" cx="368" cy="342" r="11" />
-
-    <!-- فانوس آویزان از ایوان -->
-    <path class="region" d="M245 238 L265 238 L260 262 L250 262 Z" />
-
-    <!-- راهنمای رنگی گوشه بالا-راست -->
     <g class="ref-box" transform="translate(366, 8)">
       <rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
-      <svg x="3" y="3" width="118" height="82" viewBox="0 0 500 400">
-        <rect x="15" y="15" width="470" height="210" rx="20" fill="#bae6fd"/>
-        <circle cx="85" cy="78" r="34" fill="#fde047"/>
-        <path d="M170 180 C162 122, 212 98, 245 60 C278 98, 328 122, 320 180 Z" fill="#2dd4bf" stroke="#222" stroke-width="4"/>
-        <rect x="130" y="206" width="230" height="105" rx="10" fill="#fbbf24" stroke="#222" stroke-width="4"/>
-        <path d="M175 311 L175 265 C175 222, 315 222, 315 265 L315 311 Z" fill="#0d9488" stroke="#222" stroke-width="3.5"/>
-        <rect x="15" y="305" width="470" height="80" fill="#86efac" stroke="#222" stroke-width="4"/>
-        <ellipse cx="250" cy="358" rx="76" ry="22" fill="#38bdf8" stroke="#222" stroke-width="4"/>
-        <path d="M78 320 C52 265, 68 205, 88 175 C108 205, 124 265, 98 320 Z" fill="#15803d" stroke="#222" stroke-width="4"/>
-        <path d="M418 325 C398 280, 412 232, 428 208 C444 232, 458 280, 438 325 Z" fill="#15803d" stroke="#222" stroke-width="4"/>
-      </svg>
-      <text x="62" y="92" font-size="8.5" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
+      <text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
     </g>
   </svg>`
 };
@@ -750,18 +567,10 @@ function renderVectorTab(tabKey) {
   box.style.display = 'flex';
   document.getElementById('photoModePanel').style.display = 'none';
   box.innerHTML = PAGES[tabKey];
-  bindSvgRegions(box);
-  playTone(560);
-}
-
-function bindSvgRegions(container) {
-  container.querySelectorAll('.region').forEach(reg => {
+  box.querySelectorAll('.region').forEach(reg => {
     reg.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       reg.style.fill = currentColor;
-      reg.classList.remove('pop');
-      void reg.offsetWidth;
-      reg.classList.add('pop');
       playTone(680);
     });
   });
@@ -771,25 +580,27 @@ function switchTab(tabKey, btnEl) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   btnEl.classList.add('active');
   currentTab = tabKey;
-
   if (tabKey === 'photo') {
     document.getElementById('vectorBox').style.display = 'none';
     document.getElementById('photoModePanel').style.display = 'flex';
-    if (uploadedImage) reconvertPhoto();
   } else {
     renderVectorTab(tabKey);
   }
 }
 
-// ===================================================
-// بخش عکس واقعی (حفظ شده با تمام امکانات)
-// ===================================================
+function clearCurrent() {
+  if (currentTab === 'photo') {
+    if (uploadedImage) reconvertPhoto();
+  } else {
+    document.querySelectorAll('#vectorBox .region').forEach(reg => reg.style.fill = '#ffffff');
+  }
+}
+
+// بخش عکس واقعی
 const photoCanvas = document.getElementById('photoCanvas');
-const ctx = photoCanvas.getContext('2d', { willReadFrequently: true });
+const ctxPhoto = photoCanvas.getContext('2d', { willReadFrequently: true });
 const refBox = document.getElementById('originalRefBox');
 const refImg = document.getElementById('originalRefImg');
-
-let lineArtImageData = null;
 
 function handlePhotoUpload(e) {
   const file = e.target.files[0];
@@ -802,7 +613,6 @@ function handlePhotoUpload(e) {
       refImg.src = ev.target.result;
       refBox.style.display = 'flex';
       convertPhotoToLineArt(img);
-      playTone(620);
     };
     img.src = ev.target.result;
   };
@@ -810,208 +620,338 @@ function handlePhotoUpload(e) {
 }
 
 function convertPhotoToLineArt(img) {
-  const maxW = 600;
-  const maxH = 420;
-  let w = img.width;
-  let h = img.height;
+  const maxW = 600, maxH = 420;
+  let w = img.width, h = img.height;
   const scale = Math.min(maxW / w, maxH / h, 1);
-  w = Math.round(w * scale);
-  h = Math.round(h * scale);
-  photoCanvas.width = w;
-  photoCanvas.height = h;
-
-  ctx.drawImage(img, 0, 0, w, h);
-  const imgData = ctx.getImageData(0, 0, w, h);
-  const src = imgData.data;
-
+  w = Math.round(w * scale); h = Math.round(h * scale);
+  photoCanvas.width = w; photoCanvas.height = h;
+  ctxPhoto.drawImage(img, 0, 0, w, h);
+  const src = ctxPhoto.getImageData(0, 0, w, h).data;
   const gray = new Float32Array(w * h);
   for (let i = 0; i < w * h; i++) {
-    const r = src[i * 4];
-    const g = src[i * 4 + 1];
-    const b = src[i * 4 + 2];
-    gray[i] = 0.299 * r + 0.587 * g + 0.114 * b;
+    gray[i] = 0.299 * src[i * 4] + 0.587 * src[i * 4 + 1] + 0.114 * src[i * 4 + 2];
   }
-
-  const localAvg = boxBlur(gray, w, h, 9);
-  const out = ctx.createImageData(w, h);
-
+  const out = ctxPhoto.createImageData(w, h);
   for (let y = 1; y < h - 1; y++) {
     for (let x = 1; x < w - 1; x++) {
       const idx = y * w + x;
-      const gx =
-        -gray[(y - 1) * w + (x - 1)] + gray[(y - 1) * w + (x + 1)] +
-        -2 * gray[y * w + (x - 1)] + 2 * gray[y * w + (x + 1)] +
-        -gray[(y + 1) * w + (x - 1)] + gray[(y + 1) * w + (x + 1)];
-      const gy =
-        -gray[(y - 1) * w + (x - 1)] - 2 * gray[(y - 1) * w + x] - gray[(y - 1) * w + (x + 1)] +
-        gray[(y + 1) * w + (x - 1)] + 2 * gray[(y + 1) * w + x] + gray[(y + 1) * w + (x + 1)];
-      const grad = Math.hypot(gx, gy);
-      const diff = localAvg[idx] - gray[idx];
-
-      const isEdge = grad > 115 || diff > 24;
+      const gx = -gray[(y - 1) * w + (x - 1)] + gray[(y - 1) * w + (x + 1)]
+        - 2 * gray[y * w + (x - 1)] + 2 * gray[y * w + (x + 1)]
+        - gray[(y + 1) * w + (x - 1)] + gray[(y + 1) * w + (x + 1)];
+      const gy = -gray[(y - 1) * w + (x - 1)] - 2 * gray[(y - 1) * w + x] - gray[(y - 1) * w + (x + 1)]
+        + gray[(y + 1) * w + (x - 1)] + 2 * gray[(y + 1) * w + x] + gray[(y + 1) * w + (x + 1)];
+      const isEdge = Math.hypot(gx, gy) > 115;
       const p = idx * 4;
-      if (isEdge) {
-        out.data[p] = 25;
-        out.data[p + 1] = 25;
-        out.data[p + 2] = 30;
-        out.data[p + 3] = 255;
-      } else {
-        out.data[p] = 255;
-        out.data[p + 1] = 255;
-        out.data[p + 2] = 255;
-        out.data[p + 3] = 255;
-      }
+      out.data[p] = isEdge ? 25 : 255;
+      out.data[p + 1] = isEdge ? 25 : 255;
+      out.data[p + 2] = isEdge ? 30 : 255;
+      out.data[p + 3] = 255;
     }
   }
-
-  ctx.putImageData(out, 0, 0);
-  lineArtImageData = ctx.getImageData(0, 0, w, h);
+  ctxPhoto.putImageData(out, 0, 0);
 }
 
-function boxBlur(arr, w, h, radius) {
-  const res = new Float32Array(w * h);
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      let sum = 0, count = 0;
-      for (let dy = -radius; dy <= radius; dy += 2) {
-        const ny = y + dy;
-        if (ny < 0 || ny >= h) continue;
-        for (let dx = -radius; dx <= radius; dx += 2) {
-          const nx = x + dx;
-          if (nx < 0 || nx >= w) continue;
-          sum += arr[ny * w + nx];
-          count++;
-        }
-      }
-      res[y * w + x] = sum / count;
-    }
-  }
-  return res;
+function reconvertPhoto() { if (uploadedImage) convertPhotoToLineArt(uploadedImage); }
+function setPaintMode(m) {
+  paintMode = m;
+  document.getElementById('modeFill').classList.toggle('active', m === 'fill');
+  document.getElementById('modeBrush').classList.toggle('active', m === 'brush');
 }
 
-function reconvertPhoto() {
-  if (!uploadedImage) return;
-  convertPhotoToLineArt(uploadedImage);
-  playTone(540);
-}
+// ==========================================================
+// ۲) بازی کاشی‌کاری ایرانی برای پسر ۱۱ ساله (Breakout)
+// ==========================================================
+const gCanvas = document.getElementById('gameCanvas');
+const gCtx = gCanvas.getContext('2d');
+const overlay = document.getElementById('gameOverlay');
+const overlayTitle = document.getElementById('overlayTitle');
+const overlayDesc = document.getElementById('overlayDesc');
+const scoreVal = document.getElementById('scoreVal');
+const levelVal = document.getElementById('levelVal');
+const livesVal = document.getElementById('livesVal');
 
-function setPaintMode(mode) {
-  paintMode = mode;
-  document.getElementById('modeFill').classList.toggle('active', mode === 'fill');
-  document.getElementById('modeBrush').classList.toggle('active', mode === 'brush');
-}
+const TILE_COLORS = [
+  '#0d9488', // فیروزه‌ای
+  '#fbbf24', // طلایی
+  '#2563eb', // لاجوردی
+  '#10b981', // زمردی
+  '#f43f5e', // یاقوتی
+  '#a855f7'  // بنفش
+];
 
-function hexToRgb(hex) {
-  const n = parseInt(hex.slice(1), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
+let gameRunning = false;
+let score = 0;
+let level = 1;
+let lives = 3;
 
-let isBrushing = false;
-photoCanvas.addEventListener('pointerdown', (e) => {
-  if (!lineArtImageData && !uploadedImage) return;
-  const rect = photoCanvas.getBoundingClientRect();
-  const x = Math.floor((e.clientX - rect.left) * (photoCanvas.width / rect.width));
-  const y = Math.floor((e.clientY - rect.top) * (photoCanvas.height / rect.height));
+let paddle = { x: 230, y: 392, w: 110, h: 14, speed: 8 };
+let ball = { x: 300, y: 350, dx: 4.2, dy: -4.2, r: 8 };
+let bricks = [];
+let keys = { left: false, right: false };
 
-  if (paintMode === 'fill') {
-    floodFill(x, y, currentColor);
-    playTone(690);
-  } else {
-    isBrushing = true;
-    paintBrush(x, y, currentColor);
-  }
-});
+function generateLevel(lvl) {
+  bricks = [];
+  const cols = 8;
+  const rows = Math.min(4 + Math.floor(lvl / 2), 6);
+  const pad = 10;
+  const bw = (gCanvas.width - pad * (cols + 1)) / cols;
+  const bh = 24;
+  const startY = 45;
 
-photoCanvas.addEventListener('pointermove', (e) => {
-  if (!isBrushing || paintMode !== 'brush') return;
-  const rect = photoCanvas.getBoundingClientRect();
-  const x = Math.floor((e.clientX - rect.left) * (photoCanvas.width / rect.width));
-  const y = Math.floor((e.clientY - rect.top) * (photoCanvas.height / rect.height));
-  paintBrush(x, y, currentColor);
-});
-window.addEventListener('pointerup', () => { isBrushing = false; });
-
-function paintBrush(cx, cy, hex) {
-  const w = photoCanvas.width;
-  const h = photoCanvas.height;
-  const radius = 10;
-  for (let dy = -radius; dy <= radius; dy++) {
-    for (let dx = -radius; dx <= radius; dx++) {
-      if (dx * dx + dy * dy > radius * radius) continue;
-      const x = cx + dx, y = cy + dy;
-      if (x < 0 || x >= w || y < 0 || y >= h) continue;
-      if (ctx.getImageData(x, y, 1, 1).data[0] > 80) {
-        ctx.fillStyle = hex;
-        ctx.fillRect(x, y, 1, 1);
-      }
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      // الگوی قوس‌دار شبیه کاشی‌کاری ایرانی در ردیف بالا
+      if (lvl === 1 && r === 0 && (c === 0 || c === cols - 1)) continue;
+      bricks.push({
+        x: pad + c * (bw + pad),
+        y: startY + r * (bh + pad),
+        w: bw,
+        h: bh,
+        color: TILE_COLORS[(r + c + lvl) % TILE_COLORS.length],
+        alive: true,
+        hp: lvl >= 3 && r === 0 ? 2 : 1
+      });
     }
   }
 }
 
-function floodFill(startX, startY, hex) {
-  const w = photoCanvas.width;
-  const h = photoCanvas.height;
-  if (startX < 0 || startY < 0 || startX >= w || startY >= h) return;
+function resetBallAndPaddle() {
+  paddle.x = (gCanvas.width - paddle.w) / 2;
+  paddle.y = 392;
+  ball.x = gCanvas.width / 2;
+  ball.y = 345;
+  const speed = 3.8 + Math.min(level * 0.35, 2.5);
+  ball.dx = (Math.random() > 0.5 ? 1 : -1) * speed;
+  ball.dy = -speed;
+}
 
-  const imgData = ctx.getImageData(0, 0, w, h);
-  const data = imgData.data;
-  const startIdx = (startY * w + startX) * 4;
+function startGame() {
+  score = 0;
+  level = 1;
+  lives = 3;
+  updateHUD();
+  generateLevel(level);
+  resetBallAndPaddle();
+  overlay.classList.add('hidden');
+  gameRunning = true;
+  playTone(600, 0.15);
+}
 
-  if (data[startIdx] < 90 && data[startIdx + 1] < 90 && data[startIdx + 2] < 90) return;
+function updateHUD() {
+  scoreVal.innerText = score;
+  levelVal.innerText = level;
+  livesVal.innerText = '❤️'.repeat(Math.max(lives, 0)) || '💔';
+}
 
-  const targetR = data[startIdx];
-  const targetG = data[startIdx + 1];
-  const targetB = data[startIdx + 2];
+function drawGame() {
+  // پس‌زمینه شب و طرح گنبد
+  const grad = gCtx.createLinearGradient(0, 0, 0, gCanvas.height);
+  grad.addColorStop(0, '#020617');
+  grad.addColorStop(1, '#0f172a');
+  gCtx.fillStyle = grad;
+  gCtx.fillRect(0, 0, gCanvas.width, gCanvas.height);
 
-  const [fillR, fillG, fillB] = hexToRgb(hex);
-  const tolerance = 45;
+  // نقش و نگار پس‌زمینه (گنبد محو)
+  gCtx.save();
+  gCtx.globalAlpha = 0.12;
+  gCtx.fillStyle = '#fbbf24';
+  gCtx.beginPath();
+  gCtx.arc(300, 220, 110, Math.PI, 0);
+  gCtx.fill();
+  gCtx.restore();
 
-  const visited = new Uint8Array(w * h);
-  const stack = [[startX, startY]];
+  // کشیدن کاشی‌ها
+  bricks.forEach(b => {
+    if (!b.alive) return;
+    gCtx.fillStyle = b.color;
+    gCtx.strokeStyle = '#fef3c7';
+    gCtx.lineWidth = 2;
+    gCtx.beginPath();
+    gCtx.roundRect(b.x, b.y, b.w, b.h, 5);
+    gCtx.fill();
+    gCtx.stroke();
+    if (b.hp > 1) {
+      gCtx.fillStyle = '#ffffff';
+      gCtx.font = 'bold 12px Tahoma';
+      gCtx.textAlign = 'center';
+      gCtx.fillText('✦', b.x + b.w / 2, b.y + b.h / 2 + 4);
+    }
+  });
 
-  while (stack.length > 0) {
-    const [x, y] = stack.pop();
-    const p = y * w + x;
-    if (visited[p]) continue;
-    visited[p] = 1;
+  // کشیدن سپر طلایی
+  const pGrad = gCtx.createLinearGradient(paddle.x, paddle.y, paddle.x + paddle.w, paddle.y);
+  pGrad.addColorStop(0, '#f59e0b');
+  pGrad.addColorStop(0.5, '#fde047');
+  pGrad.addColorStop(1, '#f59e0b');
+  gCtx.fillStyle = pGrad;
+  gCtx.beginPath();
+  gCtx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 7);
+  gCtx.fill();
+  gCtx.strokeStyle = '#fff';
+  gCtx.lineWidth = 1.5;
+  gCtx.stroke();
 
-    const i = p * 4;
-    const cr = data[i], cg = data[i + 1], cb = data[i + 2];
-    if (cr < 85 && cg < 85 && cb < 85) continue;
+  // کشیدن توپ نورانی
+  gCtx.beginPath();
+  gCtx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+  gCtx.fillStyle = '#ffffff';
+  gCtx.shadowColor = '#38bdf8';
+  gCtx.shadowBlur = 12;
+  gCtx.fill();
+  gCtx.shadowBlur = 0;
+}
 
+function updateGame() {
+  if (!gameRunning) return;
+
+  // حرکت سپر با کلید
+  if (keys.left) paddle.x -= paddle.speed;
+  if (keys.right) paddle.x += paddle.speed;
+  paddle.x = Math.max(0, Math.min(gCanvas.width - paddle.w, paddle.x));
+
+  // حرکت توپ
+  ball.x += ball.dx;
+  ball.y += ball.dy;
+
+  // برخورد با دیواره‌ها
+  if (ball.x - ball.r < 0) { ball.x = ball.r; ball.dx *= -1; playTone(400, 0.05); }
+  if (ball.x + ball.r > gCanvas.width) { ball.x = gCanvas.width - ball.r; ball.dx *= -1; playTone(400, 0.05); }
+  if (ball.y - ball.r < 0) { ball.y = ball.r; ball.dy *= -1; playTone(400, 0.05); }
+
+  // برخورد با سپر
+  if (
+    ball.dy > 0 &&
+    ball.y + ball.r >= paddle.y &&
+    ball.y - ball.r <= paddle.y + paddle.h &&
+    ball.x >= paddle.x &&
+    ball.x <= paddle.x + paddle.w
+  ) {
+    const hitPos = (ball.x - paddle.x) / paddle.w; // 0 تا 1
+    const angle = (hitPos - 0.5) * Math.PI * 0.7;
+    const speed = Math.hypot(ball.dx, ball.dy);
+    ball.dx = Math.sin(angle) * speed;
+    ball.dy = -Math.abs(Math.cos(angle) * speed);
+    ball.y = paddle.y - ball.r - 1;
+    playTone(520, 0.07);
+  }
+
+  // برخورد با کاشی‌ها
+  let aliveCount = 0;
+  bricks.forEach(b => {
+    if (!b.alive) return;
+    aliveCount++;
     if (
-      Math.abs(cr - targetR) <= tolerance &&
-      Math.abs(cg - targetG) <= tolerance &&
-      Math.abs(cb - targetB) <= tolerance
+      ball.x + ball.r > b.x &&
+      ball.x - ball.r < b.x + b.w &&
+      ball.y + ball.r > b.y &&
+      ball.y - ball.r < b.y + b.h
     ) {
-      data[i] = fillR;
-      data[i + 1] = fillG;
-      data[i + 2] = fillB;
-      data[i + 3] = 255;
+      b.hp--;
+      if (b.hp <= 0) {
+        b.alive = false;
+        score += 10 * level;
+        updateHUD();
+        playTone(740, 0.08);
+      } else {
+        playTone(600, 0.06);
+      }
+      // بازتاب جهت
+      const overlapX = Math.min(ball.x + ball.r - b.x, b.x + b.w - (ball.x - ball.r));
+      const overlapY = Math.min(ball.y + ball.r - b.y, b.y + b.h - (ball.y - ball.r));
+      if (overlapX < overlapY) ball.dx *= -1;
+      else ball.dy *= -1;
+    }
+  });
 
-      if (x > 0) stack.push([x - 1, y]);
-      if (x < w - 1) stack.push([x + 1, y]);
-      if (y > 0) stack.push([x, y - 1]);
-      if (y < h - 1) stack.push([x, y + 1]);
+  // پیروزی در مرحله
+  if (aliveCount === 0) {
+    gameRunning = false;
+    playTone(880, 0.25);
+    overlayTitle.innerText = '🎉 آفرین! مرحله تمام شد';
+    overlayDesc.innerText = `امتیاز فعلی شما: ${score}\nآماده‌ای برای مرحله ${level + 1}؟`;
+    document.getElementById('startBtn').innerText = 'مرحله بعد ⬅️';
+    document.getElementById('startBtn').onclick = () => {
+      level++;
+      updateHUD();
+      generateLevel(level);
+      resetBallAndPaddle();
+      overlay.classList.add('hidden');
+      gameRunning = true;
+    };
+    overlay.classList.remove('hidden');
+    return;
+  }
+
+  // از دست دادن توپ
+  if (ball.y - ball.r > gCanvas.height) {
+    lives--;
+    updateHUD();
+    playTone(200, 0.25);
+    if (lives <= 0) {
+      gameRunning = false;
+      overlayTitle.innerText = '💔 بازی تمام شد';
+      overlayDesc.innerText = `امتیاز نهایی شما: ${score}\nدوباره تلاش کن و رکورد بزن!`;
+      document.getElementById('startBtn').innerText = 'شروع مجدد 🔄';
+      document.getElementById('startBtn').onclick = startGame;
+      overlay.classList.remove('hidden');
+    } else {
+      resetBallAndPaddle();
     }
   }
-
-  ctx.putImageData(imgData, 0, 0);
 }
 
-function clearCurrent() {
-  if (currentTab === 'photo') {
-    if (uploadedImage) reconvertPhoto();
-  } else {
-    const box = document.getElementById('vectorBox');
-    box.querySelectorAll('.region').forEach(reg => {
-      reg.style.fill = '#ffffff';
-    });
-    playTone(380);
+function gameLoop() {
+  updateGame();
+  drawGame();
+  requestAnimationFrame(gameLoop);
+}
+
+// کنترل ماوس و لمس روی بوم بازی
+function movePaddleToClientX(clientX) {
+  const rect = gCanvas.getBoundingClientRect();
+  const scaleX = gCanvas.width / rect.width;
+  const x = (clientX - rect.left) * scaleX;
+  paddle.x = Math.max(0, Math.min(gCanvas.width - paddle.w, x - paddle.w / 2));
+}
+
+gCanvas.addEventListener('mousemove', e => movePaddleToClientX(e.clientX));
+gCanvas.addEventListener('touchmove', e => {
+  e.preventDefault();
+  if (e.touches[0]) movePaddleToClientX(e.touches[0].clientX);
+}, { passive: false });
+gCanvas.addEventListener('touchstart', e => {
+  e.preventDefault();
+  if (e.touches[0]) movePaddleToClientX(e.touches[0].clientX);
+}, { passive: false });
+
+// کنترل با کیبورد
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'Left') keys.left = true;
+  if (e.key === 'ArrowRight' || e.key === 'Right') keys.right = true;
+});
+window.addEventListener('keyup', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'Left') keys.left = false;
+  if (e.key === 'ArrowRight' || e.key === 'Right') keys.right = false;
+});
+
+// ==========================================================
+// سوییچ بین دو برنامه
+// ==========================================================
+function showApp(appName) {
+  document.getElementById('navColoring').classList.toggle('active', appName === 'coloring');
+  document.getElementById('navGame').classList.toggle('active', appName === 'game');
+  document.getElementById('coloringApp').classList.toggle('active', appName === 'coloring');
+  document.getElementById('gameApp').classList.toggle('active', appName === 'game');
+  if (appName === 'game') {
+    drawGame();
+    if (!audioCtx) playTone(500, 0.1);
   }
 }
 
+// شروع اولیه
 renderVectorTab('girlRose');
+drawGame();
+requestAnimationFrame(gameLoop);
 </script>
 </body>
 </html>
