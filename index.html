@@ -1,59 +1,442 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بازی من</title>
-    <style>
-        body {
-            font-family: Tahoma, sans-serif;
-            text-align: center;
-            background-color: #1e293b;
-            color: white;
-            padding-top: 50px;
-        }
-        .game-box {
-            background: #334155;
-            padding: 30px;
-            border-radius: 15px;
-            display: inline-block;
-            width: 300px;
-        }
-        button {
-            padding: 12px 25px;
-            font-size: 18px;
-            background-color: #f59e0b;
-            color: black;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            margin-top: 15px;
-        }
-        button:hover {
-            background-color: #d97706;
-        }
-        #score {
-            font-size: 24px;
-            color: #38bdf8;
-            margin-top: 15px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>رنگ‌آمیزی شاد کودکان 🎨</title>
+<style>
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Tahoma', 'Vazirmatn', sans-serif;
+    background: linear-gradient(135deg, #fef3c7 0%, #dbeafe 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    overflow-x: hidden;
+  }
+
+  /* هدر و انتخاب صفحه */
+  header {
+    width: 100%;
+    max-width: 650px;
+    padding: 10px 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  h1 {
+    font-size: 20px;
+    color: #1e3a8a;
+    margin: 0;
+  }
+  .page-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .tab-btn {
+    border: 2px solid #93c5fd;
+    background: white;
+    color: #1e40af;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: #2563eb;
+    color: white;
+    border-color: #1d4ed8;
+    transform: scale(1.05);
+  }
+
+  /* بوم نقاشی */
+  .canvas-container {
+    width: 96%;
+    max-width: 580px;
+    background: #ffffff;
+    border-radius: 26px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    padding: 10px;
+    margin: 8px 0;
+    border: 4px solid #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    max-height: 52vh;
+    display: block;
+    touch-action: manipulation;
+  }
+  .region {
+    fill: #ffffff;
+    stroke: #222222;
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    cursor: pointer;
+    transition: fill 0.15s ease, transform 0.1s ease;
+  }
+  .region:hover {
+    filter: brightness(0.96);
+  }
+  .no-fill {
+    pointer-events: none;
+  }
+  .pop {
+    animation: popAnim 0.22s ease;
+  }
+  @keyframes popAnim {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+
+  /* پنل پایین: رنگ‌ها و دکمه‌ها */
+  .controls {
+    width: 100%;
+    max-width: 650px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    padding: 12px 14px 16px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 520px;
+  }
+  .color-btn {
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative;
+  }
+  .color-btn.active {
+    transform: scale(1.16);
+    border: 4px solid #1e293b;
+    box-shadow: 0 0 0 4px #fde047;
+  }
+
+  .action-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 520px;
+    justify-content: center;
+  }
+  .action-btn {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: none;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.1s;
+  }
+  .action-btn:active {
+    transform: scale(0.96);
+  }
+  .btn-clear {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+  .btn-sound {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+</style>
 </head>
 <body>
-    <div class="game-box">
-        <h1>🎮 بازی کلیک سریع</h1>
-        <p>هر چقدر می‌تونی روی دکمه زیر کلیک کن!</p>
-        <div id="score">امتیاز: 0</div>
-        <button onclick="addScore()">کلیک کن!</button>
-    </div>
 
-    <script>
-        let score = 0;
-        function addScore() {
-            score++;
-            document.getElementById('score').innerText = 'امتیاز: ' + score;
-        }
-    </script>
+<header>
+  <div class="top-bar">
+    <h1>🎨 رنگ‌آمیزی شاد</h1>
+  </div>
+  <div class="page-tabs">
+    <button class="tab-btn active" onclick="changePage('bunny', this)">🐰 خرگوش و بستنی</button>
+    <button class="tab-btn" onclick="changePage('girl', this)">👧 دختر و سبد میوه</button>
+    <button class="tab-btn" onclick="changePage('house', this)">🏠 خانه و باغچه</button>
+  </div>
+</header>
+
+<div class="canvas-container" id="canvasBox">
+  <!-- محتوای SVG به صورت داینامیک توسط جاوااسکریپت ساخته می‌شود -->
+</div>
+
+<div class="controls">
+  <div class="palette" id="palette"></div>
+  <div class="action-row">
+    <button class="action-btn btn-clear" onclick="clearPage()">🧽 پاک کردن همه</button>
+    <button class="action-btn btn-sound" id="soundBtn" onclick="toggleSound()">🔊 صدا: روشن</button>
+  </div>
+</div>
+
+<script>
+// ۱۲ رنگ اصلی و شاد برای کودکان
+const COLORS = [
+  { hex: '#ef4444', name: 'قرمز' },
+  { hex: '#f97316', name: 'نارنجی' },
+  { hex: '#facc15', name: 'زرد' },
+  { hex: '#22c55e', name: 'سبز' },
+  { hex: '#06b6d4', name: 'فیروزه‌ای' },
+  { hex: '#3b82f6', name: 'آبی' },
+  { hex: '#8b5cf6', name: 'بنفش' },
+  { hex: '#ec4899', name: 'صورتی' },
+  { hex: '#f472b6', name: 'صورتی روشن' },
+  { hex: '#a16207', name: 'قهوه‌ای' },
+  { hex: '#fb923c', name: 'هلویی' },
+  { hex: '#ffffff', name: 'سفید / پاک‌کن' }
+];
+
+let currentColor = '#facc15';
+let soundEnabled = true;
+let currentPage = 'bunny';
+
+// ساخت پالت رنگ
+const paletteEl = document.getElementById('palette');
+COLORS.forEach((c, idx) => {
+  const btn = document.createElement('div');
+  btn.className = 'color-btn' + (c.hex === currentColor ? ' active' : '');
+  btn.style.backgroundColor = c.hex;
+  if (c.hex === '#ffffff') {
+    btn.style.border = '3px dashed #94a3b8';
+  }
+  btn.title = c.name;
+  btn.onclick = () => {
+    currentColor = c.hex;
+    document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    playTone(520 + idx * 35);
+  };
+  paletteEl.appendChild(btn);
+});
+
+// صدای ساده و دلنشین بدون نیاز به فایل خارجی
+let audioCtx = null;
+function playTone(freq) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(freq * 1.25, audioCtx.currentTime + 0.09);
+    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.12);
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundBtn').innerText = soundEnabled ? '🔊 صدا: روشن' : '🔇 صدا: خاموش';
+}
+
+// تعریف ۳ صفحه نقاشی به صورت SVG برداری
+const PAGES = {
+  bunny: `
+  <svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+    <!-- آسمان / پس‌زمینه اختیاری -->
+    <!-- قلب‌ها و ستاره‌های بالای سر -->
+    <path class="region" d="M250 45 C250 30, 225 25, 220 45 C215 65, 250 80, 250 80 C250 80, 285 65, 280 45 C275 25, 250 30, 250 45 Z" />
+    <circle class="region" cx="165" cy="55" r="14" />
+    <circle class="region" cx="335" cy="55" r="14" />
+
+    <!-- بستنی قیفی سمت چپ -->
+    <path class="region" d="M55 95 L135 95 L115 175 L75 175 Z" />
+    <path class="region" d="M50 95 C45 60, 85 45, 95 65 C110 45, 145 65, 138 95 Z" />
+    <circle class="region" cx="96" cy="48" r="13" />
+
+    <!-- کیک فنجانی سمت راست -->
+    <path class="region" d="M345 185 L435 185 L420 260 L360 260 Z" />
+    <path class="region" d="M335 185 C330 145, 370 130, 385 150 C400 125, 445 145, 445 185 Z" />
+    <circle class="region" cx="390" cy="128" r="14" />
+
+    <!-- خرگوش وسط: گوش چپ و راست -->
+    <path class="region" d="M190 165 C165 80, 185 55, 210 80 C225 95, 230 135, 232 165 Z" />
+    <path class="region" d="M202 155 C188 100, 198 80, 212 98 C220 110, 224 135, 225 155 Z" />
+    <path class="region" d="M308 165 C333 80, 313 55, 288 80 C273 95, 268 135, 266 165 Z" />
+    <path class="region" d="M296 155 C310 100, 300 80, 286 98 C278 110, 274 135, 273 155 Z" />
+
+    <!-- بدن و سر خرگوش -->
+    <path class="region" d="M250 155 C175 155, 155 225, 165 295 C172 345, 205 375, 250 375 C295 375, 328 345, 335 295 C345 225, 325 155, 250 155 Z" />
+    <!-- دستک‌های کوچک خرگوش -->
+    <path class="region" d="M165 245 C140 255, 145 280, 175 278 Z" />
+    <path class="region" d="M335 245 C360 255, 355 280, 325 278 Z" />
+
+    <!-- چشم و دهان و گونه‌ها (بدون رنگ‌آمیزی یا جزئی) -->
+    <ellipse class="region" cx="208" cy="218" rx="14" ry="16" />
+    <ellipse class="region" cx="292" cy="218" rx="14" ry="16" />
+    <circle class="region" cx="175" cy="242" r="14" />
+    <circle class="region" cx="325" cy="242" r="14" />
+    <path class="region" d="M242 232 Q250 242 258 232" fill="none" stroke-width="5"/>
+
+    <!-- توت‌فرنگی گوشه پایین چپ -->
+    <path class="region" d="M45 315 C20 315, 15 360, 55 385 C95 360, 90 315, 65 315 Z" />
+    <path class="region" d="M42 308 L55 320 L68 308 Z" />
+
+    <!-- آب‌نبات / توپ کوچک پایین راست -->
+    <circle class="region" cx="435" cy="345" r="28" />
+    <path class="region" d="M420 320 C425 300, 455 300, 455 322 Z" />
+
+    <!-- کاپ‌کیک کوچک سمت چپ پایین -->
+    <path class="region" d="M75 275 L165 275 L155 345 L85 345 Z" />
+    <path class="region" d="M68 275 C65 240, 110 230, 120 248 C130 230, 175 240, 172 275 Z" />
+  </svg>`,
+
+  girl: `
+  <svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+    <!-- روسری / کلاه دختر -->
+    <path class="region" d="M130 130 C115 45, 220 20, 270 55 C320 40, 365 85, 350 145 C335 120, 145 120, 130 130 Z" />
+    <!-- برگ کوچک روی کلاه -->
+    <path class="region" d="M195 40 C180 10, 220 5, 230 30 C245 10, 280 20, 265 48 Z" />
+
+    <!-- صورت دختر -->
+    <path class="region" d="M150 135 C150 205, 195 235, 248 235 C300 235, 340 205, 340 135 Z" />
+    <!-- گوش‌ها -->
+    <circle class="region" cx="142" cy="172" r="18" />
+    <circle class="region" cx="348" cy="172" r="18" />
+    <!-- گونه‌ها -->
+    <circle class="region" cx="190" cy="188" r="15" />
+    <circle class="region" cx="305" cy="188" r="15" />
+
+    <!-- لباس و دامن دختر -->
+    <path class="region" d="M170 232 L315 232 L345 370 L145 370 Z" />
+    <!-- کفش‌ها -->
+    <path class="region" d="M145 370 C120 380, 125 405, 175 405 L245 405 L235 370 Z" />
+    <path class="region" d="M345 370 C370 380, 365 405, 315 405 L245 405 L255 370 Z" />
+
+    <!-- سبد میوه در دست دختر -->
+    <path class="region" d="M265 230 C285 195, 395 195, 415 230 Z" />
+    <path class="region" d="M270 230 L410 230 L390 340 L290 340 Z" />
+    <!-- سیب‌های داخل سبد -->
+    <circle class="region" cx="315" cy="218" r="24" />
+    <circle class="region" cx="365" cy="215" r="25" />
+    <circle class="region" cx="340" cy="200" r="22" />
+    <!-- دست دختر که سبد را گرفته -->
+    <ellipse class="region" cx="265" cy="285" rx="26" ry="18" />
+  </svg>`,
+
+  house: `
+  <svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+    <!-- خورشید و ابرها -->
+    <circle class="region" cx="80" cy="75" r="38" />
+    <path class="region" d="M320 85 C315 55, 360 45, 375 68 C395 55, 430 70, 425 95 L315 95 Z" />
+    <path class="region" d="M180 105 C175 82, 210 75, 225 90 C245 80, 270 92, 265 110 L175 110 Z" />
+
+    <!-- درخت سمت راست -->
+    <path class="region" d="M405 310 L405 205 L435 205 L435 310 Z" />
+    <circle class="region" cx="420" cy="170" r="48" />
+    <circle class="region" cx="385" cy="195" r="34" />
+    <circle class="region" cx="455" cy="195" r="34" />
+
+    <!-- دیوار خانه -->
+    <rect class="region" x="115" y="180" width="230" height="150" rx="8" />
+    <!-- سقف خانه -->
+    <path class="region" d="M90 185 L230 80 L370 185 Z" />
+    <!-- دودکش -->
+    <rect class="region" x="310" y="95" width="36" height="55" />
+
+    <!-- درب خانه -->
+    <path class="region" d="M195 330 L195 235 C195 215, 255 215, 255 235 L255 330 Z" />
+    <circle cx="240" cy="280" r="6" fill="#222" class="no-fill" />
+
+    <!-- پنجره چپ و راست -->
+    <rect class="region" x="130" y="215" width="45" height="45" rx="4" />
+    <rect class="region" x="285" y="215" width="45" height="45" rx="4" />
+
+    <!-- چمن و گل‌ها -->
+    <path class="region" d="M25 330 L475 330 C465 370, 400 390, 350 365 C300 395, 200 395, 150 365 C95 390, 35 370, 25 330 Z" />
+    <!-- گل سمت چپ -->
+    <circle class="region" cx="75" cy="290" r="16" />
+    <circle class="region" cx="55" cy="275" r="12" />
+    <circle class="region" cx="95" cy="275" r="12" />
+    <circle class="region" cx="75" cy="310" r="12" />
+    <!-- گل سمت راست -->
+    <circle class="region" cx="345" cy="295" r="15" />
+  </svg>`
+};
+
+function renderPage(pageKey) {
+  currentPage = pageKey;
+  const box = document.getElementById('canvasBox');
+  box.innerHTML = PAGES[pageKey];
+
+  // اضافه کردن رویداد کلیک به همه بخش‌های قابل رنگ‌آمیزی
+  const regions = box.querySelectorAll('.region');
+  regions.forEach(reg => {
+    reg.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      reg.style.fill = currentColor;
+      reg.classList.remove('pop');
+      void reg.offsetWidth; // ری‌استارت انیمیشن
+      reg.classList.add('pop');
+      playTone(680);
+    });
+  });
+}
+
+function changePage(pageKey, btnEl) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btnEl.classList.add('active');
+  renderPage(pageKey);
+  playTone(500);
+}
+
+function clearPage() {
+  const box = document.getElementById('canvasBox');
+  box.querySelectorAll('.region').forEach(reg => {
+    if (reg.getAttribute('fill') === 'none') return;
+    reg.style.fill = '#ffffff';
+  });
+  playTone(380);
+}
+
+// شروع با صفحه خرگوش
+renderPage('bunny');
+</script>
 </body>
 </html>
