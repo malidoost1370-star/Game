@@ -15,44 +15,42 @@
   .app-section { width: 100%; display: none; flex-direction: column; align-items: center; padding-bottom: 14px; }
   .app-section.active { display: flex; }
 
-  /* رنگ‌آمیزی */
+  /* ================= بخش رنگ‌آمیزی ================= */
   #coloringApp { background: linear-gradient(135deg, #fdf2f8 0%, #ecfeff 100%); color: #1e293b; min-height: calc(100vh - 56px); }
-  header.col-header { width: 100%; max-width: 680px; padding: 10px 14px 0; display: flex; flex-direction: column; gap: 8px; }
+  header.col-header { width: 100%; max-width: 720px; padding: 10px 14px 0; display: flex; flex-direction: column; gap: 8px; }
   h1.col-title { font-size: 19px; color: #9d174d; margin: 0; }
   .page-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
   .tab-btn { border: 2px solid #f9a8d4; background: white; color: #be185d; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: bold; cursor: pointer; white-space: nowrap; }
   .tab-btn.active { background: #db2777; color: white; border-color: #be185d; }
   .tab-btn.photo-tab { border-color: #67e8f9; color: #0e7490; }
   .tab-btn.photo-tab.active { background: #0891b2; border-color: #155e75; }
-  .canvas-wrapper { position: relative; width: 96%; max-width: 580px; margin: 6px 0; }
-  .canvas-container { width: 100%; background: #ffffff; border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); padding: 10px; border: 4px solid #ffffff; display: flex; justify-content: center; align-items: center; position: relative; overflow: hidden; }
-  #vectorBox svg { width: 100%; height: auto; max-height: 52vh; display: block; touch-action: manipulation; }
-  .region { fill: #ffffff; stroke: #222222; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; cursor: pointer; transition: fill 0.15s ease; }
-  .region:hover { filter: brightness(0.95); }
-  .no-fill { pointer-events: none; }
-  .ref-box, .ref-box * { pointer-events: none !important; }
-  #photoModePanel { display: none; width: 100%; flex-direction: column; align-items: center; gap: 8px; }
-  .upload-bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: 100%; }
-  .upload-label { background: #0891b2; color: white; padding: 8px 16px; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; }
-  .upload-label input { display: none; }
-  .photo-canvas-box { position: relative; width: 100%; background: white; border-radius: 18px; overflow: hidden; display: flex; justify-content: center; align-items: center; min-height: 220px; }
-  #photoCanvas { max-width: 100%; max-height: 46vh; cursor: crosshair; display: block; }
-  #originalRefBox { position: absolute; top: 10px; right: 10px; width: 115px; background: white; border: 3px solid #f59e0b; border-radius: 12px; padding: 3px; display: none; flex-direction: column; align-items: center; z-index: 10; }
-  #originalRefBox img { width: 100%; border-radius: 8px; display: block; }
-  #originalRefBox span { font-size: 10px; color: #92400e; font-weight: bold; }
-  .photo-tools { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+
+  .canvas-wrapper { position: relative; width: 96%; max-width: 680px; margin: 6px 0; }
+  .canvas-container { width: 100%; background: #ffffff; border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); padding: 10px; border: 4px solid #ffffff; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; overflow: hidden; min-height: 260px; }
+
+  #paintCanvas { max-width: 100%; max-height: 55vh; width: auto; height: auto; display: block; cursor: crosshair; touch-action: none; border-radius: 12px; }
+  #originalRefBox { position: absolute; top: 12px; right: 12px; width: 118px; background: white; border: 3px solid #f59e0b; border-radius: 12px; padding: 3px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); display: none; flex-direction: column; align-items: center; z-index: 10; pointer-events: none; }
+  #originalRefBox img { width: 100%; height: auto; max-height: 90px; object-fit: contain; border-radius: 8px; display: block; }
+  #originalRefBox span { font-size: 10px; color: #92400e; font-weight: bold; margin-top: 2px; }
+
+  .photo-tools { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; font-size: 13px; margin-bottom: 6px; }
   .tool-chip { background: #f1f5f9; border: 2px solid #cbd5e1; padding: 5px 10px; border-radius: 10px; cursor: pointer; font-weight: bold; color: #334155; }
   .tool-chip.active { background: #cffafe; border-color: #0891b2; color: #155e75; }
-  .controls { width: 100%; max-width: 680px; background: rgba(255, 255, 255, 0.92); border-top-left-radius: 28px; border-top-right-radius: 28px; padding: 10px 14px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .upload-label { background: #0891b2; color: white; padding: 7px 14px; border-radius: 12px; font-size: 13px; font-weight: bold; cursor: pointer; display: inline-block; }
+  .upload-label input { display: none; }
+  #fallbackNotice { display: none; flex-direction: column; align-items: center; gap: 8px; padding: 10px; text-align: center; color: #b91c1c; font-size: 13px; font-weight: bold; }
+
+  .controls { width: 100%; max-width: 720px; background: rgba(255, 255, 255, 0.92); border-top-left-radius: 28px; border-top-right-radius: 28px; padding: 10px 14px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; box-shadow: 0 -4px 20px rgba(0,0,0,0.08); }
   .palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: 100%; max-width: 500px; }
-  .color-btn { aspect-ratio: 1 / 1; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 3px 8px rgba(0,0,0,0.2); cursor: pointer; }
+  .color-btn { aspect-ratio: 1 / 1; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 3px 8px rgba(0,0,0,0.2); cursor: pointer; transition: transform 0.15s; }
   .color-btn.active { transform: scale(1.15); border: 4px solid #1e293b; box-shadow: 0 0 0 4px #fde047; }
-  .action-row { display: flex; gap: 8px; width: 100%; max-width: 500px; }
-  .action-btn { flex: 1; padding: 9px 10px; border-radius: 12px; border: none; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .action-row { display: flex; gap: 8px; width: 100%; max-width: 520px; flex-wrap: wrap; }
+  .action-btn { flex: 1; padding: 9px 10px; border-radius: 12px; border: none; font-size: 13px; font-weight: bold; cursor: pointer; }
   .btn-clear { background: #fee2e2; color: #b91c1c; }
+  .btn-undo { background: #fef3c7; color: #92400e; }
   .btn-sound { background: #e0f2fe; color: #0369a1; }
 
-  /* بازی */
+  /* ================= بخش بازی پسر ۱۱ ساله ================= */
   #gameApp { padding-top: 10px; }
   .game-hud { width: 96%; max-width: 600px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; background: rgba(15, 23, 42, 0.9); border: 2px solid #14b8a6; border-radius: 16px; padding: 8px 14px; font-size: 14px; font-weight: bold; color: #fde68a; box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
   .hud-item span { color: #5eead4; }
@@ -65,7 +63,7 @@
   .play-btn { margin-top: 6px; padding: 11px 26px; font-size: 17px; font-weight: bold; border-radius: 14px; border: none; background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0f172a; cursor: pointer; box-shadow: 0 5px 16px rgba(251, 191, 36, 0.45); }
   .game-hint { margin-top: 8px; font-size: 13px; color: #94a3b8; text-align: center; padding: 0 10px; }
 
-  /* پنل تلاوت */
+  /* ================= پنل تلاوت ================= */
   #recitationPanel { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.98); display: none; z-index: 100; overflow-y: auto; padding: 14px; direction: rtl; }
   #recitationPanel.active { display: block; }
   .recite-inner { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; align-items: center; }
@@ -124,44 +122,58 @@
   <button id="navGame" onclick="showApp('game')">🎮 بازی کاشی‌کاری (۱۱ ساله)</button>
 </nav>
 
+<!-- ==================== ۱) رنگ‌آمیزی ==================== -->
 <section id="coloringApp" class="app-section active">
   <header class="col-header">
-    <h1 class="col-title">🎨 رنگ‌آمیزی اسلامی ایرانی</h1>
+    <h1 class="col-title">🎨 رنگ‌آمیزی با طرح‌های واقعی</h1>
     <div class="page-tabs">
-      <button class="tab-btn active" onclick="switchTab('girlRose', this)">🌹 دخترک و گل محمدی</button>
-      <button class="tab-btn" onclick="switchTab('shrineDoves', this)">🕊️ حرم و کبوترها</button>
-      <button class="tab-btn" onclick="switchTab('prayerRug', this)">🤲 نماز و سجاده</button>
-      <button class="tab-btn" onclick="switchTab('ramadan', this)">🏮 فانوس و سفره افطار</button>
-      <button class="tab-btn" onclick="switchTab('persianGarden', this)">🕌 مسجد و باغ ایرانی</button>
+      <button class="tab-btn active" onclick="switchTab('tpl1', this)">👧 نقاشی ۱: دخترک با روسری</button>
+      <button class="tab-btn" onclick="switchTab('tpl2', this)">🏕️ نقاشی ۲: صحنه تاریخی</button>
+      <button class="tab-btn" onclick="switchTab('tpl3', this)">🐢 نقاشی ۳: دوستان زیر دریا</button>
       <button class="tab-btn photo-tab" onclick="switchTab('photo', this)">🖼️ عکس واقعی من</button>
     </div>
   </header>
+
   <div class="canvas-wrapper">
-    <div class="canvas-container" id="vectorBox"></div>
-    <div class="canvas-container" id="photoModePanel">
-      <div class="upload-bar">
-        <label class="upload-label">📷 انتخاب عکس واقعی<input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)"></label>
-        <div class="photo-tools">
-          <span class="tool-chip active" id="modeFill" onclick="setPaintMode('fill')">🪣 سطلی</span>
-          <span class="tool-chip" id="modeBrush" onclick="setPaintMode('brush')">🖌️ قلم‌مو</span>
-          <span class="tool-chip" onclick="reconvertPhoto()">🔄 بازسازی خطوط</span>
-        </div>
+    <div class="canvas-container">
+      <div class="photo-tools">
+        <span class="tool-chip active" id="toolBucket" onclick="setPaintTool('bucket')">🪣 رنگ‌آمیزی سطلی</span>
+        <span class="tool-chip" id="toolBrush" onclick="setPaintTool('brush')">🖌️ قلم‌مو</span>
+        <span class="tool-chip" id="toolEraser" onclick="setPaintTool('eraser')">🧽 پاک‌کن</span>
+        <label class="upload-label" id="photoUploadLabel" style="display:none;">
+          📷 انتخاب عکس واقعی
+          <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)">
+        </label>
       </div>
-      <div class="photo-canvas-box">
-        <div id="originalRefBox"><img id="originalRefImg" alt="عکس اصلی"><span>عکس اصلی (الگو)</span></div>
-        <canvas id="photoCanvas" width="600" height="420"></canvas>
+
+      <div id="fallbackNotice">
+        <span id="fallbackText"></span>
+        <label class="upload-label">
+          📂 انتخاب دستی همین تصویر از دستگاه
+          <input type="file" id="fallbackInput" accept="image/*" onchange="handleFallbackUpload(event)">
+        </label>
       </div>
+
+      <div id="originalRefBox">
+        <img id="originalRefImg" alt="طرح اصلی">
+        <span>طرح اصلی (الگو)</span>
+      </div>
+
+      <canvas id="paintCanvas" width="600" height="450"></canvas>
     </div>
   </div>
+
   <div class="controls">
     <div class="palette" id="palette"></div>
     <div class="action-row">
+      <button class="action-btn btn-undo" onclick="undoPaint()">↩️ یک قدم عقب</button>
       <button class="action-btn btn-clear" onclick="clearCurrent()">🧽 پاک کردن همه</button>
       <button class="action-btn btn-sound" id="soundBtn" onclick="toggleSound()">🔊 صدا: روشن</button>
     </div>
   </div>
 </section>
 
+<!-- ==================== ۲) بازی کاشی‌کاری ==================== -->
 <section id="gameApp" class="app-section">
   <div class="game-hud">
     <div class="hud-item">امتیاز: <span id="scoreVal">0</span></div>
@@ -180,6 +192,7 @@
   <div class="game-hint">کنترل: ماوس / لمس انگشت یا کلیدهای ⬅️ ➡️</div>
 </section>
 
+<!-- ==================== پنل تلاوت ==================== -->
 <div id="recitationPanel">
   <div class="recite-inner">
     <div class="recite-header">
@@ -235,7 +248,7 @@
 
 <script>
 // ==========================================================
-// ۱) رنگ‌آمیزی
+// ۱) موتور رنگ‌آمیزی روی عکس‌های واقعی (با تقویت خطوط)
 // ==========================================================
 const COLORS = [
   { hex: '#f472b6', name: 'صورتی' }, { hex: '#ec4899', name: 'صورتی پررنگ' },
@@ -245,7 +258,12 @@ const COLORS = [
   { hex: '#8b5cf6', name: 'بنفش' }, { hex: '#fb923c', name: 'نارنجی' },
   { hex: '#a16207', name: 'قهوه‌ای' }, { hex: '#ffffff', name: 'سفید / پاک‌کن' }
 ];
-let currentColor = '#f472b6', soundEnabled = true, currentTab = 'girlRose', paintMode = 'fill', uploadedImage = null;
+
+let currentColor = '#f472b6';
+let soundEnabled = true;
+let currentTab = 'tpl1';
+let paintTool = 'bucket'; // 'bucket' | 'brush' | 'eraser'
+
 const paletteEl = document.getElementById('palette');
 COLORS.forEach((c, idx) => {
   const btn = document.createElement('div');
@@ -254,12 +272,14 @@ COLORS.forEach((c, idx) => {
   if (c.hex === '#ffffff') btn.style.border = '3px dashed #94a3b8';
   btn.onclick = () => {
     currentColor = c.hex;
+    if (paintTool === 'eraser') setPaintTool('bucket');
     document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     playTone(520 + idx * 35);
   };
   paletteEl.appendChild(btn);
 });
+
 let audioCtx = null;
 function playTone(freq, dur = 0.1) {
   if (!soundEnabled) return;
@@ -277,142 +297,354 @@ function toggleSound() {
   soundEnabled = !soundEnabled;
   document.getElementById('soundBtn').innerText = soundEnabled ? '🔊 صدا: روشن' : '🔇 صدا: خاموش';
 }
-const PAGES = {
-  girlRose: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg"><path class="region" d="M20 380 L20 120 C20 35, 480 35, 480 120 L480 380 Z" /><circle class="region" cx="250" cy="105" r="34" /><path class="region" d="M140 375 C115 275, 155 175, 250 175 C345 175, 385 275, 360 375 Z" /><path class="region" d="M195 190 C195 140, 305 140, 305 190 C305 235, 275 250, 250 250 C225 250, 195 235, 195 190 Z" /><path class="region" d="M180 300 L320 300 L298 372 C295 382, 205 382, 202 372 Z" /><circle class="region" cx="222" cy="292" r="20" /><circle class="region" cx="250" cy="285" r="22" /><circle class="region" cx="278" cy="292" r="20" /><g class="ref-box" transform="translate(366, 8)"><rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/><text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text></g></svg>`,
-  shrineDoves: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg"><rect class="region" x="15" y="15" width="470" height="205" rx="18" /><path class="region" d="M170 190 C160 125, 215 98, 250 58 C285 98, 340 125, 330 190 Z" /><rect class="region" x="162" y="188" width="176" height="30" rx="6" /><rect class="region" x="140" y="218" width="220" height="110" rx="8" /><path class="region" d="M178 328 L178 282 C178 242, 322 242, 322 282 L322 328 Z" /><rect class="region" x="15" y="328" width="470" height="57" rx="12" /><ellipse class="region" cx="250" cy="362" rx="68" ry="16" /><g class="ref-box" transform="translate(366, 8)"><rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/><text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text></g></svg>`,
-  prayerRug: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg"><path class="region" d="M25 380 L25 150 C25 55, 475 55, 475 150 L475 380 Z" /><path class="region" d="M115 378 L155 215 L345 215 L385 378 Z" /><path class="region" d="M180 325 C170 235, 205 145, 250 145 C295 145, 330 235, 320 325 Z" /><ellipse class="region" cx="250" cy="192" rx="44" ry="48" /><g class="ref-box" transform="translate(366, 8)"><rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/><text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text></g></svg>`,
-  ramadan: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg"><rect class="region" x="15" y="15" width="470" height="370" rx="24" /><path class="region" d="M78 55 L132 55 L122 105 L88 105 Z" /><path class="region" d="M45 335 L455 335 L430 382 L70 382 Z" /><path class="region" d="M105 325 L185 325 L172 235 L118 235 Z" /><path class="region" d="M215 335 L315 335 C308 365, 222 365, 215 335 Z" /><g class="ref-box" transform="translate(366, 8)"><rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/><text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text></g></svg>`,
-  persianGarden: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg"><rect class="region" x="15" y="15" width="470" height="210" rx="20" /><circle class="region" cx="85" cy="78" r="34" /><path class="region" d="M170 180 C162 122, 212 98, 245 60 C278 98, 328 122, 320 180 Z" /><rect class="region" x="130" y="206" width="230" height="105" rx="10" /><path class="region" d="M15 305 L485 305 L485 385 L15 385 Z" /><ellipse class="region" cx="250" cy="358" rx="76" ry="22" /><g class="ref-box" transform="translate(366, 8)"><rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/><text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text></g></svg>`
-};
-function renderVectorTab(tabKey) {
-  const box = document.getElementById('vectorBox');
-  box.style.display = 'flex';
-  document.getElementById('photoModePanel').style.display = 'none';
-  box.innerHTML = PAGES[tabKey];
-  box.querySelectorAll('.region').forEach(reg => {
-    reg.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      reg.style.fill = currentColor;
-      playTone(680);
-    });
-  });
+
+function setPaintTool(tool) {
+  paintTool = tool;
+  document.getElementById('toolBucket').classList.toggle('active', tool === 'bucket');
+  document.getElementById('toolBrush').classList.toggle('active', tool === 'brush');
+  document.getElementById('toolEraser').classList.toggle('active', tool === 'eraser');
 }
+
+// --- مدیریت Canvas رنگ‌آمیزی ---
+const paintCanvas = document.getElementById('paintCanvas');
+const pCtx = paintCanvas.getContext('2d', { willReadFrequently: true });
+const refBox = document.getElementById('originalRefBox');
+const refImg = document.getElementById('originalRefImg');
+const fallbackNotice = document.getElementById('fallbackNotice');
+const fallbackText = document.getElementById('fallbackText');
+
+let lineMask = null; // 1 = خط مشکی (غیرقابل نفوذ)، 0 = ناحیه قابل رنگ
+let baseCleanImage = null; // تصویر تمیز اولیه برای پاک کردن
+let undoStack = [];
+let isBrushDown = false;
+
+const TEMPLATE_CANDIDATES = {
+  tpl1: ['./1.jpg', './1.jpeg', './1.png', './1.webp', './images/1.jpg', './images/1.png'],
+  tpl2: ['./2.jpg', './2.jpeg', './2.png', './2.webp', './images/2.jpg', './images/2.png'],
+  tpl3: ['./3.jpg', './3.jpeg', './3.png', './3.webp', './images/3.jpg', './images/3.png']
+};
+
 function switchTab(tabKey, btnEl) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   btnEl.classList.add('active');
   currentTab = tabKey;
+  fallbackNotice.style.display = 'none';
+  document.getElementById('photoUploadLabel').style.display = (tabKey === 'photo') ? 'inline-block' : 'none';
+
   if (tabKey === 'photo') {
-    document.getElementById('vectorBox').style.display = 'none';
-    document.getElementById('photoModePanel').style.display = 'flex';
-  } else renderVectorTab(tabKey);
+    refBox.style.display = 'none';
+    fallbackText.innerText = 'یک عکس واقعی (رنگی یا خطی) از دستگاهت انتخاب کن تا خودکار به طرح رنگ‌آمیزی تبدیل شود:';
+    fallbackNotice.style.display = 'flex';
+    fallbackNotice.querySelector('.upload-label').style.display = 'inline-block';
+    fallbackNotice.querySelector('span').innerText = 'برای شروع، از دکمه بالا «انتخاب عکس واقعی» استفاده کن.';
+    pCtx.fillStyle = '#ffffff';
+    pCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height);
+    return;
+  }
+
+  // بارگذاری خودکار یکی از عکس‌های آپلودشده در مخزن
+  tryLoadTemplateCandidates(tabKey);
 }
-function clearCurrent() {
-  if (currentTab === 'photo') { if (uploadedImage) reconvertPhoto(); }
-  else { document.querySelectorAll('#vectorBox .region').forEach(reg => reg.style.fill = '#ffffff'); }
+
+function tryLoadTemplateCandidates(key) {
+  const list = TEMPLATE_CANDIDATES[key] || [];
+  let idx = 0;
+
+  function tryNext() {
+    if (idx >= list.length) {
+      // اگر هیچ‌کدام پیدا نشد
+      refBox.style.display = 'none';
+      fallbackText.innerText = `عکس متناظر با این تب (مثلاً ${key === 'tpl1' ? '1.jpg' : key === 'tpl2' ? '2.jpg' : '3.jpg'}) در ریشه مخزن پیدا نشد. می‌توانی نام آن را به ${key === 'tpl1' ? '1.jpg' : key === 'tpl2' ? '2.jpg' : '3.jpg'} تغییر دهی یا همین‌جا فایل را انتخاب کنی:`;
+      fallbackNotice.style.display = 'flex';
+      fallbackNotice.querySelector('.upload-label').style.display = 'inline-block';
+      return;
+    }
+    const url = list[idx++];
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      fallbackNotice.style.display = 'none';
+      refImg.src = url;
+      refBox.style.display = 'flex';
+      processLoadedImage(img, true);
+    };
+    img.onerror = () => tryNext();
+    img.src = url + '?t=' + Date.now();
+  }
+  tryNext();
 }
-const photoCanvas = document.getElementById('photoCanvas');
-const ctxPhoto = photoCanvas.getContext('2d', { willReadFrequently: true });
-const refBox = document.getElementById('originalRefBox');
-const refImg = document.getElementById('originalRefImg');
-let photoLineData = null;
+
+function handleFallbackUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  loadLocalFile(file, true);
+}
+
 function handlePhotoUpload(e) {
-  const file = e.target.files[0]; if (!file) return;
+  const file = e.target.files[0];
+  if (!file) return;
+  loadLocalFile(file, false);
+}
+
+function loadLocalFile(file, isAlreadyLineArt) {
   const reader = new FileReader();
   reader.onload = (ev) => {
     const img = new Image();
     img.onload = () => {
-      uploadedImage = img; refImg.src = ev.target.result; refBox.style.display = 'flex';
-      convertPhotoToLineArt(img);
+      fallbackNotice.style.display = 'none';
+      refImg.src = ev.target.result;
+      refBox.style.display = 'flex';
+      processLoadedImage(img, isAlreadyLineArt);
+      playTone(620);
     };
     img.src = ev.target.result;
   };
   reader.readAsDataURL(file);
 }
-function convertPhotoToLineArt(img) {
-  const maxW = 600, maxH = 420;
+
+// تبدیل و تقویت خطوط برای جلوگیری از بیرون‌ریختن رنگ
+function processLoadedImage(img, alreadyLineArt) {
+  const maxW = 950, maxH = 680;
   let w = img.width, h = img.height;
   const scale = Math.min(maxW / w, maxH / h, 1);
-  w = Math.round(w * scale); h = Math.round(h * scale);
-  photoCanvas.width = w; photoCanvas.height = h;
-  ctxPhoto.drawImage(img, 0, 0, w, h);
-  const src = ctxPhoto.getImageData(0, 0, w, h).data;
-  const gray = new Float32Array(w * h);
-  for (let i = 0; i < w * h; i++) gray[i] = 0.299 * src[i * 4] + 0.587 * src[i * 4 + 1] + 0.114 * src[i * 4 + 2];
-  const out = ctxPhoto.createImageData(w, h);
-  for (let y = 1; y < h - 1; y++) {
-    for (let x = 1; x < w - 1; x++) {
-      const idx = y * w + x;
-      const gx = -gray[(y - 1) * w + (x - 1)] + gray[(y - 1) * w + (x + 1)] - 2 * gray[y * w + (x - 1)] + 2 * gray[y * w + (x + 1)] - gray[(y + 1) * w + (x - 1)] + gray[(y + 1) * w + (x + 1)];
-      const gy = -gray[(y - 1) * w + (x - 1)] - 2 * gray[(y - 1) * w + x] - gray[(y - 1) * w + (x + 1)] + gray[(y + 1) * w + (x - 1)] + 2 * gray[(y + 1) * w + x] + gray[(y + 1) * w + (x + 1)];
-      const isEdge = Math.hypot(gx, gy) > 115;
-      const p = idx * 4;
-      out.data[p] = isEdge ? 25 : 255; out.data[p + 1] = isEdge ? 25 : 255; out.data[p + 2] = isEdge ? 30 : 255; out.data[p + 3] = 255;
+  w = Math.max(100, Math.round(w * scale));
+  h = Math.max(100, Math.round(h * scale));
+
+  paintCanvas.width = w;
+  paintCanvas.height = h;
+
+  // رسم اولیه
+  pCtx.fillStyle = '#ffffff';
+  pCtx.fillRect(0, 0, w, h);
+  pCtx.drawImage(img, 0, 0, w, h);
+
+  const srcData = pCtx.getImageData(0, 0, w, h);
+  const src = srcData.data;
+  const gray = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    gray[i] = Math.round(0.299 * src[i * 4] + 0.587 * src[i * 4 + 1] + 0.114 * src[i * 4 + 2]);
+  }
+
+  // ساخت ماسک خطوط
+  const mask = new Uint8Array(w * h);
+  const outData = pCtx.createImageData(w, h);
+
+  if (alreadyLineArt) {
+    // برای نقاشی‌های خطی: آستانه‌گیری + ضخیم‌سازی ۱ پیکسلی خطوط برای بسته شدن ریزشکاف‌ها
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const idx = y * w + x;
+        let minLum = gray[idx];
+        if (x > 0) minLum = Math.min(minLum, gray[idx - 1]);
+        if (x < w - 1) minLum = Math.min(minLum, gray[idx + 1]);
+        if (y > 0) minLum = Math.min(minLum, gray[idx - w]);
+        if (y < h - 1) minLum = Math.min(minLum, gray[idx + w]);
+        if (x > 0 && y > 0) minLum = Math.min(minLum, gray[idx - w - 1]);
+        if (x < w - 1 && y > 0) minLum = Math.min(minLum, gray[idx - w + 1]);
+        if (x > 0 && y < h - 1) minLum = Math.min(minLum, gray[idx + w - 1]);
+        if (x < w - 1 && y < h - 1) minLum = Math.min(minLum, gray[idx + w + 1]);
+
+        const isLine = minLum < 195;
+        mask[idx] = isLine ? 1 : 0;
+        const p = idx * 4;
+        if (isLine) {
+          outData.data[p] = 22; outData.data[p + 1] = 22; outData.data[p + 2] = 26; outData.data[p + 3] = 255;
+        } else {
+          outData.data[p] = 255; outData.data[p + 1] = 255; outData.data[p + 2] = 255; outData.data[p + 3] = 255;
+        }
+      }
+    }
+  } else {
+    // برای عکس واقعی رنگی: استخراج لبه‌ها (سوبل) + محلی
+    const localAvg = boxBlur(gray, w, h, 8);
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const idx = y * w + x;
+        const gx = -gray[(y - 1) * w + (x - 1)] + gray[(y - 1) * w + (x + 1)]
+          - 2 * gray[y * w + (x - 1)] + 2 * gray[y * w + (x + 1)]
+          - gray[(y + 1) * w + (x - 1)] + gray[(y + 1) * w + (x + 1)];
+        const gy = -gray[(y - 1) * w + (x - 1)] - 2 * gray[(y - 1) * w + x] - gray[(y - 1) * w + (x + 1)]
+          + gray[(y + 1) * w + (x - 1)] + 2 * gray[(y + 1) * w + x] + gray[(y + 1) * w + (x + 1)];
+        const grad = Math.hypot(gx, gy);
+        const diff = Math.abs(localAvg[idx] - gray[idx]);
+        const isEdge = grad > 105 || diff > 22;
+        mask[idx] = isEdge ? 1 : 0;
+        const p = idx * 4;
+        if (isEdge) {
+          outData.data[p] = 22; outData.data[p + 1] = 22; outData.data[p + 2] = 26; outData.data[p + 3] = 255;
+        } else {
+          outData.data[p] = 255; outData.data[p + 1] = 255; outData.data[p + 2] = 255; outData.data[p + 3] = 255;
+        }
+      }
     }
   }
-  ctxPhoto.putImageData(out, 0, 0);
-  photoLineData = ctxPhoto.getImageData(0, 0, w, h);
+
+  pCtx.putImageData(outData, 0, 0);
+  lineMask = mask;
+  baseCleanImage = outData;
+  undoStack = [];
 }
-function reconvertPhoto() { if (uploadedImage) convertPhotoToLineArt(uploadedImage); }
-function setPaintMode(m) {
-  paintMode = m;
-  document.getElementById('modeFill').classList.toggle('active', m === 'fill');
-  document.getElementById('modeBrush').classList.toggle('active', m === 'brush');
+
+function boxBlur(arr, w, h, radius) {
+  const res = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let sum = 0, count = 0;
+      for (let dy = -radius; dy <= radius; dy += 2) {
+        const ny = y + dy;
+        if (ny < 0 || ny >= h) continue;
+        for (let dx = -radius; dx <= radius; dx += 2) {
+          const nx = x + dx;
+          if (nx < 0 || nx >= w) continue;
+          sum += arr[ny * w + nx]; count++;
+        }
+      }
+      res[y * w + x] = Math.round(sum / count);
+    }
+  }
+  return res;
 }
-function hexToRgb(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
-function paintBrush(cx, cy, hex) {
-  const w = photoCanvas.width, h = photoCanvas.height, radius = 10;
-  ctxPhoto.fillStyle = hex;
+
+function pushUndoSnapshot() {
+  if (!paintCanvas.width || !paintCanvas.height) return;
+  try {
+    const snap = pCtx.getImageData(0, 0, paintCanvas.width, paintCanvas.height);
+    undoStack.push(snap);
+    if (undoStack.length > 8) undoStack.shift();
+  } catch (e) {}
+}
+
+function undoPaint() {
+  if (undoStack.length === 0) {
+    playTone(300, 0.08);
+    return;
+  }
+  const snap = undoStack.pop();
+  pCtx.putImageData(snap, 0, 0);
+  playTone(460, 0.08);
+}
+
+function clearCurrent() {
+  if (currentTab === 'photo') {
+    if (baseCleanImage) pCtx.putImageData(baseCleanImage, 0, 0);
+    else { pCtx.fillStyle = '#ffffff'; pCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height); }
+  } else {
+    if (baseCleanImage) {
+      pushUndoSnapshot();
+      pCtx.putImageData(baseCleanImage, 0, 0);
+    }
+  }
+  playTone(380, 0.1);
+}
+
+function getCanvasCoords(e) {
+  const rect = paintCanvas.getBoundingClientRect();
+  const scaleX = paintCanvas.width / rect.width;
+  const scaleY = paintCanvas.height / rect.height;
+  return {
+    x: Math.floor((e.clientX - rect.left) * scaleX),
+    y: Math.floor((e.clientY - rect.top) * scaleY)
+  };
+}
+
+paintCanvas.addEventListener('pointerdown', (e) => {
+  if (!lineMask) return;
+  e.preventDefault();
+  const { x, y } = getCanvasCoords(e);
+  if (x < 0 || y < 0 || x >= paintCanvas.width || y >= paintCanvas.height) return;
+
+  pushUndoSnapshot();
+
+  if (paintTool === 'bucket') {
+    floodFillCanvas(x, y, currentColor);
+    playTone(680, 0.08);
+  } else {
+    isBrushDown = true;
+    const col = paintTool === 'eraser' ? '#ffffff' : currentColor;
+    paintBrushAt(x, y, col);
+  }
+});
+
+paintCanvas.addEventListener('pointermove', (e) => {
+  if (!isBrushDown || !lineMask) return;
+  const { x, y } = getCanvasCoords(e);
+  const col = paintTool === 'eraser' ? '#ffffff' : currentColor;
+  paintBrushAt(x, y, col);
+});
+
+window.addEventListener('pointerup', () => { isBrushDown = false; });
+
+function hexToRgb(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function paintBrushAt(cx, cy, hex) {
+  const w = paintCanvas.width, h = paintCanvas.height;
+  const radius = 12;
+  const imgData = pCtx.getImageData(0, 0, w, h);
+  const data = imgData.data;
+  const [fr, fg, fb] = hexToRgb(hex);
+
   for (let dy = -radius; dy <= radius; dy++) {
     for (let dx = -radius; dx <= radius; dx++) {
       if (dx * dx + dy * dy > radius * radius) continue;
       const x = cx + dx, y = cy + dy;
       if (x < 0 || x >= w || y < 0 || y >= h) continue;
-      if (ctxPhoto.getImageData(x, y, 1, 1).data[0] > 80) ctxPhoto.fillRect(x, y, 1, 1);
+      const idx = y * w + x;
+      // روی خطوط مشکی رنگ نزن (مگر در حالت پاک‌کن که همان خطوط می‌مانند)
+      if (lineMask && lineMask[idx] === 1) continue;
+      const p = idx * 4;
+      data[p] = fr; data[p + 1] = fg; data[p + 2] = fb; data[p + 3] = 255;
     }
   }
+  pCtx.putImageData(imgData, 0, 0);
 }
-function floodFill(startX, startY, hex) {
-  const w = photoCanvas.width, h = photoCanvas.height;
+
+function floodFillCanvas(startX, startY, hex) {
+  const w = paintCanvas.width, h = paintCanvas.height;
   if (startX < 0 || startY < 0 || startX >= w || startY >= h) return;
-  const imgData = ctxPhoto.getImageData(0, 0, w, h);
-  const data = imgData.data, startIdx = (startY * w + startX) * 4;
-  if (data[startIdx] < 90 && data[startIdx + 1] < 90 && data[startIdx + 2] < 90) return;
-  const targetR = data[startIdx], targetG = data[startIdx + 1], targetB = data[startIdx + 2];
-  const [fillR, fillG, fillB] = hexToRgb(hex), tolerance = 45;
-  const visited = new Uint8Array(w * h), stack = [[startX, startY]];
+  const startIdx = startY * w + startX;
+  if (lineMask && lineMask[startIdx] === 1) return; // روی خط مشکی کلیک شد
+
+  const imgData = pCtx.getImageData(0, 0, w, h);
+  const data = imgData.data;
+  const sp = startIdx * 4;
+  const targetR = data[sp], targetG = data[sp + 1], targetB = data[sp + 2];
+  const [fillR, fillG, fillB] = hexToRgb(hex);
+  const tolerance = 42;
+
+  if (Math.abs(targetR - fillR) <= 3 && Math.abs(targetG - fillG) <= 3 && Math.abs(targetB - fillB) <= 3) return;
+
+  const visited = new Uint8Array(w * h);
+  const stack = [[startX, startY]];
+
   while (stack.length > 0) {
     const [x, y] = stack.pop();
-    const p = y * w + x;
-    if (visited[p]) continue; visited[p] = 1;
-    const i = p * 4, cr = data[i], cg = data[i + 1], cb = data[i + 2];
+    const idx = y * w + x;
+    if (visited[idx]) continue;
+    visited[idx] = 1;
+
+    if (lineMask && lineMask[idx] === 1) continue;
+
+    const p = idx * 4;
+    const cr = data[p], cg = data[p + 1], cb = data[p + 2];
     if (cr < 85 && cg < 85 && cb < 85) continue;
-    if (Math.abs(cr - targetR) <= tolerance && Math.abs(cg - targetG) <= tolerance && Math.abs(cb - targetB) <= tolerance) {
-      data[i] = fillR; data[i + 1] = fillG; data[i + 2] = fillB; data[i + 3] = 255;
+
+    if (
+      Math.abs(cr - targetR) <= tolerance &&
+      Math.abs(cg - targetG) <= tolerance &&
+      Math.abs(cb - targetB) <= tolerance
+    ) {
+      data[p] = fillR; data[p + 1] = fillG; data[p + 2] = fillB; data[p + 3] = 255;
       if (x > 0) stack.push([x - 1, y]);
       if (x < w - 1) stack.push([x + 1, y]);
       if (y > 0) stack.push([x, y - 1]);
       if (y < h - 1) stack.push([x, y + 1]);
     }
   }
-  ctxPhoto.putImageData(imgData, 0, 0);
+  pCtx.putImageData(imgData, 0, 0);
 }
-let isBrushingPhoto = false;
-photoCanvas.addEventListener('pointerdown', e => {
-  if (!photoLineData && !uploadedImage) return;
-  const rect = photoCanvas.getBoundingClientRect();
-  const x = Math.floor((e.clientX - rect.left) * (photoCanvas.width / rect.width));
-  const y = Math.floor((e.clientY - rect.top) * (photoCanvas.height / rect.height));
-  if (paintMode === 'fill') { floodFill(x, y, currentColor); playTone(690); }
-  else { isBrushingPhoto = true; paintBrush(x, y, currentColor); }
-});
-photoCanvas.addEventListener('pointermove', e => {
-  if (!isBrushingPhoto || paintMode !== 'brush') return;
-  const rect = photoCanvas.getBoundingClientRect();
-  const x = Math.floor((e.clientX - rect.left) * (photoCanvas.width / rect.width));
-  const y = Math.floor((e.clientY - rect.top) * (photoCanvas.height / rect.height));
-  paintBrush(x, y, currentColor);
-});
-window.addEventListener('pointerup', () => { isBrushingPhoto = false; });
 
 // ==========================================================
 // ۲) داده ۲۴ آیه سوره حشر
@@ -790,8 +1022,6 @@ function resetCurrentChunk() {
   resetWordHighlights(); feedbackBox.className = 'feedback-box'; feedbackBox.innerText = '';
   micStatusEl.innerText = 'دوباره تلاش کن!';
 }
-
-// تطبیق کلمه‌به‌کلمه با الگوریتم فاصله لونشتاین
 function singleWordSim(a, b) {
   if (a === b) return 1;
   if (!a || !b) return 0;
@@ -806,7 +1036,6 @@ function singleWordSim(a, b) {
   }
   return 1 - dp[m][n] / Math.max(m, n);
 }
-
 function alignWords(targetWords, spokenWords) {
   const m = targetWords.length, n = spokenWords.length;
   const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
@@ -833,19 +1062,16 @@ function alignWords(targetWords, spokenWords) {
       const sim = singleWordSim(targetWords[i - 1].norm, spokenWords[j - 1]);
       results[i - 1] = sim >= 0.9 ? 'correct' : (sim >= 0.62 ? 'partial' : 'missed');
       i--; j--;
-    } else if (a === 'skip_target') {
-      results[i - 1] = 'missed'; i--;
-    } else { j--; }
+    } else if (a === 'skip_target') { results[i - 1] = 'missed'; i--; }
+    else { j--; }
   }
   while (i > 0) { results[i - 1] = 'missed'; i--; }
   return results;
 }
-
 function evaluateChunkRecitation(transcript, confidence) {
   const spokenWords = transcript.trim().split(/\s+/).map(normalizeWord).filter(Boolean);
   const targetWords = expectedTargetWords;
   const statuses = alignWords(targetWords, spokenWords);
-
   let correctCount = 0, partialCount = 0;
   targetWords.forEach((tw, idx) => {
     const st = statuses[idx];
@@ -854,15 +1080,12 @@ function evaluateChunkRecitation(transcript, confidence) {
     else if (st === 'partial') { tw.el.classList.add('word-partial'); partialCount++; }
     else { tw.el.classList.add('word-missed'); }
   });
-
   const scoreRatio = targetWords.length > 0 ? (correctCount + partialCount * 0.5) / targetWords.length : 0;
   const passed = scoreRatio >= 0.62;
-
   if (passed) {
     feedbackBox.className = 'feedback-box feedback-success';
     feedbackBox.innerText = `✅ آفرین! این بخش را خوب خواندی (${Math.round(scoreRatio * 100)}٪)`;
     playTone(820, 0.2);
-
     if (currentChunkIndex < currentChunks.length - 1) {
       currentChunkIndex++;
       setTimeout(() => {
@@ -872,7 +1095,6 @@ function evaluateChunkRecitation(transcript, confidence) {
         feedbackBox.innerText = '✨ بخش قبل عالی بود! بخش بعدی را شروع کن.';
       }, 1200);
     } else {
-      // کل آیه کامل شد
       completeActiveVerse(correctCount === targetWords.length);
     }
   } else {
@@ -882,25 +1104,19 @@ function evaluateChunkRecitation(transcript, confidence) {
     playTone(300, 0.2);
   }
 }
-
 function completeActiveVerse(isPerfect) {
-  if (!savedProgress.completedVerses.includes(activeVerseNumber)) {
-    savedProgress.completedVerses.push(activeVerseNumber);
-  }
+  if (!savedProgress.completedVerses.includes(activeVerseNumber)) savedProgress.completedVerses.push(activeVerseNumber);
   savedProgress.streak = (savedProgress.streak || 0) + 1;
   if (savedProgress.completedVerses.length >= 1) unlockBadge('first_verse');
   if (savedProgress.streak >= 3) unlockBadge('three_streak');
   if (isPerfect) unlockBadge('perfect_verse');
   if (savedProgress.completedVerses.length >= 12) unlockBadge('half_surah');
   if (savedProgress.completedVerses.length >= 24) unlockBadge('full_surah');
-  saveProgress();
-  renderDomeMap();
-
+  saveProgress(); renderDomeMap();
   feedbackBox.className = 'feedback-box feedback-success';
   feedbackBox.innerText = `🎉 مبارک! آیه ${activeVerseNumber} کامل شد و ۲ جان جدید گرفتی!`;
   micStatusEl.innerText = 'بازگشت به بازی...';
   playTone(980, 0.3);
-
   lives = 2; updateHUD();
   setTimeout(() => {
     recitationPanel.classList.remove('active');
@@ -908,8 +1124,6 @@ function completeActiveVerse(isPerfect) {
     resetBallAndPaddle(); gameRunning = true; overlay.classList.add('hidden');
   }, 1600);
 }
-
-// تأیید والدین با ضرب ساده
 let parentExpectedMath = 0;
 function openParentConfirm() {
   const a = Math.floor(Math.random() * 6) + 4;
@@ -921,16 +1135,9 @@ function openParentConfirm() {
 }
 function checkParentMath() {
   const val = parseInt(document.getElementById('parentMathInput').value, 10);
-  if (val === parentExpectedMath) {
-    parentConfirmBox.classList.remove('active');
-    completeActiveVerse(false);
-  } else {
-    feedbackBox.className = 'feedback-box feedback-fail';
-    feedbackBox.innerText = '❌ حاصل ضرب درست نیست.';
-  }
+  if (val === parentExpectedMath) { parentConfirmBox.classList.remove('active'); completeActiveVerse(false); }
+  else { feedbackBox.className = 'feedback-box feedback-fail'; feedbackBox.innerText = '❌ حاصل ضرب درست نیست.'; }
 }
-
-// موج میکروفون
 async function startMicWave() {
   try {
     audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -989,7 +1196,7 @@ function showApp(appName) {
 }
 
 loadProgress();
-renderVectorTab('girlRose');
+tryLoadTemplateCandidates('tpl1');
 drawGame();
 requestAnimationFrame(gameLoop);
 </script>
