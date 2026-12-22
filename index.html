@@ -5,458 +5,85 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>رنگ‌آمیزی و بازی کاشی‌کاری با تلاوت قرآن</title>
 <style>
-  * {
-    box-sizing: border-box;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-  body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Tahoma', 'Vazirmatn', sans-serif;
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f766e 100%);
-    min-height: 100vh;
-    color: #f8fafc;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    overflow-x: hidden;
-  }
-
-  /* منوی اصلی انتخاب بازی */
-  .main-nav {
-    width: 100%;
-    background: rgba(15, 23, 42, 0.85);
-    backdrop-filter: blur(8px);
-    padding: 10px 14px;
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    border-bottom: 2px solid rgba(251, 191, 36, 0.35);
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
-  .main-nav button {
-    padding: 9px 18px;
-    border-radius: 999px;
-    border: 2px solid #fbbf24;
-    background: transparent;
-    color: #fde68a;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .main-nav button.active {
-    background: #fbbf24;
-    color: #0f172a;
-    box-shadow: 0 0 14px rgba(251, 191, 36, 0.5);
-  }
-
-  .app-section {
-    width: 100%;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    padding-bottom: 14px;
-  }
-  .app-section.active {
-    display: flex;
-  }
-
-  /* ================= بخش رنگ‌آمیزی ================= */
-  #coloringApp {
-    background: linear-gradient(135deg, #fdf2f8 0%, #ecfeff 100%);
-    color: #1e293b;
-    min-height: calc(100vh - 56px);
-  }
-  header.col-header {
-    width: 100%;
-    max-width: 680px;
-    padding: 10px 14px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  h1.col-title {
-    font-size: 19px;
-    color: #9d174d;
-    margin: 0;
-  }
-  .page-tabs {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-  }
-  .tab-btn {
-    border: 2px solid #f9a8d4;
-    background: white;
-    color: #be185d;
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .tab-btn.active {
-    background: #db2777;
-    color: white;
-    border-color: #be185d;
-  }
-  .tab-btn.photo-tab {
-    border-color: #67e8f9;
-    color: #0e7490;
-  }
-  .tab-btn.photo-tab.active {
-    background: #0891b2;
-    border-color: #155e75;
-  }
-
-  .canvas-wrapper {
-    position: relative;
-    width: 96%;
-    max-width: 580px;
-    margin: 6px 0;
-  }
-  .canvas-container {
-    width: 100%;
-    background: #ffffff;
-    border-radius: 24px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    padding: 10px;
-    border: 4px solid #ffffff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-  }
-  #vectorBox svg {
-    width: 100%;
-    height: auto;
-    max-height: 52vh;
-    display: block;
-    touch-action: manipulation;
-  }
-  .region {
-    fill: #ffffff;
-    stroke: #222222;
-    stroke-width: 3.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    cursor: pointer;
-    transition: fill 0.15s ease;
-  }
+  * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 0; font-family: 'Tahoma', 'Vazirmatn', sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f766e 100%); min-height: 100vh; color: #f8fafc; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; }
+  .main-nav { width: 100%; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); padding: 10px 14px; display: flex; justify-content: center; gap: 12px; border-bottom: 2px solid rgba(251, 191, 36, 0.35); position: sticky; top: 0; z-index: 50; }
+  .main-nav button { padding: 9px 18px; border-radius: 999px; border: 2px solid #fbbf24; background: transparent; color: #fde68a; font-size: 15px; font-weight: bold; cursor: pointer; transition: all 0.2s; }
+  .main-nav button.active { background: #fbbf24; color: #0f172a; box-shadow: 0 0 14px rgba(251, 191, 36, 0.5); }
+  .app-section { width: 100%; display: none; flex-direction: column; align-items: center; padding-bottom: 14px; }
+  .app-section.active { display: flex; }
+  #coloringApp { background: linear-gradient(135deg, #fdf2f8 0%, #ecfeff 100%); color: #1e293b; min-height: calc(100vh - 56px); }
+  header.col-header { width: 100%; max-width: 680px; padding: 10px 14px 0; display: flex; flex-direction: column; gap: 8px; }
+  h1.col-title { font-size: 19px; color: #9d174d; margin: 0; }
+  .page-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+  .tab-btn { border: 2px solid #f9a8d4; background: white; color: #be185d; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+  .tab-btn.active { background: #db2777; color: white; border-color: #be185d; }
+  .tab-btn.photo-tab { border-color: #67e8f9; color: #0e7490; }
+  .tab-btn.photo-tab.active { background: #0891b2; border-color: #155e75; }
+  .canvas-wrapper { position: relative; width: 96%; max-width: 580px; margin: 6px 0; }
+  .canvas-container { width: 100%; background: #ffffff; border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); padding: 10px; border: 4px solid #ffffff; display: flex; justify-content: center; align-items: center; position: relative; overflow: hidden; }
+  #vectorBox svg { width: 100%; height: auto; max-height: 52vh; display: block; touch-action: manipulation; }
+  .region { fill: #ffffff; stroke: #222222; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; cursor: pointer; transition: fill 0.15s ease; }
   .region:hover { filter: brightness(0.95); }
   .no-fill { pointer-events: none; }
   .ref-box, .ref-box * { pointer-events: none !important; }
-
-  #photoModePanel {
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-  }
-  .upload-bar {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 100%;
-  }
-  .upload-label {
-    background: #0891b2;
-    color: white;
-    padding: 8px 16px;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-  }
+  #photoModePanel { display: none; width: 100%; flex-direction: column; align-items: center; gap: 8px; }
+  .upload-bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: 100%; }
+  .upload-label { background: #0891b2; color: white; padding: 8px 16px; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; }
   .upload-label input { display: none; }
-  .photo-canvas-box {
-    position: relative;
-    width: 100%;
-    background: white;
-    border-radius: 18px;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 220px;
-  }
-  #photoCanvas {
-    max-width: 100%;
-    max-height: 46vh;
-    cursor: crosshair;
-    display: block;
-  }
-  #originalRefBox {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    width: 115px;
-    background: white;
-    border: 3px solid #f59e0b;
-    border-radius: 12px;
-    padding: 3px;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    z-index: 10;
-  }
+  .photo-canvas-box { position: relative; width: 100%; background: white; border-radius: 18px; overflow: hidden; display: flex; justify-content: center; align-items: center; min-height: 220px; }
+  #photoCanvas { max-width: 100%; max-height: 46vh; cursor: crosshair; display: block; }
+  #originalRefBox { position: absolute; top: 10px; right: 10px; width: 115px; background: white; border: 3px solid #f59e0b; border-radius: 12px; padding: 3px; display: none; flex-direction: column; align-items: center; z-index: 10; }
   #originalRefBox img { width: 100%; border-radius: 8px; display: block; }
   #originalRefBox span { font-size: 10px; color: #92400e; font-weight: bold; }
   .photo-tools { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; }
-  .tool-chip {
-    background: #f1f5f9;
-    border: 2px solid #cbd5e1;
-    padding: 5px 10px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: bold;
-    color: #334155;
-  }
+  .tool-chip { background: #f1f5f9; border: 2px solid #cbd5e1; padding: 5px 10px; border-radius: 10px; cursor: pointer; font-weight: bold; color: #334155; }
   .tool-chip.active { background: #cffafe; border-color: #0891b2; color: #155e75; }
-
-  .controls {
-    width: 100%;
-    max-width: 680px;
-    background: rgba(255, 255, 255, 0.92);
-    border-top-left-radius: 28px;
-    border-top-right-radius: 28px;
-    padding: 10px 14px 14px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-  }
-  .palette {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 8px;
-    width: 100%;
-    max-width: 500px;
-  }
-  .color-btn {
-    aspect-ratio: 1 / 1;
-    border-radius: 50%;
-    border: 4px solid #ffffff;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
-    cursor: pointer;
-  }
-  .color-btn.active {
-    transform: scale(1.15);
-    border: 4px solid #1e293b;
-    box-shadow: 0 0 0 4px #fde047;
-  }
-  .action-row {
-    display: flex;
-    gap: 8px;
-    width: 100%;
-    max-width: 500px;
-  }
-  .action-btn {
-    flex: 1;
-    padding: 9px 10px;
-    border-radius: 12px;
-    border: none;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-  }
+  .controls { width: 100%; max-width: 680px; background: rgba(255, 255, 255, 0.92); border-top-left-radius: 28px; border-top-right-radius: 28px; padding: 10px 14px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: 100%; max-width: 500px; }
+  .color-btn { aspect-ratio: 1 / 1; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 3px 8px rgba(0,0,0,0.2); cursor: pointer; }
+  .color-btn.active { transform: scale(1.15); border: 4px solid #1e293b; box-shadow: 0 0 0 4px #fde047; }
+  .action-row { display: flex; gap: 8px; width: 100%; max-width: 500px; }
+  .action-btn { flex: 1; padding: 9px 10px; border-radius: 12px; border: none; font-size: 14px; font-weight: bold; cursor: pointer; }
   .btn-clear { background: #fee2e2; color: #b91c1c; }
   .btn-sound { background: #e0f2fe; color: #0369a1; }
-
-  /* ================= بخش بازی پسر ۱۱ ساله ================= */
-  #gameApp {
-    padding-top: 10px;
-  }
-  .game-hud {
-    width: 96%;
-    max-width: 600px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(15, 23, 42, 0.9);
-    border: 2px solid #14b8a6;
-    border-radius: 16px;
-    padding: 8px 14px;
-    font-size: 15px;
-    font-weight: bold;
-    color: #fde68a;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
-  }
+  #gameApp { padding-top: 10px; }
+  .game-hud { width: 96%; max-width: 600px; display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.9); border: 2px solid #14b8a6; border-radius: 16px; padding: 8px 14px; font-size: 15px; font-weight: bold; color: #fde68a; box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
   .hud-item span { color: #5eead4; }
-  .game-wrapper {
-    position: relative;
-    width: 96%;
-    max-width: 600px;
-    margin-top: 10px;
-    background: #020617;
-    border-radius: 20px;
-    border: 4px solid #fbbf24;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
-    overflow: hidden;
-  }
-  #gameCanvas {
-    width: 100%;
-    height: auto;
-    display: block;
-    touch-action: none;
-    cursor: none;
-  }
-  .game-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(2, 6, 23, 0.85);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    text-align: center;
-    padding: 20px;
-    z-index: 20;
-  }
+  .game-wrapper { position: relative; width: 96%; max-width: 600px; margin-top: 10px; background: #020617; border-radius: 20px; border: 4px solid #fbbf24; box-shadow: 0 12px 30px rgba(0,0,0,0.6); overflow: hidden; }
+  #gameCanvas { width: 100%; height: auto; display: block; touch-action: none; cursor: none; }
+  .game-overlay { position: absolute; inset: 0; background: rgba(2, 6, 23, 0.85); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; text-align: center; padding: 20px; z-index: 20; }
   .game-overlay.hidden { display: none; }
-  .game-overlay h2 {
-    margin: 0;
-    font-size: 24px;
-    color: #fde047;
-  }
-  .game-overlay p {
-    margin: 0;
-    font-size: 15px;
-    color: #e2e8f0;
-    line-height: 1.7;
-  }
-  .play-btn {
-    margin-top: 6px;
-    padding: 11px 26px;
-    font-size: 17px;
-    font-weight: bold;
-    border-radius: 14px;
-    border: none;
-    background: linear-gradient(135deg, #fbbf24, #f59e0b);
-    color: #0f172a;
-    cursor: pointer;
-    box-shadow: 0 5px 16px rgba(251, 191, 36, 0.45);
-  }
-  .game-hint {
-    margin-top: 8px;
-    font-size: 13px;
-    color: #94a3b8;
-    text-align: center;
-    padding: 0 10px;
-  }
-
-  /* ================= بخش تلاوت و بازگشت به بازی ================= */
-  #recitationPanel {
-    position: absolute;
-    inset: 0;
-    background: rgba(2, 6, 23, 0.96);
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-    padding: 20px;
-    z-index: 30;
-    text-align: center;
-    overflow-y: auto;
-  }
+  .game-overlay h2 { margin: 0; font-size: 24px; color: #fde047; }
+  .game-overlay p { margin: 0; font-size: 15px; color: #e2e8f0; line-height: 1.7; }
+  .play-btn { margin-top: 6px; padding: 11px 26px; font-size: 17px; font-weight: bold; border-radius: 14px; border: none; background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0f172a; cursor: pointer; box-shadow: 0 5px 16px rgba(251, 191, 36, 0.45); }
+  .game-hint { margin-top: 8px; font-size: 13px; color: #94a3b8; text-align: center; padding: 0 10px; }
+  #recitationPanel { position: absolute; inset: 0; background: rgba(2, 6, 23, 0.96); display: none; flex-direction: column; justify-content: center; align-items: center; gap: 14px; padding: 20px; z-index: 30; text-align: center; overflow-y: auto; }
   #recitationPanel.active { display: flex; }
-  #recitationPanel h2 {
-    margin: 0;
-    font-size: 21px;
-    color: #fde047;
-  }
-  #recitationPanel .verse-arabic {
-    font-size: 22px;
-    line-height: 1.9;
-    color: #ffffff;
-    direction: rtl;
-    font-family: 'Traditional Arabic', 'Amiri', 'Tahoma', serif;
-    background: rgba(15, 23, 42, 0.7);
-    padding: 14px 18px;
-    border-radius: 16px;
-    border: 2px solid #14b8a6;
-    max-width: 100%;
-  }
-  #recitationPanel .verse-translation {
-    font-size: 14px;
-    color: #94a3b8;
-    line-height: 1.7;
-  }
-  .recitation-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .recite-btn {
-    padding: 10px 20px;
-    border-radius: 14px;
-    border: none;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-  }
+  #recitationPanel h2 { margin: 0; font-size: 21px; color: #fde047; }
+  #recitationPanel .verse-arabic { font-size: 22px; line-height: 1.9; color: #ffffff; direction: rtl; font-family: 'Traditional Arabic', 'Amiri', 'Tahoma', serif; background: rgba(15, 23, 42, 0.7); padding: 14px 18px; border-radius: 16px; border: 2px solid #14b8a6; max-width: 100%; }
+  #recitationPanel .verse-translation { font-size: 14px; color: #94a3b8; line-height: 1.7; }
+  .recitation-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .recite-btn { padding: 10px 20px; border-radius: 14px; border: none; font-size: 15px; font-weight: bold; cursor: pointer; }
   .btn-listen { background: #0ea5e9; color: white; }
   .btn-mic { background: #ef4444; color: white; }
   .btn-mic.recording { background: #b91c1c; animation: pulse 1s infinite; }
+  .btn-manual { background: #6d28d9; color: white; display: none; }
   .btn-skip { background: #475569; color: #e2e8f0; }
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); }
-    70% { box-shadow: 0 0 0 14px rgba(239,68,68,0); }
-    100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
-  }
-
-  .mic-status {
-    font-size: 15px;
-    color: #5eead4;
-    min-height: 22px;
-  }
-  .feedback-box {
-    font-size: 16px;
-    font-weight: bold;
-    min-height: 26px;
-    padding: 6px 14px;
-    border-radius: 12px;
-  }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); } 70% { box-shadow: 0 0 0 14px rgba(239,68,68,0); } 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); } }
+  .mic-status { font-size: 15px; color: #5eead4; min-height: 22px; }
+  .feedback-box { font-size: 16px; font-weight: bold; min-height: 26px; padding: 6px 14px; border-radius: 12px; }
   .feedback-success { background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid #22c55e; }
   .feedback-fail { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid #ef4444; }
-
-  .mic-wave {
-    width: 100%;
-    max-width: 320px;
-    height: 48px;
-    background: rgba(15, 23, 42, 0.8);
-    border-radius: 12px;
-    border: 1px solid #334155;
-  }
-
-  .quran-progress {
-    font-size: 13px;
-    color: #94a3b8;
-  }
+  .mic-wave { width: 100%; max-width: 320px; height: 48px; background: rgba(15, 23, 42, 0.8); border-radius: 12px; border: 1px solid #334155; }
+  .quran-progress { font-size: 13px; color: #94a3b8; }
 </style>
 </head>
 <body>
-
-<!-- منوی انتخاب بین دو بازی -->
 <nav class="main-nav">
   <button id="navColoring" class="active" onclick="showApp('coloring')">🎨 رنگ‌آمیزی</button>
   <button id="navGame" onclick="showApp('game')">🎮 بازی کاشی‌کاری (۱۱ ساله)</button>
 </nav>
-
-<!-- ==================== ۱) برنامه رنگ‌آمیزی ==================== -->
 <section id="coloringApp" class="app-section active">
   <header class="col-header">
     <h1 class="col-title">🎨 رنگ‌آمیزی اسلامی ایرانی</h1>
@@ -469,15 +96,11 @@
       <button class="tab-btn photo-tab" onclick="switchTab('photo', this)">🖼️ عکس واقعی من</button>
     </div>
   </header>
-
   <div class="canvas-wrapper">
     <div class="canvas-container" id="vectorBox"></div>
     <div class="canvas-container" id="photoModePanel">
       <div class="upload-bar">
-        <label class="upload-label">
-          📷 انتخاب عکس واقعی
-          <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)">
-        </label>
+        <label class="upload-label">📷 انتخاب عکس واقعی<input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)"></label>
         <div class="photo-tools">
           <span class="tool-chip active" id="modeFill" onclick="setPaintMode('fill')">🪣 سطلی</span>
           <span class="tool-chip" id="modeBrush" onclick="setPaintMode('brush')">🖌️ قلم‌مو</span>
@@ -485,15 +108,11 @@
         </div>
       </div>
       <div class="photo-canvas-box">
-        <div id="originalRefBox">
-          <img id="originalRefImg" alt="عکس اصلی">
-          <span>عکس اصلی (الگو)</span>
-        </div>
+        <div id="originalRefBox"><img id="originalRefImg" alt="عکس اصلی"><span>عکس اصلی (الگو)</span></div>
         <canvas id="photoCanvas" width="600" height="420"></canvas>
       </div>
     </div>
   </div>
-
   <div class="controls">
     <div class="palette" id="palette"></div>
     <div class="action-row">
@@ -502,29 +121,19 @@
     </div>
   </div>
 </section>
-
-<!-- ==================== ۲) بازی کاشی‌کاری ==================== -->
 <section id="gameApp" class="app-section">
   <div class="game-hud">
     <div class="hud-item">امتیاز: <span id="scoreVal">0</span></div>
     <div class="hud-item">مرحله: <span id="levelVal">1</span></div>
     <div class="hud-item">جان: <span id="livesVal">❤️❤️</span></div>
   </div>
-
   <div class="game-wrapper">
     <canvas id="gameCanvas" width="600" height="420"></canvas>
-
-    <!-- اورلی شروع/پایان -->
     <div class="game-overlay" id="gameOverlay">
       <h2 id="overlayTitle">🕌 شکستن کاشی‌های گنبد</h2>
-      <p id="overlayDesc">
-        با ماوس، لمس صفحه یا کلیدهای چپ و راست، سپر طلایی را حرکت بده و توپ را به سمت کاشی‌ها بفرست.<br>
-        اگر جانت تمام شد، با تلاوت درست سوره حشر دوباره جان می‌گیری!
-      </p>
+      <p id="overlayDesc">با ماوس، لمس صفحه یا کلیدهای چپ و راست، سپر طلایی را حرکت بده و توپ را به سمت کاشی‌ها بفرست.<br>اگر جانت تمام شد، با تلاوت درست سوره حشر دوباره جان می‌گیری!</p>
       <button class="play-btn" id="startBtn" onclick="startGame()">شروع بازی 🚀</button>
     </div>
-
-    <!-- پنل تلاوت برای بازیابی جان -->
     <div id="recitationPanel">
       <h2>📖 برای گرفتن جان جدید، این آیه را روان بخوان</h2>
       <div class="quran-progress" id="quranProgress"></div>
@@ -534,42 +143,28 @@
       <div class="recitation-actions">
         <button class="recite-btn btn-listen" onclick="playVerseAudio()">🔊 گوش دادن</button>
         <button class="recite-btn btn-mic" id="micBtn" onclick="toggleMic()">🎤 شروع خواندن</button>
+        <button class="recite-btn btn-manual" id="manualBtn" onclick="confirmManualRecitation()">✅ خواندم (تأیید دستی)</button>
         <button class="recite-btn btn-skip" onclick="nextVerse()">⏭️ آیه بعدی</button>
       </div>
       <div class="mic-status" id="micStatus">برای شروع، روی دکمه میکروفون بزنید</div>
       <div class="feedback-box" id="feedbackBox"></div>
     </div>
   </div>
-  <div class="game-hint">
-    کنترل: حرکت ماوس / لمس انگشت روی صفحه یا کلیدهای ⬅️ ➡️
-  </div>
+  <div class="game-hint">کنترل: حرکت ماوس / لمس انگشت روی صفحه یا کلیدهای ⬅️ ➡️</div>
 </section>
-
 <script>
 // ==========================================================
 // ۱) منطق بخش رنگ‌آمیزی
 // ==========================================================
 const COLORS = [
-  { hex: '#f472b6', name: 'صورتی' },
-  { hex: '#ec4899', name: 'صورتی پررنگ' },
-  { hex: '#ef4444', name: 'قرمز' },
-  { hex: '#fbbf24', name: 'طلایی' },
-  { hex: '#fde047', name: 'زرد' },
-  { hex: '#22c55e', name: 'سبز' },
-  { hex: '#14b8a6', name: 'فیروزه‌ای' },
-  { hex: '#38bdf8', name: 'آبی آسمانی' },
-  { hex: '#8b5cf6', name: 'بنفش' },
-  { hex: '#fb923c', name: 'نارنجی' },
-  { hex: '#a16207', name: 'قهوه‌ای' },
-  { hex: '#ffffff', name: 'سفید / پاک‌کن' }
+  { hex: '#f472b6', name: 'صورتی' }, { hex: '#ec4899', name: 'صورتی پررنگ' },
+  { hex: '#ef4444', name: 'قرمز' }, { hex: '#fbbf24', name: 'طلایی' },
+  { hex: '#fde047', name: 'زرد' }, { hex: '#22c55e', name: 'سبز' },
+  { hex: '#14b8a6', name: 'فیروزه‌ای' }, { hex: '#38bdf8', name: 'آبی آسمانی' },
+  { hex: '#8b5cf6', name: 'بنفش' }, { hex: '#fb923c', name: 'نارنجی' },
+  { hex: '#a16207', name: 'قهوه‌ای' }, { hex: '#ffffff', name: 'سفید / پاک‌کن' }
 ];
-
-let currentColor = '#f472b6';
-let soundEnabled = true;
-let currentTab = 'girlRose';
-let paintMode = 'fill';
-let uploadedImage = null;
-
+let currentColor = '#f472b6', soundEnabled = true, currentTab = 'girlRose', paintMode = 'fill', uploadedImage = null;
 const paletteEl = document.getElementById('palette');
 COLORS.forEach((c, idx) => {
   const btn = document.createElement('div');
@@ -584,93 +179,31 @@ COLORS.forEach((c, idx) => {
   };
   paletteEl.appendChild(btn);
 });
-
 let audioCtx = null;
 function playTone(freq, dur = 0.1) {
   if (!soundEnabled) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
     osc.type = 'sine';
     osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
     gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + dur + 0.01);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur + 0.01);
   } catch (e) {}
 }
-
 function toggleSound() {
   soundEnabled = !soundEnabled;
   document.getElementById('soundBtn').innerText = soundEnabled ? '🔊 صدا: روشن' : '🔇 صدا: خاموش';
 }
-
 const PAGES = {
-  girlRose: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
-    <path class="region" d="M20 380 L20 120 C20 35, 480 35, 480 120 L480 380 Z" />
-    <circle class="region" cx="250" cy="105" r="34" />
-    <path class="region" d="M140 375 C115 275, 155 175, 250 175 C345 175, 385 275, 360 375 Z" />
-    <path class="region" d="M195 190 C195 140, 305 140, 305 190 C305 235, 275 250, 250 250 C225 250, 195 235, 195 190 Z" />
-    <path class="region" d="M180 300 L320 300 L298 372 C295 382, 205 382, 202 372 Z" />
-    <circle class="region" cx="222" cy="292" r="20" />
-    <circle class="region" cx="250" cy="285" r="22" />
-    <circle class="region" cx="278" cy="292" r="20" />
-    <g class="ref-box" transform="translate(366, 8)">
-      <rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
-      <text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
-    </g>
-  </svg>`,
-  shrineDoves: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
-    <rect class="region" x="15" y="15" width="470" height="205" rx="18" />
-    <path class="region" d="M170 190 C160 125, 215 98, 250 58 C285 98, 340 125, 330 190 Z" />
-    <rect class="region" x="162" y="188" width="176" height="30" rx="6" />
-    <rect class="region" x="140" y="218" width="220" height="110" rx="8" />
-    <path class="region" d="M178 328 L178 282 C178 242, 322 242, 322 282 L322 328 Z" />
-    <rect class="region" x="15" y="328" width="470" height="57" rx="12" />
-    <ellipse class="region" cx="250" cy="362" rx="68" ry="16" />
-    <g class="ref-box" transform="translate(366, 8)">
-      <rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
-      <text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
-    </g>
-  </svg>`,
-  prayerRug: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
-    <path class="region" d="M25 380 L25 150 C25 55, 475 55, 475 150 L475 380 Z" />
-    <path class="region" d="M115 378 L155 215 L345 215 L385 378 Z" />
-    <path class="region" d="M180 325 C170 235, 205 145, 250 145 C295 145, 330 235, 320 325 Z" />
-    <ellipse class="region" cx="250" cy="192" rx="44" ry="48" />
-    <g class="ref-box" transform="translate(366, 8)">
-      <rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
-      <text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
-    </g>
-  </svg>`,
-  ramadan: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
-    <rect class="region" x="15" y="15" width="470" height="370" rx="24" />
-    <path class="region" d="M78 55 L132 55 L122 105 L88 105 Z" />
-    <path class="region" d="M45 335 L455 335 L430 382 L70 382 Z" />
-    <path class="region" d="M105 325 L185 325 L172 235 L118 235 Z" />
-    <path class="region" d="M215 335 L315 335 C308 365, 222 365, 215 335 Z" />
-    <g class="ref-box" transform="translate(366, 8)">
-      <rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
-      <text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
-    </g>
-  </svg>`,
-  persianGarden: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
-    <rect class="region" x="15" y="15" width="470" height="210" rx="20" />
-    <circle class="region" cx="85" cy="78" r="34" />
-    <path class="region" d="M170 180 C162 122, 212 98, 245 60 C278 98, 328 122, 320 180 Z" />
-    <rect class="region" x="130" y="206" width="230" height="105" rx="10" />
-    <path class="region" d="M15 305 L485 305 L485 385 L15 385 Z" />
-    <ellipse class="region" cx="250" cy="358" rx="76" ry="22" />
-    <g class="ref-box" transform="translate(366, 8)">
-      <rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
-      <text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
-    </g>
-  </svg>`
+  girlRose: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg"><path class="region" d="M20 380 L20 120 C20 35, 480 35, 480 120 L480 380 Z" /><circle class="region" cx="250" cy="105" r="34" /><path class="region" d="M140 375 C115 275, 155 175, 250 175 C345 175, 385 275, 360 375 Z" /><path class="region" d="M195 190 C195 140, 305 140, 305 190 C305 235, 275 250, 250 250 C225 250, 195 235, 195 190 Z" /><path class="region" d="M180 300 L320 300 L298 372 C295 382, 205 382, 202 372 Z" /><circle class="region" cx="222" cy="292" r="20" /><circle class="region" cx="250" cy="285" r="22" /><circle class="region" cx="278" cy="292" r="20" /><g class="ref-box" transform="translate(366, 8)"><rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/><text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text></g></svg>`,
+  shrineDoves: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg"><rect class="region" x="15" y="15" width="470" height="205" rx="18" /><path class="region" d="M170 190 C160 125, 215 98, 250 58 C285 98, 340 125, 330 190 Z" /><rect class="region" x="162" y="188" width="176" height="30" rx="6" /><rect class="region" x="140" y="218" width="220" height="110" rx="8" /><path class="region" d="M178 328 L178 282 C178 242, 322 242, 322 282 L322 328 Z" /><rect class="region" x="15" y="328" width="470" height="57" rx="12" /><ellipse class="region" cx="250" cy="362" rx="68" ry="16" /><g class="ref-box" transform="translate(366, 8)"><rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/><text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text></g></svg>`,
+  prayerRug: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg"><path class="region" d="M25 380 L25 150 C25 55, 475 55, 475 150 L475 380 Z" /><path class="region" d="M115 378 L155 215 L345 215 L385 378 Z" /><path class="region" d="M180 325 C170 235, 205 145, 250 145 C295 145, 330 235, 320 325 Z" /><ellipse class="region" cx="250" cy="192" rx="44" ry="48" /><g class="ref-box" transform="translate(366, 8)"><rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/><text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text></g></svg>`,
+  ramadan: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg"><rect class="region" x="15" y="15" width="470" height="370" rx="24" /><path class="region" d="M78 55 L132 55 L122 105 L88 105 Z" /><path class="region" d="M45 335 L455 335 L430 382 L70 382 Z" /><path class="region" d="M105 325 L185 325 L172 235 L118 235 Z" /><path class="region" d="M215 335 L315 335 C308 365, 222 365, 215 335 Z" /><g class="ref-box" transform="translate(366, 8)"><rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/><text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text></g></svg>`,
+  persianGarden: `<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg"><rect class="region" x="15" y="15" width="470" height="210" rx="20" /><circle class="region" cx="85" cy="78" r="34" /><path class="region" d="M170 180 C162 122, 212 98, 245 60 C278 98, 328 122, 320 180 Z" /><rect class="region" x="130" y="206" width="230" height="105" rx="10" /><path class="region" d="M15 305 L485 305 L485 385 L15 385 Z" /><ellipse class="region" cx="250" cy="358" rx="76" ry="22" /><g class="ref-box" transform="translate(366, 8)"><rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/><text x="62" y="54" font-size="13" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text></g></svg>`
 };
-
 function renderVectorTab(tabKey) {
   const box = document.getElementById('vectorBox');
   box.style.display = 'flex';
@@ -684,7 +217,6 @@ function renderVectorTab(tabKey) {
     });
   });
 }
-
 function switchTab(tabKey, btnEl) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   btnEl.classList.add('active');
@@ -692,42 +224,29 @@ function switchTab(tabKey, btnEl) {
   if (tabKey === 'photo') {
     document.getElementById('vectorBox').style.display = 'none';
     document.getElementById('photoModePanel').style.display = 'flex';
-  } else {
-    renderVectorTab(tabKey);
-  }
+  } else renderVectorTab(tabKey);
 }
-
 function clearCurrent() {
-  if (currentTab === 'photo') {
-    if (uploadedImage) reconvertPhoto();
-  } else {
-    document.querySelectorAll('#vectorBox .region').forEach(reg => reg.style.fill = '#ffffff');
-  }
+  if (currentTab === 'photo') { if (uploadedImage) reconvertPhoto(); }
+  else { document.querySelectorAll('#vectorBox .region').forEach(reg => reg.style.fill = '#ffffff'); }
 }
-
-// بخش عکس واقعی
 const photoCanvas = document.getElementById('photoCanvas');
 const ctxPhoto = photoCanvas.getContext('2d', { willReadFrequently: true });
 const refBox = document.getElementById('originalRefBox');
 const refImg = document.getElementById('originalRefImg');
-
 function handlePhotoUpload(e) {
-  const file = e.target.files[0];
-  if (!file) return;
+  const file = e.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = (ev) => {
     const img = new Image();
     img.onload = () => {
-      uploadedImage = img;
-      refImg.src = ev.target.result;
-      refBox.style.display = 'flex';
+      uploadedImage = img; refImg.src = ev.target.result; refBox.style.display = 'flex';
       convertPhotoToLineArt(img);
     };
     img.src = ev.target.result;
   };
   reader.readAsDataURL(file);
 }
-
 function convertPhotoToLineArt(img) {
   const maxW = 600, maxH = 420;
   let w = img.width, h = img.height;
@@ -737,29 +256,20 @@ function convertPhotoToLineArt(img) {
   ctxPhoto.drawImage(img, 0, 0, w, h);
   const src = ctxPhoto.getImageData(0, 0, w, h).data;
   const gray = new Float32Array(w * h);
-  for (let i = 0; i < w * h; i++) {
-    gray[i] = 0.299 * src[i * 4] + 0.587 * src[i * 4 + 1] + 0.114 * src[i * 4 + 2];
-  }
+  for (let i = 0; i < w * h; i++) gray[i] = 0.299 * src[i * 4] + 0.587 * src[i * 4 + 1] + 0.114 * src[i * 4 + 2];
   const out = ctxPhoto.createImageData(w, h);
   for (let y = 1; y < h - 1; y++) {
     for (let x = 1; x < w - 1; x++) {
       const idx = y * w + x;
-      const gx = -gray[(y - 1) * w + (x - 1)] + gray[(y - 1) * w + (x + 1)]
-        - 2 * gray[y * w + (x - 1)] + 2 * gray[y * w + (x + 1)]
-        - gray[(y + 1) * w + (x - 1)] + gray[(y + 1) * w + (x + 1)];
-      const gy = -gray[(y - 1) * w + (x - 1)] - 2 * gray[(y - 1) * w + x] - gray[(y - 1) * w + (x + 1)]
-        + gray[(y + 1) * w + (x - 1)] + 2 * gray[(y + 1) * w + x] + gray[(y + 1) * w + (x + 1)];
+      const gx = -gray[(y - 1) * w + (x - 1)] + gray[(y - 1) * w + (x + 1)] - 2 * gray[y * w + (x - 1)] + 2 * gray[y * w + (x + 1)] - gray[(y + 1) * w + (x - 1)] + gray[(y + 1) * w + (x + 1)];
+      const gy = -gray[(y - 1) * w + (x - 1)] - 2 * gray[(y - 1) * w + x] - gray[(y - 1) * w + (x + 1)] + gray[(y + 1) * w + (x - 1)] + 2 * gray[(y + 1) * w + x] + gray[(y + 1) * w + (x + 1)];
       const isEdge = Math.hypot(gx, gy) > 115;
       const p = idx * 4;
-      out.data[p] = isEdge ? 25 : 255;
-      out.data[p + 1] = isEdge ? 25 : 255;
-      out.data[p + 2] = isEdge ? 30 : 255;
-      out.data[p + 3] = 255;
+      out.data[p] = isEdge ? 25 : 255; out.data[p + 1] = isEdge ? 25 : 255; out.data[p + 2] = isEdge ? 30 : 255; out.data[p + 3] = 255;
     }
   }
   ctxPhoto.putImageData(out, 0, 0);
 }
-
 function reconvertPhoto() { if (uploadedImage) convertPhotoToLineArt(uploadedImage); }
 function setPaintMode(m) {
   paintMode = m;
@@ -768,38 +278,14 @@ function setPaintMode(m) {
 }
 
 // ==========================================================
-// ۲) بازی کاشی‌کاری + سیستم تلاوت سوره حشر
+// ۲) بازی کاشی‌کاری + تلاوت سوره حشر
 // ==========================================================
-
-// --- داده‌های سوره حشر (آیات کوتاه و مناسب برای تمرین) ---
 const SURAH_HASHR_VERSES = [
-  {
-    number: 1,
-    arabic: "سَبَّحَ لِلَّهِ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۖ وَهُوَ الْعَزِيزُ الْحَكِيمُ",
-    translation: "آنچه در آسمان‌ها و زمین است، خدا را تسبیح می‌گویند؛ و او عزیز و حکیم است.",
-    audioUrl: "https://quranapi.pages.dev/api/audio/59/1.json"
-  },
-  {
-    number: 2,
-    arabic: "هُوَ الَّذِي أَخْرَجَ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ مِن دِيَارِهِمْ لِأَوَّلِ الْحَشْرِ",
-    translation: "او کسانی از اهل کتاب را که کافر شدند، در نخستین گردآوری از دیارشان بیرون راند.",
-    audioUrl: "https://quranapi.pages.dev/api/audio/59/2.json"
-  },
-  {
-    number: 3,
-    arabic: "وَلَوْلَا أَن كَتَبَ اللَّهُ عَلَيْهِمُ الْجَلَاءَ لَعَذَّبَهُمْ فِي الدُّنْيَا ۖ وَلَهُمْ فِي الْآخِرَةِ عَذَابُ النَّارِ",
-    translation: "و اگر خدا آوارگی را بر آنان مقرر نکرده بود، قطعاً آن‌ها را در دنیا عذاب می‌کرد.",
-    audioUrl: "https://quranapi.pages.dev/api/audio/59/3.json"
-  },
-  {
-    number: 4,
-    arabic: "ذَٰلِكَ بِأَنَّهُمْ شَاقُّوا اللَّهَ وَرَسُولَهُ ۖ وَمَن يُشَاقِّ اللَّهَ فَإِنَّ اللَّهَ شَدِيدُ الْعِقَابِ",
-    translation: "این به خاطر آن است که آن‌ها با خدا و رسولش دشمنی کردند.",
-    audioUrl: "https://quranapi.pages.dev/api/audio/59/4.json"
-  }
+  { number: 1, arabic: "سَبَّحَ لِلَّهِ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۖ وَهُوَ الْعَزِيزُ الْحَكِيمُ", translation: "آنچه در آسمان‌ها و زمین است، خدا را تسبیح می‌گویند؛ و او عزیز و حکیم است.", audioApi: "https://quranapi.pages.dev/api/audio/59/1.json" },
+  { number: 2, arabic: "هُوَ الَّذِي أَخْرَجَ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ مِن دِيَارِهِمْ لِأَوَّلِ الْحَشْرِ", translation: "او کسانی از اهل کتاب را که کافر شدند، در نخستین گردآوری از دیارشان بیرون راند.", audioApi: "https://quranapi.pages.dev/api/audio/59/2.json" },
+  { number: 3, arabic: "وَلَوْلَا أَن كَتَبَ اللَّهُ عَلَيْهِمُ الْجَلَاءَ لَعَذَّبَهُمْ فِي الدُّنْيَا ۖ وَلَهُمْ فِي الْآخِرَةِ عَذَابُ النَّارِ", translation: "و اگر خدا آوارگی را بر آنان مقرر نکرده بود، قطعاً آن‌ها را در دنیا عذاب می‌کرد.", audioApi: "https://quranapi.pages.dev/api/audio/59/3.json" },
+  { number: 4, arabic: "ذَٰلِكَ بِأَنَّهُمْ شَاقُّوا اللَّهَ وَرَسُولَهُ ۖ وَمَن يُشَاقِّ اللَّهَ فَإِنَّ اللَّهَ شَدِيدُ الْعِقَابِ", translation: "این به خاطر آن است که آن‌ها با خدا و رسولش دشمنی کردند.", audioApi: "https://quranapi.pages.dev/api/audio/59/4.json" }
 ];
-
-// --- عناصر بازی ---
 const gCanvas = document.getElementById('gameCanvas');
 const gCtx = gCanvas.getContext('2d');
 const overlay = document.getElementById('gameOverlay');
@@ -808,7 +294,6 @@ const overlayDesc = document.getElementById('overlayDesc');
 const scoreVal = document.getElementById('scoreVal');
 const levelVal = document.getElementById('levelVal');
 const livesVal = document.getElementById('livesVal');
-
 const recitationPanel = document.getElementById('recitationPanel');
 const verseArabicEl = document.getElementById('verseArabic');
 const verseTranslationEl = document.getElementById('verseTranslation');
@@ -816,246 +301,121 @@ const quranProgressEl = document.getElementById('quranProgress');
 const micStatusEl = document.getElementById('micStatus');
 const feedbackBox = document.getElementById('feedbackBox');
 const micBtn = document.getElementById('micBtn');
+const manualBtn = document.getElementById('manualBtn');
 const micWave = document.getElementById('micWave');
 const micWaveCtx = micWave.getContext('2d');
-
-const TILE_COLORS = [
-  '#0d9488', '#fbbf24', '#2563eb', '#10b981', '#f43f5e', '#a855f7'
-];
-
-let gameRunning = false;
-let score = 0;
-let level = 1;
-let lives = 2; // شروع با ۲ جان طبق درخواست
-let isRecitationMode = false;
-let currentVerseIndex = 0;
-
+const TILE_COLORS = ['#0d9488', '#fbbf24', '#2563eb', '#10b981', '#f43f5e', '#a855f7'];
+let gameRunning = false, score = 0, level = 1, lives = 2, isRecitationMode = false, currentVerseIndex = 0;
 let paddle = { x: 230, y: 392, w: 110, h: 14, speed: 8 };
 let ball = { x: 300, y: 350, dx: 4.2, dy: -4.2, r: 8 };
-let bricks = [];
-let keys = { left: false, right: false };
-
-// --- صدا و تلاوت ---
+let bricks = [], keys = { left: false, right: false };
 let verseAudioPlayer = null;
 
 function generateLevel(lvl) {
   bricks = [];
-  const cols = 8;
-  const rows = Math.min(4 + Math.floor(lvl / 2), 6);
-  const pad = 10;
-  const bw = (gCanvas.width - pad * (cols + 1)) / cols;
-  const bh = 24;
-  const startY = 45;
-
+  const cols = 8, rows = Math.min(4 + Math.floor(lvl / 2), 6), pad = 10;
+  const bw = (gCanvas.width - pad * (cols + 1)) / cols, bh = 24, startY = 45;
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       if (lvl === 1 && r === 0 && (c === 0 || c === cols - 1)) continue;
-      bricks.push({
-        x: pad + c * (bw + pad),
-        y: startY + r * (bh + pad),
-        w: bw,
-        h: bh,
-        color: TILE_COLORS[(r + c + lvl) % TILE_COLORS.length],
-        alive: true,
-        hp: lvl >= 3 && r === 0 ? 2 : 1
-      });
+      bricks.push({ x: pad + c * (bw + pad), y: startY + r * (bh + pad), w: bw, h: bh, color: TILE_COLORS[(r + c + lvl) % TILE_COLORS.length], alive: true, hp: lvl >= 3 && r === 0 ? 2 : 1 });
     }
   }
 }
-
 function resetBallAndPaddle() {
-  paddle.x = (gCanvas.width - paddle.w) / 2;
-  paddle.y = 392;
-  ball.x = gCanvas.width / 2;
-  ball.y = 345;
+  paddle.x = (gCanvas.width - paddle.w) / 2; paddle.y = 392;
+  ball.x = gCanvas.width / 2; ball.y = 345;
   const speed = 3.8 + Math.min(level * 0.35, 2.5);
-  ball.dx = (Math.random() > 0.5 ? 1 : -1) * speed;
-  ball.dy = -speed;
+  ball.dx = (Math.random() > 0.5 ? 1 : -1) * speed; ball.dy = -speed;
 }
-
 function startGame() {
-  score = 0;
-  level = 1;
-  lives = 2;
-  updateHUD();
-  generateLevel(level);
-  resetBallAndPaddle();
-  overlay.classList.add('hidden');
-  recitationPanel.classList.remove('active');
-  isRecitationMode = false;
-  gameRunning = true;
-  playTone(600, 0.15);
+  score = 0; level = 1; lives = 2; updateHUD();
+  generateLevel(level); resetBallAndPaddle();
+  overlay.classList.add('hidden'); recitationPanel.classList.remove('active');
+  isRecitationMode = false; gameRunning = true; playTone(600, 0.15);
 }
-
 function updateHUD() {
-  scoreVal.innerText = score;
-  levelVal.innerText = level;
+  scoreVal.innerText = score; levelVal.innerText = level;
   livesVal.innerText = '❤️'.repeat(Math.max(lives, 0)) || '💔';
 }
-
-// --- رسم بازی ---
 function drawGame() {
   const grad = gCtx.createLinearGradient(0, 0, 0, gCanvas.height);
-  grad.addColorStop(0, '#020617');
-  grad.addColorStop(1, '#0f172a');
-  gCtx.fillStyle = grad;
-  gCtx.fillRect(0, 0, gCanvas.width, gCanvas.height);
-
-  gCtx.save();
-  gCtx.globalAlpha = 0.12;
-  gCtx.fillStyle = '#fbbf24';
-  gCtx.beginPath();
-  gCtx.arc(300, 220, 110, Math.PI, 0);
-  gCtx.fill();
-  gCtx.restore();
-
+  grad.addColorStop(0, '#020617'); grad.addColorStop(1, '#0f172a');
+  gCtx.fillStyle = grad; gCtx.fillRect(0, 0, gCanvas.width, gCanvas.height);
+  gCtx.save(); gCtx.globalAlpha = 0.12; gCtx.fillStyle = '#fbbf24';
+  gCtx.beginPath(); gCtx.arc(300, 220, 110, Math.PI, 0); gCtx.fill(); gCtx.restore();
   bricks.forEach(b => {
     if (!b.alive) return;
-    gCtx.fillStyle = b.color;
-    gCtx.strokeStyle = '#fef3c7';
-    gCtx.lineWidth = 2;
-    gCtx.beginPath();
-    gCtx.roundRect(b.x, b.y, b.w, b.h, 5);
-    gCtx.fill();
-    gCtx.stroke();
-    if (b.hp > 1) {
-      gCtx.fillStyle = '#ffffff';
-      gCtx.font = 'bold 12px Tahoma';
-      gCtx.textAlign = 'center';
-      gCtx.fillText('✦', b.x + b.w / 2, b.y + b.h / 2 + 4);
-    }
+    gCtx.fillStyle = b.color; gCtx.strokeStyle = '#fef3c7'; gCtx.lineWidth = 2;
+    gCtx.beginPath(); gCtx.roundRect(b.x, b.y, b.w, b.h, 5); gCtx.fill(); gCtx.stroke();
+    if (b.hp > 1) { gCtx.fillStyle = '#ffffff'; gCtx.font = 'bold 12px Tahoma'; gCtx.textAlign = 'center'; gCtx.fillText('✦', b.x + b.w / 2, b.y + b.h / 2 + 4); }
   });
-
   const pGrad = gCtx.createLinearGradient(paddle.x, paddle.y, paddle.x + paddle.w, paddle.y);
-  pGrad.addColorStop(0, '#f59e0b');
-  pGrad.addColorStop(0.5, '#fde047');
-  pGrad.addColorStop(1, '#f59e0b');
-  gCtx.fillStyle = pGrad;
-  gCtx.beginPath();
-  gCtx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 7);
-  gCtx.fill();
-  gCtx.strokeStyle = '#fff';
-  gCtx.lineWidth = 1.5;
-  gCtx.stroke();
-
-  gCtx.beginPath();
-  gCtx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
-  gCtx.fillStyle = '#ffffff';
-  gCtx.shadowColor = '#38bdf8';
-  gCtx.shadowBlur = 12;
-  gCtx.fill();
-  gCtx.shadowBlur = 0;
+  pGrad.addColorStop(0, '#f59e0b'); pGrad.addColorStop(0.5, '#fde047'); pGrad.addColorStop(1, '#f59e0b');
+  gCtx.fillStyle = pGrad; gCtx.beginPath(); gCtx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 7); gCtx.fill();
+  gCtx.strokeStyle = '#fff'; gCtx.lineWidth = 1.5; gCtx.stroke();
+  gCtx.beginPath(); gCtx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); gCtx.fillStyle = '#ffffff';
+  gCtx.shadowColor = '#38bdf8'; gCtx.shadowBlur = 12; gCtx.fill(); gCtx.shadowBlur = 0;
 }
-
 function updateGame() {
   if (!gameRunning || isRecitationMode) return;
-
   if (keys.left) paddle.x -= paddle.speed;
   if (keys.right) paddle.x += paddle.speed;
   paddle.x = Math.max(0, Math.min(gCanvas.width - paddle.w, paddle.x));
-
-  ball.x += ball.dx;
-  ball.y += ball.dy;
-
+  ball.x += ball.dx; ball.y += ball.dy;
   if (ball.x - ball.r < 0) { ball.x = ball.r; ball.dx *= -1; playTone(400, 0.05); }
   if (ball.x + ball.r > gCanvas.width) { ball.x = gCanvas.width - ball.r; ball.dx *= -1; playTone(400, 0.05); }
   if (ball.y - ball.r < 0) { ball.y = ball.r; ball.dy *= -1; playTone(400, 0.05); }
-
-  if (
-    ball.dy > 0 &&
-    ball.y + ball.r >= paddle.y &&
-    ball.y - ball.r <= paddle.y + paddle.h &&
-    ball.x >= paddle.x &&
-    ball.x <= paddle.x + paddle.w
-  ) {
+  if (ball.dy > 0 && ball.y + ball.r >= paddle.y && ball.y - ball.r <= paddle.y + paddle.h && ball.x >= paddle.x && ball.x <= paddle.x + paddle.w) {
     const hitPos = (ball.x - paddle.x) / paddle.w;
     const angle = (hitPos - 0.5) * Math.PI * 0.7;
     const speed = Math.hypot(ball.dx, ball.dy);
-    ball.dx = Math.sin(angle) * speed;
-    ball.dy = -Math.abs(Math.cos(angle) * speed);
-    ball.y = paddle.y - ball.r - 1;
-    playTone(520, 0.07);
+    ball.dx = Math.sin(angle) * speed; ball.dy = -Math.abs(Math.cos(angle) * speed);
+    ball.y = paddle.y - ball.r - 1; playTone(520, 0.07);
   }
-
   let aliveCount = 0;
   bricks.forEach(b => {
-    if (!b.alive) return;
-    aliveCount++;
-    if (
-      ball.x + ball.r > b.x &&
-      ball.x - ball.r < b.x + b.w &&
-      ball.y + ball.r > b.y &&
-      ball.y - ball.r < b.y + b.h
-    ) {
+    if (!b.alive) return; aliveCount++;
+    if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w && ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h) {
       b.hp--;
-      if (b.hp <= 0) {
-        b.alive = false;
-        score += 10 * level;
-        updateHUD();
-        playTone(740, 0.08);
-      } else {
-        playTone(600, 0.06);
-      }
+      if (b.hp <= 0) { b.alive = false; score += 10 * level; updateHUD(); playTone(740, 0.08); }
+      else playTone(600, 0.06);
       const overlapX = Math.min(ball.x + ball.r - b.x, b.x + b.w - (ball.x - ball.r));
       const overlapY = Math.min(ball.y + ball.r - b.y, b.y + b.h - (ball.y - ball.r));
-      if (overlapX < overlapY) ball.dx *= -1;
-      else ball.dy *= -1;
+      if (overlapX < overlapY) ball.dx *= -1; else ball.dy *= -1;
     }
   });
-
   if (aliveCount === 0) {
-    gameRunning = false;
-    playTone(880, 0.25);
+    gameRunning = false; playTone(880, 0.25);
     overlayTitle.innerText = '🎉 آفرین! مرحله تمام شد';
     overlayDesc.innerText = `امتیاز فعلی شما: ${score}\nآماده‌ای برای مرحله ${level + 1}؟`;
     document.getElementById('startBtn').innerText = 'مرحله بعد ⬅️';
-    document.getElementById('startBtn').onclick = () => {
-      level++;
-      updateHUD();
-      generateLevel(level);
-      resetBallAndPaddle();
-      overlay.classList.add('hidden');
-      gameRunning = true;
-    };
-    overlay.classList.remove('hidden');
-    return;
+    document.getElementById('startBtn').onclick = () => { level++; updateHUD(); generateLevel(level); resetBallAndPaddle(); overlay.classList.add('hidden'); gameRunning = true; };
+    overlay.classList.remove('hidden'); return;
   }
-
-  // از دست دادن توپ
   if (ball.y - ball.r > gCanvas.height) {
-    lives--;
-    updateHUD();
-    playTone(200, 0.25);
-    if (lives <= 0) {
-      gameRunning = false;
-      // به جای پایان بازی، وارد حالت تلاوت می‌شویم
-      enterRecitationMode();
-    } else {
-      resetBallAndPaddle();
-    }
+    lives--; updateHUD(); playTone(200, 0.25);
+    if (lives <= 0) { gameRunning = false; enterRecitationMode(); }
+    else resetBallAndPaddle();
   }
 }
 
 // ==========================================================
-// ۳) سیستم تلاوت سوره حشر و بازیابی جان
+// ۳) سیستم تلاوت (اصلاح‌شده)
 // ==========================================================
-let recognition = null;
-let isRecording = false;
-let expectedNormalizedText = '';
-let audioStream = null;
-let analyser = null;
-let waveAnimationId = null;
+let recognition = null, isRecording = false, expectedNormalizedText = '';
+let audioStream = null, analyser = null, waveAnimationId = null;
 
 function enterRecitationMode() {
-  isRecitationMode = true;
-  overlay.classList.add('hidden');
+  isRecitationMode = true; overlay.classList.add('hidden');
   recitationPanel.classList.add('active');
-  currentVerseIndex = 0;
+  // نمایش آیه بعدی بر اساس تعداد بارهایی که جان از دست داده
+  currentVerseIndex = Math.min(livesLostCount, SURAH_HASHR_VERSES.length - 1);
   showCurrentVerse();
   micStatusEl.innerText = 'برای شروع، روی دکمه میکروفون بزنید';
-  feedbackBox.className = 'feedback-box';
-  feedbackBox.innerText = '';
+  feedbackBox.className = 'feedback-box'; feedbackBox.innerText = '';
 }
+let livesLostCount = 0; // شمارنده دفعات باخت جان
 
 function showCurrentVerse() {
   const v = SURAH_HASHR_VERSES[currentVerseIndex];
@@ -1065,126 +425,109 @@ function showCurrentVerse() {
   expectedNormalizedText = normalizeArabic(v.arabic);
   stopRecording();
 }
-
 function normalizeArabic(text) {
-  return text
-    .replace(/[\u064B-\u065F\u0670]/g, '') // حذف اعراب
-    .replace(/[إأآا]/g, 'ا')
-    .replace(/[ىي]/g, 'ي')
-    .replace(/ة/g, 'ه')
-    .replace(/[^\u0600-\u06FF\s]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return text.replace(/[\u064B-\u065F\u0670]/g, '').replace(/[إأآا]/g, 'ا').replace(/[ىي]/g, 'ي').replace(/ة/g, 'ه').replace(/[^\u0600-\u06FF\s]/g, '').replace(/\s+/g, ' ').trim();
 }
 
-function playVerseAudio() {
+// --- پخش صوت (اصلاح‌شده) ---
+async function playVerseAudio() {
   const v = SURAH_HASHR_VERSES[currentVerseIndex];
-  if (verseAudioPlayer) {
-    verseAudioPlayer.pause();
-    verseAudioPlayer = null;
+  if (verseAudioPlayer) { verseAudioPlayer.pause(); verseAudioPlayer = null; }
+  micStatusEl.innerText = 'در حال دریافت تلاوت...';
+  try {
+    const res = await fetch(v.audioApi);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    // استخراج لینک صوت از ساختارهای مختلف پاسخ API
+    let audioUrl = null;
+    if (data[1] && data[1].url) audioUrl = data[1].url;          // ساختار رایج: آبجکت قاری ۱
+    else if (data['1'] && data['1'].url) audioUrl = data['1'].url;
+    else if (data.url) audioUrl = data.url;
+    else if (data.audio) audioUrl = data.audio;
+    else if (data.data && data.data.url) audioUrl = data.data.url;
+    if (!audioUrl) throw new Error('لینک صوت در پاسخ یافت نشد');
+    // لینک جایگزین (CDN پروژه Quran-Audio) در صورت خطا
+    verseAudioPlayer = new Audio(audioUrl);
+    verseAudioPlayer.onerror = () => {
+      const fallback = `https://the-quran-project.github.io/Quran-Audio/Data/1/59_${v.number}.mp3`;
+      verseAudioPlayer = new Audio(fallback);
+      verseAudioPlayer.play().catch(e => micStatusEl.innerText = 'پخش صوت با خطا مواجه شد.');
+    };
+    await verseAudioPlayer.play();
+    micStatusEl.innerText = 'در حال پخش تلاوت صحیح...';
+  } catch (err) {
+    micStatusEl.innerText = 'خطا در دریافت صوت: ' + err.message;
   }
-  // استفاده از API قرآن برای دریافت لینک صوت
-  fetch(v.audioUrl)
-    .then(res => res.json())
-    .then(data => {
-      // ساختار پاسخ ممکن است حاوی url باشد
-      const audioUrl = data.url || data.audio || (data.data && data.data.url);
-      if (!audioUrl) throw new Error('لینک صوت یافت نشد');
-      verseAudioPlayer = new Audio(audioUrl);
-      verseAudioPlayer.play();
-      micStatusEl.innerText = 'در حال پخش تلاوت صحیح...';
-    })
-    .catch(err => {
-      micStatusEl.innerText = 'پخش صوت با خطا مواجه شد. دوباره تلاش کنید.';
-    });
 }
 
-function toggleMic() {
-  if (isRecording) {
-    stopRecording();
-  } else {
-    startRecording();
-  }
-}
+// --- تشخیص گفتار (اصلاح‌شده) ---
+function toggleMic() { if (isRecording) stopRecording(); else startRecording(); }
 
 function startRecording() {
-  if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
-    micStatusEl.innerText = 'مرورگر شما از تشخیص گفتار پشتیبانی نمی‌کند.';
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    micStatusEl.innerText = 'مرورگر شما از تشخیص گفتار پشتیبانی نمی‌کند. لطفاً از Chrome یا Edge استفاده کنید.';
+    manualBtn.style.display = 'inline-block';
     return;
   }
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  // بررسی HTTPS (الزامی برای میکروفون)
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+    micStatusEl.innerText = 'میکروفون فقط در بستر HTTPS کار می‌کند. لطفاً از لینک GitHub Pages (https) استفاده کنید.';
+    manualBtn.style.display = 'inline-block';
+    return;
+  }
   recognition = new SpeechRecognition();
-  recognition.lang = 'ar-SA'; // زبان عربی برای تطبیق بهتر با آیات
+  // زبان: ابتدا عربی، در صورت خطا به fa-IR تغییر می‌کند
+  recognition.lang = 'ar-SA';
   recognition.continuous = false;
   recognition.interimResults = false;
   recognition.maxAlternatives = 1;
-
   recognition.onstart = () => {
-    isRecording = true;
-    micBtn.classList.add('recording');
+    isRecording = true; micBtn.classList.add('recording');
     micBtn.innerText = '⏹️ توقف';
     micStatusEl.innerText = '🎤 در حال شنیدن... آیه را روان بخوانید';
-    feedbackBox.className = 'feedback-box';
-    feedbackBox.innerText = '';
+    feedbackBox.className = 'feedback-box'; feedbackBox.innerText = '';
+    manualBtn.style.display = 'none';
     startMicWave();
   };
-
   recognition.onresult = (event) => {
     const transcript = event.results[0][0].transcript;
     const confidence = event.results[0][0].confidence;
     evaluateRecitation(transcript, confidence);
   };
-
   recognition.onerror = (event) => {
+    if (event.error === 'language-not-supported' || event.error === 'service-not-allowed') {
+      // تلاش با زبان جایگزین
+      recognition.lang = 'ar';
+      try { recognition.start(); return; } catch (e) {}
+    }
     micStatusEl.innerText = 'خطا در تشخیص گفتار: ' + event.error;
+    manualBtn.style.display = 'inline-block'; // نمایش دکمه تأیید دستی در صورت خطا
     stopRecording();
   };
-
-  recognition.onend = () => {
-    stopRecording();
-  };
-
-  try {
-    recognition.start();
-  } catch (e) {
-    micStatusEl.innerText = 'امکان شروع ضبط وجود ندارد.';
-  }
+  recognition.onend = () => { stopRecording(); };
+  try { recognition.start(); }
+  catch (e) { micStatusEl.innerText = 'امکان شروع ضبط وجود ندارد.'; manualBtn.style.display = 'inline-block'; }
 }
-
 function stopRecording() {
-  if (recognition) {
-    try { recognition.stop(); } catch (e) {}
-    recognition = null;
-  }
-  isRecording = false;
-  micBtn.classList.remove('recording');
-  micBtn.innerText = '🎤 شروع خواندن';
+  if (recognition) { try { recognition.stop(); } catch (e) {} recognition = null; }
+  isRecording = false; micBtn.classList.remove('recording'); micBtn.innerText = '🎤 شروع خواندن';
   stopMicWave();
 }
-
 function evaluateRecitation(transcript, confidence) {
   const normalizedSpoken = normalizeArabic(transcript);
-  const target = expectedNormalizedText;
-
-  // محاسبه شباهت با استفاده از فاصله لونشتاین ساده
-  const similarity = computeSimilarity(normalizedSpoken, target);
-
-  // شرط قبولی: شباهت بالای ۶۵٪ و اطمینان بالای ۰.۶
+  const similarity = computeSimilarity(normalizedSpoken, expectedNormalizedText);
   if (similarity >= 0.65 && confidence >= 0.6) {
     feedbackBox.className = 'feedback-box feedback-success';
     feedbackBox.innerText = `✅ آفرین! تلاوت شما درست بود (شباهت ${Math.round(similarity * 100)}٪)`;
     micStatusEl.innerText = '🎉 جان جدید دریافت شد!';
     playTone(880, 0.3);
-
     // بازیابی جان و بازگشت به بازی
-    lives = 2;
-    updateHUD();
+    lives = 2; updateHUD(); livesLostCount++;
     setTimeout(() => {
       recitationPanel.classList.remove('active');
       isRecitationMode = false;
-      resetBallAndPaddle();
-      gameRunning = true;
-      overlay.classList.add('hidden');
+      resetBallAndPaddle(); gameRunning = true; overlay.classList.add('hidden');
     }, 1500);
   } else {
     feedbackBox.className = 'feedback-box feedback-fail';
@@ -1193,152 +536,90 @@ function evaluateRecitation(transcript, confidence) {
     playTone(300, 0.2);
   }
 }
-
+function confirmManualRecitation() {
+  feedbackBox.className = 'feedback-box feedback-success';
+  feedbackBox.innerText = '✅ تأیید دستی ثبت شد. جان جدید دریافت کردید!';
+  micStatusEl.innerText = '🎉 جان جدید دریافت شد!';
+  playTone(880, 0.3);
+  lives = 2; updateHUD(); livesLostCount++;
+  setTimeout(() => {
+    recitationPanel.classList.remove('active');
+    isRecitationMode = false;
+    resetBallAndPaddle(); gameRunning = true; overlay.classList.add('hidden');
+  }, 1500);
+}
 function computeSimilarity(a, b) {
   if (!a || !b) return 0;
-  const longer = a.length > b.length ? a : b;
-  const shorter = a.length > b.length ? b : a;
+  const longer = a.length > b.length ? a : b, shorter = a.length > b.length ? b : a;
   if (longer.length === 0) return 1;
-  const distance = levenshteinDistance(longer, shorter);
-  return (longer.length - distance) / longer.length;
+  return (longer.length - levenshteinDistance(longer, shorter)) / longer.length;
 }
-
 function levenshteinDistance(a, b) {
   const matrix = [];
   for (let i = 0; i <= b.length; i++) matrix[i] = [i];
   for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
   for (let i = 1; i <= b.length; i++) {
     for (let j = 1; j <= a.length; j++) {
-      if (b.charAt(i - 1) === a.charAt(j - 1)) {
-        matrix[i][j] = matrix[i - 1][j - 1];
-      } else {
-        matrix[i][j] = Math.min(
-          matrix[i - 1][j - 1] + 1,
-          matrix[i][j - 1] + 1,
-          matrix[i - 1][j] + 1
-        );
-      }
+      matrix[i][j] = b.charAt(i - 1) === a.charAt(j - 1) ? matrix[i - 1][j - 1] : Math.min(matrix[i - 1][j - 1] + 1, matrix[i][j - 1] + 1, matrix[i - 1][j] + 1);
     }
   }
   return matrix[b.length][a.length];
 }
-
 function nextVerse() {
   currentVerseIndex = (currentVerseIndex + 1) % SURAH_HASHR_VERSES.length;
-  showCurrentVerse();
-  feedbackBox.className = 'feedback-box';
-  feedbackBox.innerText = '';
+  showCurrentVerse(); feedbackBox.className = 'feedback-box'; feedbackBox.innerText = '';
 }
-
-// --- موج صوتی میکروفون ---
 async function startMicWave() {
   try {
     audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const source = audioCtx.createMediaStreamSource(audioStream);
-    analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 256;
-    source.connect(analyser);
-    drawMicWave();
-  } catch (e) {
-    // اگر دسترسی میکروفون نبود، موج نمایش داده نمی‌شود
-  }
+    analyser = audioCtx.createAnalyser(); analyser.fftSize = 256;
+    source.connect(analyser); drawMicWave();
+  } catch (e) {}
 }
-
 function drawMicWave() {
   if (!analyser) return;
-  const bufferLength = analyser.frequencyBinCount;
-  const dataArray = new Uint8Array(bufferLength);
+  const bufferLength = analyser.frequencyBinCount, dataArray = new Uint8Array(bufferLength);
   analyser.getByteTimeDomainData(dataArray);
-
   micWaveCtx.clearRect(0, 0, micWave.width, micWave.height);
-  micWaveCtx.lineWidth = 2;
-  micWaveCtx.strokeStyle = '#5eead4';
-  micWaveCtx.beginPath();
-
-  const sliceWidth = micWave.width / bufferLength;
-  let x = 0;
-
+  micWaveCtx.lineWidth = 2; micWaveCtx.strokeStyle = '#5eead4'; micWaveCtx.beginPath();
+  const sliceWidth = micWave.width / bufferLength; let x = 0;
   for (let i = 0; i < bufferLength; i++) {
-    const v = dataArray[i] / 128.0;
-    const y = (v * micWave.height) / 2;
-    if (i === 0) micWaveCtx.moveTo(x, y);
-    else micWaveCtx.lineTo(x, y);
+    const v = dataArray[i] / 128.0, y = (v * micWave.height) / 2;
+    if (i === 0) micWaveCtx.moveTo(x, y); else micWaveCtx.lineTo(x, y);
     x += sliceWidth;
   }
-
-  micWaveCtx.lineTo(micWave.width, micWave.height / 2);
-  micWaveCtx.stroke();
-
+  micWaveCtx.lineTo(micWave.width, micWave.height / 2); micWaveCtx.stroke();
   waveAnimationId = requestAnimationFrame(drawMicWave);
 }
-
 function stopMicWave() {
-  if (waveAnimationId) {
-    cancelAnimationFrame(waveAnimationId);
-    waveAnimationId = null;
-  }
-  if (audioStream) {
-    audioStream.getTracks().forEach(t => t.stop());
-    audioStream = null;
-  }
-  analyser = null;
-  micWaveCtx.clearRect(0, 0, micWave.width, micWave.height);
+  if (waveAnimationId) { cancelAnimationFrame(waveAnimationId); waveAnimationId = null; }
+  if (audioStream) { audioStream.getTracks().forEach(t => t.stop()); audioStream = null; }
+  analyser = null; micWaveCtx.clearRect(0, 0, micWave.width, micWave.height);
 }
 
 // ==========================================================
 // ۴) حلقه بازی و کنترل‌ها
 // ==========================================================
-function gameLoop() {
-  updateGame();
-  drawGame();
-  requestAnimationFrame(gameLoop);
-}
-
+function gameLoop() { updateGame(); drawGame(); requestAnimationFrame(gameLoop); }
 function movePaddleToClientX(clientX) {
-  const rect = gCanvas.getBoundingClientRect();
-  const scaleX = gCanvas.width / rect.width;
-  const x = (clientX - rect.left) * scaleX;
-  paddle.x = Math.max(0, Math.min(gCanvas.width - paddle.w, x - paddle.w / 2));
+  const rect = gCanvas.getBoundingClientRect(), scaleX = gCanvas.width / rect.width;
+  paddle.x = Math.max(0, Math.min(gCanvas.width - paddle.w, (clientX - rect.left) * scaleX - paddle.w / 2));
 }
-
 gCanvas.addEventListener('mousemove', e => movePaddleToClientX(e.clientX));
-gCanvas.addEventListener('touchmove', e => {
-  e.preventDefault();
-  if (e.touches[0]) movePaddleToClientX(e.touches[0].clientX);
-}, { passive: false });
-gCanvas.addEventListener('touchstart', e => {
-  e.preventDefault();
-  if (e.touches[0]) movePaddleToClientX(e.touches[0].clientX);
-}, { passive: false });
-
-window.addEventListener('keydown', e => {
-  if (e.key === 'ArrowLeft' || e.key === 'Left') keys.left = true;
-  if (e.key === 'ArrowRight' || e.key === 'Right') keys.right = true;
-});
-window.addEventListener('keyup', e => {
-  if (e.key === 'ArrowLeft' || e.key === 'Left') keys.left = false;
-  if (e.key === 'ArrowRight' || e.key === 'Right') keys.right = false;
-});
-
-// ==========================================================
-// ۵) سوییچ بین دو برنامه
-// ==========================================================
+gCanvas.addEventListener('touchmove', e => { e.preventDefault(); if (e.touches[0]) movePaddleToClientX(e.touches[0].clientX); }, { passive: false });
+gCanvas.addEventListener('touchstart', e => { e.preventDefault(); if (e.touches[0]) movePaddleToClientX(e.touches[0].clientX); }, { passive: false });
+window.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'Left') keys.left = true; if (e.key === 'ArrowRight' || e.key === 'Right') keys.right = true; });
+window.addEventListener('keyup', e => { if (e.key === 'ArrowLeft' || e.key === 'Left') keys.left = false; if (e.key === 'ArrowRight' || e.key === 'Right') keys.right = false; });
 function showApp(appName) {
   document.getElementById('navColoring').classList.toggle('active', appName === 'coloring');
   document.getElementById('navGame').classList.toggle('active', appName === 'game');
   document.getElementById('coloringApp').classList.toggle('active', appName === 'coloring');
   document.getElementById('gameApp').classList.toggle('active', appName === 'game');
-  if (appName === 'game') {
-    drawGame();
-    if (!audioCtx) playTone(500, 0.1);
-  }
+  if (appName === 'game') { drawGame(); if (!audioCtx) playTone(500, 0.1); }
 }
-
-// شروع اولیه
-renderVectorTab('girlRose');
-drawGame();
-requestAnimationFrame(gameLoop);
+renderVectorTab('girlRose'); drawGame(); requestAnimationFrame(gameLoop);
 </script>
 </body>
 </html>
