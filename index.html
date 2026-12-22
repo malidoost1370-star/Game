@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>رنگ‌آمیزی حرم‌های مقدس 🕌</title>
+<title>رنگ‌آمیزی اسلامی ایرانی برای کودکان 🎨</title>
 <style>
   * {
     box-sizing: border-box;
@@ -15,7 +15,7 @@
     margin: 0;
     padding: 0;
     font-family: 'Tahoma', 'Vazirmatn', sans-serif;
-    background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%);
+    background: linear-gradient(135deg, #fdf2f8 0%, #ecfeff 100%);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -36,12 +36,10 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px;
   }
   h1 {
     font-size: 19px;
-    color: #065f46;
+    color: #9d174d;
     margin: 0;
   }
   .page-tabs {
@@ -51,9 +49,9 @@
     padding-bottom: 4px;
   }
   .tab-btn {
-    border: 2px solid #6ee7b7;
+    border: 2px solid #f9a8d4;
     background: white;
-    color: #047857;
+    color: #be185d;
     padding: 6px 12px;
     border-radius: 999px;
     font-size: 13px;
@@ -63,21 +61,20 @@
     transition: all 0.2s;
   }
   .tab-btn.active {
-    background: #059669;
+    background: #db2777;
     color: white;
-    border-color: #047857;
+    border-color: #be185d;
     transform: scale(1.04);
   }
   .tab-btn.photo-tab {
-    border-color: #93c5fd;
-    color: #1d4ed8;
+    border-color: #67e8f9;
+    color: #0e7490;
   }
   .tab-btn.photo-tab.active {
-    background: #2563eb;
-    border-color: #1e40af;
+    background: #0891b2;
+    border-color: #155e75;
   }
 
-  /* باکس نقاشی و عکس مرجع */
   .canvas-wrapper {
     position: relative;
     width: 96%;
@@ -106,8 +103,8 @@
   }
   .region {
     fill: #ffffff;
-    stroke: #1f2937;
-    stroke-width: 3.8;
+    stroke: #222222;
+    stroke-width: 3.6;
     stroke-linecap: round;
     stroke-linejoin: round;
     cursor: pointer;
@@ -116,8 +113,14 @@
   .region:hover {
     filter: brightness(0.95);
   }
-  .ref-box {
+  .no-fill {
     pointer-events: none;
+  }
+  .ref-box {
+    pointer-events: none !important;
+  }
+  .ref-box * {
+    pointer-events: none !important;
   }
   .pop {
     animation: popAnim 0.2s ease;
@@ -144,14 +147,14 @@
     width: 100%;
   }
   .upload-label {
-    background: #2563eb;
+    background: #0891b2;
     color: white;
     padding: 8px 16px;
     border-radius: 12px;
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 3px 8px rgba(37,99,235,0.3);
+    box-shadow: 0 3px 8px rgba(8,145,178,0.3);
   }
   .upload-label input {
     display: none;
@@ -173,7 +176,6 @@
     cursor: crosshair;
     display: block;
   }
-  /* عکس اصلی در گوشه بالا سمت راست */
   #originalRefBox {
     position: absolute;
     top: 10px;
@@ -220,12 +222,11 @@
     color: #334155;
   }
   .tool-chip.active {
-    background: #dbeafe;
-    border-color: #2563eb;
-    color: #1d4ed8;
+    background: #cffafe;
+    border-color: #0891b2;
+    color: #155e75;
   }
 
-  /* پنل پایین */
   .controls {
     width: 100%;
     max-width: 680px;
@@ -284,14 +285,14 @@
 
 <header>
   <div class="top-bar">
-    <h1>🕌 رنگ‌آمیزی حرم‌های مقدس</h1>
+    <h1>🎨 رنگ‌آمیزی اسلامی ایرانی</h1>
   </div>
   <div class="page-tabs" id="tabsBar">
-    <button class="tab-btn active" onclick="switchTab('ali', this)">🕌 حرم امیرالمؤمنین</button>
-    <button class="tab-btn" onclick="switchTab('hussain', this)">🕌 حرم امام حسین</button>
-    <button class="tab-btn" onclick="switchTab('reza', this)">🕌 حرم امام رضا</button>
-    <button class="tab-btn" onclick="switchTab('kadhim', this)">🕌 حرم کاظمین</button>
-    <button class="tab-btn" onclick="switchTab('samarra', this)">🕌 حرم سامرا</button>
+    <button class="tab-btn active" onclick="switchTab('girlRose', this)">🌹 دخترک و گل محمدی</button>
+    <button class="tab-btn" onclick="switchTab('shrineDoves', this)">🕊️ حرم و کبوترها</button>
+    <button class="tab-btn" onclick="switchTab('prayerRug', this)">🤲 نماز و سجاده</button>
+    <button class="tab-btn" onclick="switchTab('ramadan', this)">🏮 فانوس و سفره افطار</button>
+    <button class="tab-btn" onclick="switchTab('persianGarden', this)">🕌 مسجد و باغ ایرانی</button>
     <button class="tab-btn photo-tab" onclick="switchTab('photo', this)">🖼️ عکس واقعی من</button>
   </div>
 </header>
@@ -302,7 +303,7 @@
   <div class="canvas-container" id="photoModePanel">
     <div class="upload-bar">
       <label class="upload-label">
-        📷 انتخاب عکس واقعی حرم
+        📷 انتخاب عکس واقعی
         <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)">
       </label>
       <div class="photo-tools">
@@ -313,7 +314,6 @@
     </div>
 
     <div class="photo-canvas-box">
-      <!-- عکس اصلی رنگی در گوشه بالا سمت راست -->
       <div id="originalRefBox">
         <img id="originalRefImg" alt="عکس اصلی">
         <span>عکس اصلی (الگو)</span>
@@ -321,7 +321,7 @@
       <canvas id="photoCanvas" width="600" height="420"></canvas>
     </div>
     <div style="font-size:12px; color:#475569; text-align:center;">
-      ابتدا عکس واقعی را انتخاب کنید؛ سپس با انتخاب رنگ پایین و کلیک روی بخش‌های طرح خطی، آن‌ها را مثل عکس اصلی رنگ‌آمیزی کنید.
+      عکس واقعی را انتخاب کنید تا با تمام جزئیات به طرح خطی تبدیل شود و عکس اصلی در گوشه بالا سمت راست به عنوان راهنما بماند.
     </div>
   </div>
 </div>
@@ -336,24 +336,24 @@
 
 <script>
 const COLORS = [
-  { hex: '#fbbf24', name: 'طلایی' },      // رنگ طلایی گنبدها
-  { hex: '#f59e0b', name: 'نارنجی طلایی' },
+  { hex: '#f472b6', name: 'صورتی' },
+  { hex: '#ec4899', name: 'صورتی پررنگ' },
   { hex: '#ef4444', name: 'قرمز' },
+  { hex: '#fbbf24', name: 'طلایی' },
+  { hex: '#fde047', name: 'زرد' },
   { hex: '#22c55e', name: 'سبز' },
-  { hex: '#0d9488', name: 'فیروزه‌ای' },
+  { hex: '#14b8a6', name: 'فیروزه‌ای' },
   { hex: '#38bdf8', name: 'آبی آسمانی' },
-  { hex: '#3b82f6', name: 'آبی' },
   { hex: '#8b5cf6', name: 'بنفش' },
-  { hex: '#ec4899', name: 'صورتی' },
+  { hex: '#fb923c', name: 'نارنجی' },
   { hex: '#a16207', name: 'قهوه‌ای' },
-  { hex: '#e5e7eb', name: 'خاکستری/سنگ' },
   { hex: '#ffffff', name: 'سفید / پاک‌کن' }
 ];
 
-let currentColor = '#fbbf24';
+let currentColor = '#f472b6';
 let soundEnabled = true;
-let currentTab = 'ali';
-let paintMode = 'fill'; // fill یا brush
+let currentTab = 'girlRose';
+let paintMode = 'fill';
 let uploadedImage = null;
 
 const paletteEl = document.getElementById('palette');
@@ -396,232 +396,351 @@ function toggleSound() {
   document.getElementById('soundBtn').innerText = soundEnabled ? '🔊 صدا: روشن' : '🔇 صدا: خاموش';
 }
 
-// ==========================================
-// ۵ طرح برداری از حرم‌های مقدس + راهنمای رنگی گوشه بالا-راست
-// ==========================================
-const SHRINES = {
-  ali: `
+// ===================================================
+// ۵ نقاشی کودکانه با حال‌وهوای اسلامی ایرانی + راهنمای رنگی گوشه بالا-راست
+// ===================================================
+const PAGES = {
+  // ۱. دخترک ۶ ساله با چادر گل‌دار و سبد گل محمدی
+  girlRose: `
   <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
-    <!-- آسمان و ابر -->
-    <path class="region" d="M10 10 L490 10 L490 180 L10 180 Z" />
-    <path class="region" d="M40 75 C35 45, 85 35, 100 60 C120 45, 160 60, 155 85 L35 85 Z" />
+    <!-- پس‌زمینه آسمان و طاق ایرانی -->
+    <path class="region" d="M20 380 L20 120 C20 35, 480 35, 480 120 L480 380 Z" />
+    <!-- حاشیه داخلی طاق -->
+    <path class="region" d="M55 380 L55 140 C55 72, 445 72, 445 140 L445 380 Z" />
+    <!-- خورشید مهربان بالا -->
+    <circle class="region" cx="250" cy="105" r="34" />
 
-    <!-- گنبد طلایی اصلی -->
-    <path class="region" d="M115 175 C115 90, 195 55, 215 55 C235 55, 315 90, 315 175 Z" />
-    <path class="region" d="M110 205 L320 205 L315 175 L115 175 Z" />
-    <path class="region" d="M210 55 L210 22 L220 22 L220 55 Z" />
-    <!-- پرچم روی گنبد -->
-    <path class="region" d="M220 28 L255 35 L220 44 Z" />
+    <!-- بدن و چادر گل‌دار دخترک -->
+    <path class="region" d="M140 375 C115 275, 155 175, 250 175 C345 175, 385 275, 360 375 Z" />
+    <!-- گل‌های روی چادر (قابل رنگ‌آمیزی جداگانه) -->
+    <circle class="region" cx="175" cy="260" r="14" />
+    <circle class="region" cx="155" cy="248" r="10" />
+    <circle class="region" cx="195" cy="248" r="10" />
+    <circle class="region" cx="175" cy="240" r="10" />
+    <circle class="region" cx="175" cy="278" r="10" />
 
-    <!-- مناره طلایی بلند -->
-    <rect class="region" x="335" y="35" width="26" height="150" rx="5" />
-    <polygon class="region" points="330,35 366,35 348,12" />
-    <rect class="region" x="325" y="80" width="46" height="22" rx="4" />
+    <circle class="region" cx="325" cy="285" r="14" />
+    <circle class="region" cx="305" cy="273" r="10" />
+    <circle class="region" cx="345" cy="273" r="10" />
+    <circle class="region" cx="325" cy="265" r="10" />
+    <circle class="region" cx="325" cy="303" r="10" />
 
-    <!-- ایوان بزرگ طلایی و کاشی کاری -->
-    <rect class="region" x="110" y="205" width="280" height="145" rx="6" />
-    <!-- کتیبه سبز بالای ایوان -->
-    <rect class="region" x="145" y="215" width="165" height="36" rx="4" />
-    <!-- قوس بزرگ ایوان -->
-    <path class="region" d="M165 345 L165 285 C165 235, 290 235, 290 285 L290 345 Z" />
-    <!-- درون طلایی ایوان -->
-    <path class="region" d="M185 345 L185 292 C185 260, 270 260, 270 292 L270 345 Z" />
+    <!-- صورت گرد و بامزه دخترک -->
+    <path class="region" d="M195 190 C195 140, 305 140, 305 190 C305 235, 275 250, 250 250 C225 250, 195 235, 195 190 Z" />
+    <!-- لبه روسری دور صورت -->
+    <path class="region" d="M185 188 C195 128, 305 128, 315 188 C322 160, 285 118, 250 118 C215 118, 178 160, 185 188 Z" />
+    <!-- چشم‌های درشت و مژه‌دار -->
+    <ellipse cx="222" cy="192" rx="10" ry="13" fill="#222" class="no-fill"/>
+    <circle cx="225" cy="188" r="4" fill="#fff" class="no-fill"/>
+    <ellipse cx="278" cy="192" rx="10" ry="13" fill="#222" class="no-fill"/>
+    <circle cx="281" cy="188" r="4" fill="#fff" class="no-fill"/>
+    <!-- گونه‌های صورتی -->
+    <circle class="region" cx="202" cy="210" r="9" />
+    <circle class="region" cx="298" cy="210" r="9" />
+    <!-- لبخند -->
+    <path d="M238 215 Q250 228 262 215" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" class="no-fill"/>
 
-    <!-- صحن و دیوارهای کناری -->
-    <rect class="region" x="15" y="255" width="95" height="95" rx="4" />
-    <path class="region" d="M35 345 L35 295 C35 265, 90 265, 90 295 L90 345 Z" />
-    <rect class="region" x="390" y="210" width="95" height="140" rx="4" />
+    <!-- سبد حصیری گل محمدی -->
+    <path class="region" d="M180 300 L320 300 L298 372 C295 382, 205 382, 202 372 Z" />
+    <!-- دستگیره سبد -->
+    <path class="region" d="M200 300 C195 265, 305 265, 300 300 L282 300 C285 282, 215 282, 218 300 Z" />
+    <!-- گل‌های محمدی داخل سبد -->
+    <circle class="region" cx="222" cy="292" r="20" />
+    <circle class="region" cx="250" cy="285" r="22" />
+    <circle class="region" cx="278" cy="292" r="20" />
+    <!-- برگ‌های سبز سبد -->
+    <path class="region" d="M240 265 C235 245, 260 240, 268 262 Z" />
+    <path class="region" d="M198 285 C178 272, 188 255, 208 272 Z" />
 
-    <!-- زمین صحن -->
-    <rect class="region" x="15" y="345" width="470" height="45" rx="6" />
+    <!-- فانوس آویزان کوچک بالا سمت چپ -->
+    <path class="region" d="M95 130 L125 130 L118 165 L102 165 Z" />
+    <path class="region" d="M90 130 L130 130 L110 112 Z" />
 
-    <!-- باکس راهنمای رنگی در گوشه بالا سمت راست -->
-    <g class="ref-box" transform="translate(372, 10)">
-      <rect x="0" y="0" width="118" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
-      <rect x="6" y="6" width="106" height="70" rx="6" fill="#bae6fd"/>
-      <path d="M25 76 C25 40, 55 25, 59 25 C63 25, 93 40, 93 76 Z" fill="#fbbf24" stroke="#222" stroke-width="1.5"/>
-      <rect x="22" y="76" width="74" height="14" fill="#0d9488" stroke="#222" stroke-width="1.5"/>
-      <path d="M40 90 L40 75 C40 60, 78 60, 78 75 L78 90 Z" fill="#f59e0b" stroke="#222" stroke-width="1.5"/>
-      <rect x="96" y="22" width="9" height="48" fill="#fbbf24" stroke="#222" stroke-width="1.2"/>
-      <text x="59" y="91" font-size="9" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
+    <!-- راهنمای رنگی گوشه بالا-راست -->
+    <g class="ref-box" transform="translate(366, 8)">
+      <rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+      <svg x="3" y="3" width="118" height="82" viewBox="0 0 500 400">
+        <rect x="20" y="35" width="460" height="345" rx="30" fill="#dbeafe"/>
+        <circle cx="250" cy="105" r="34" fill="#fde047"/>
+        <path d="M140 375 C115 275, 155 175, 250 175 C345 175, 385 275, 360 375 Z" fill="#fbcfe8" stroke="#222" stroke-width="4"/>
+        <path d="M195 190 C195 140, 305 140, 305 190 C305 235, 275 250, 250 250 C225 250, 195 235, 195 190 Z" fill="#fde68a" stroke="#222" stroke-width="4"/>
+        <path d="M180 300 L320 300 L298 372 C295 382, 205 382, 202 372 Z" fill="#d97706" stroke="#222" stroke-width="4"/>
+        <circle cx="222" cy="292" r="20" fill="#ec4899" stroke="#222" stroke-width="3"/>
+        <circle cx="250" cy="285" r="22" fill="#f43f5e" stroke="#222" stroke-width="3"/>
+        <circle cx="278" cy="292" r="20" fill="#fb7185" stroke="#222" stroke-width="3"/>
+      </svg>
+      <text x="62" y="92" font-size="8.5" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
     </g>
   </svg>`,
 
-  hussain: `
+  // ۲. صحن حرم با گنبد طلایی منحنی و کبوترهای مهربان
+  shrineDoves: `
   <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
-    <!-- آسمان -->
-    <rect class="region" x="10" y="10" width="480" height="170" rx="8" />
-    <path class="region" d="M260 75 C255 48, 300 40, 315 62 C335 48, 370 65, 365 88 L255 88 Z" />
+    <!-- آسمان آبی -->
+    <rect class="region" x="15" y="15" width="470" height="205" rx="18" />
+    <!-- ابرهای پفکی -->
+    <path class="region" d="M45 85 C45 58, 85 50, 102 72 C122 58, 160 72, 155 98 L40 98 Z" />
 
-    <!-- دو مناره بلند طلایی در دو طرف -->
-    <rect class="region" x="75" y="45" width="24" height="175" rx="5" />
-    <polygon class="region" points="70,45 104,45 87,20" />
-    <rect class="region" x="66" y="95" width="42" height="20" rx="4" />
+    <!-- گنبد طلایی پیازی شکل (معماری ایرانی) -->
+    <path class="region" d="M170 190 C160 125, 215 98, 250 58 C285 98, 340 125, 330 190 Z" />
+    <!-- پایه گنبد کاشی‌کاری -->
+    <rect class="region" x="162" y="188" width="176" height="30" rx="6" />
+    <!-- نعل نیزه و پرچم بالای گنبد -->
+    <rect class="region" x="246" y="32" width="8" height="28" rx="3" />
+    <path class="region" d="M254 36 C275 30, 288 42, 254 52 Z" />
 
-    <rect class="region" x="390" y="45" width="24" height="175" rx="5" />
-    <polygon class="region" points="385,45 419,45 402,20" />
-    <rect class="region" x="381" y="95" width="42" height="20" rx="4" />
+    <!-- مناره کاشی‌کاری سمت راست -->
+    <rect class="region" x="360" y="42" width="24" height="175" rx="6" />
+    <path class="region" d="M352 42 C352 18, 392 18, 392 42 Z" />
+    <rect class="region" x="352" y="92" width="40" height="18" rx="5" />
 
-    <!-- گنبد طلایی وسط -->
-    <path class="region" d="M145 215 C145 115, 220 80, 245 80 C270 80, 345 115, 345 215 Z" />
-    <rect class="region" x="140" y="240" width="210" height="30" rx="4" />
-    <rect class="region" x="240" y="55" width="10" height="28" />
-    <path class="region" d="M250 58 L280 66 L250 74 Z" />
+    <!-- ایوان و طاق کاشی‌کاری فیروزه‌ای -->
+    <rect class="region" x="140" y="218" width="220" height="110" rx="8" />
+    <rect class="region" x="162" y="226" width="176" height="28" rx="5" />
+    <path class="region" d="M178 328 L178 282 C178 242, 322 242, 322 282 L322 328 Z" />
+    <path class="region" d="M202 328 L202 290 C202 265, 298 265, 298 290 L298 328 Z" />
 
-    <!-- ایوان و ورودی اصلی -->
-    <rect class="region" x="115" y="270" width="260" height="95" rx="6" />
-    <path class="region" d="M170 365 L170 310 C170 265, 320 265, 320 310 L320 365 Z" />
-    <rect class="region" x="190" y="278" width="110" height="24" rx="4" />
+    <!-- دیوارهای صحن -->
+    <rect class="region" x="15" y="245" width="115" height="83" rx="8" />
+    <rect class="region" x="365" y="215" width="120" height="113" rx="8" />
+    <path class="region" d="M40 328 L40 288 C40 260, 95 260, 95 288 L95 328 Z" />
 
-    <!-- صحن و دیوارها -->
-    <rect class="region" x="15" y="285" width="100" height="80" rx="4" />
-    <rect class="region" x="375" y="285" width="110" height="80" rx="4" />
-    <rect class="region" x="15" y="365" width="470" height="25" rx="5" />
+    <!-- کف صحن و حوض کوچک -->
+    <rect class="region" x="15" y="328" width="470" height="57" rx="12" />
+    <ellipse class="region" cx="250" cy="362" rx="68" ry="16" />
+
+    <!-- کبوتر مهربان سمت چپ -->
+    <path class="region" d="M72 315 C55 315, 50 345, 78 355 C95 362, 118 352, 122 335 C125 318, 105 305, 88 312 Z" />
+    <path class="region" d="M88 312 C85 290, 102 280, 112 296 Z" />
+    <path class="region" d="M62 335 L30 322 L48 350 Z" />
+
+    <!-- کبوتر دوم در حال پرواز بالا سمت چپ -->
+    <path class="region" d="M85 188 C70 172, 92 160, 105 178 C118 172, 135 185, 128 202 C115 215, 85 208, 85 188 Z" />
+    <path class="region" d="M98 182 C112 152, 140 158, 135 188 Z" />
+
+    <!-- دخترک کوچک با چادر صورتی/سفید در صحن -->
+    <path class="region" d="M345 355 C332 300, 355 245, 392 245 C428 245, 452 300, 438 355 Z" />
+    <path class="region" d="M365 272 C365 242, 420 242, 420 272 C420 296, 405 306, 392 306 C380 306, 365 296, 365 272 Z" />
+    <circle cx="382" cy="273" r="4.5" fill="#222" class="no-fill"/>
+    <circle cx="403" cy="273" r="4.5" fill="#222" class="no-fill"/>
 
     <!-- راهنمای رنگی گوشه بالا-راست -->
-    <g class="ref-box" transform="translate(372, 10)">
-      <rect x="0" y="0" width="118" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
-      <rect x="6" y="6" width="106" height="68" rx="6" fill="#bae6fd"/>
-      <rect x="20" y="18" width="7" height="45" fill="#fbbf24" stroke="#222" stroke-width="1"/>
-      <rect x="92" y="18" width="7" height="45" fill="#fbbf24" stroke="#222" stroke-width="1"/>
-      <path d="M38 64 C38 34, 56 28, 59 28 C62 28, 80 34, 80 64 Z" fill="#fbbf24" stroke="#222" stroke-width="1.3"/>
-      <rect x="32" y="64" width="54" height="16" fill="#0d9488" stroke="#222" stroke-width="1.3"/>
-      <text x="59" y="91" font-size="9" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
+    <g class="ref-box" transform="translate(366, 8)">
+      <rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+      <svg x="3" y="3" width="118" height="82" viewBox="0 0 500 400">
+        <rect x="15" y="15" width="470" height="205" rx="18" fill="#bae6fd"/>
+        <path d="M170 190 C160 125, 215 98, 250 58 C285 98, 340 125, 330 190 Z" fill="#fbbf24" stroke="#222" stroke-width="4"/>
+        <rect x="162" y="188" width="176" height="30" rx="6" fill="#14b8a6" stroke="#222" stroke-width="4"/>
+        <rect x="140" y="218" width="220" height="110" rx="8" fill="#0d9488" stroke="#222" stroke-width="4"/>
+        <path d="M178 328 L178 282 C178 242, 322 242, 322 282 L322 328 Z" fill="#fde047" stroke="#222" stroke-width="4"/>
+        <rect x="15" y="328" width="470" height="57" rx="12" fill="#e2e8f0" stroke="#222" stroke-width="4"/>
+        <ellipse cx="250" cy="362" rx="68" ry="16" fill="#38bdf8" stroke="#222" stroke-width="3"/>
+        <path d="M345 355 C332 300, 355 245, 392 245 C428 245, 452 300, 438 355 Z" fill="#fbcfe8" stroke="#222" stroke-width="4"/>
+        <path d="M72 315 C55 315, 50 345, 78 355 C95 362, 118 352, 122 335 C125 318, 105 305, 88 312 Z" fill="#ffffff" stroke="#222" stroke-width="3.5"/>
+      </svg>
+      <text x="62" y="92" font-size="8.5" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
     </g>
   </svg>`,
 
-  reza: `
+  // ۳. دخترک در حال نماز و دعا روی سجاده گل‌دار
+  prayerRug: `
   <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
-    <!-- آسمان و ابرهای زیبا (مثل عکس اول) -->
-    <rect class="region" x="10" y="10" width="480" height="190" rx="8" />
-    <path class="region" d="M35 95 C30 60, 80 50, 95 72 C115 55, 155 70, 150 98 L30 98 Z" />
+    <!-- پس‌زمینه محراب مسجد -->
+    <path class="region" d="M25 380 L25 150 C25 55, 475 55, 475 150 L475 380 Z" />
+    <path class="region" d="M65 380 L65 170 C65 95, 435 95, 435 170 L435 380 Z" />
 
-    <!-- گنبد طلایی اصلی سمت چپ -->
-    <path class="region" d="M75 220 C75 130, 150 100, 175 100 C200 100, 275 130, 275 220 Z" />
-    <rect class="region" x="70" y="245" width="210" height="35" rx="4" />
-    <rect class="region" x="170" y="72" width="10" height="30" />
-    <path class="region" d="M180 76 L210 85 L180 94 Z" />
+    <!-- هلال ماه و ستاره‌های بالای محراب -->
+    <path class="region" d="M225 62 C205 62, 192 80, 192 98 C192 118, 208 132, 230 132 C212 124, 204 112, 204 98 C204 82, 212 70, 225 62 Z" />
+    <circle class="region" cx="290" cy="78" r="11" />
+    <circle class="region" cx="152" cy="92" r="9" />
 
-    <!-- مناره طلایی مرتفع سمت راست -->
-    <rect class="region" x="285" y="35" width="28" height="165" rx="5" />
-    <polygon class="region" points="280,35 318,35 299,10" />
-    <rect class="region" x="274" y="85" width="50" height="24" rx="4" />
+    <!-- سجاده گل‌دار ایرانی -->
+    <path class="region" d="M115 378 L155 215 L345 215 L385 378 Z" />
+    <!-- قاب داخلی سجاده -->
+    <path class="region" d="M145 365 L176 232 L324 232 L355 365 Z" />
+    <!-- نقش محراب وسط سجاده -->
+    <path class="region" d="M185 355 L185 285 C185 245, 315 245, 315 285 L315 355 Z" />
 
-    <!-- ایوان بزرگ با کتیبه سبز (مثل عکس اول) -->
-    <rect class="region" x="145" y="225" width="220" height="130" rx="6" />
-    <rect class="region" x="165" y="235" width="175" height="36" rx="4" />
-    <path class="region" d="M185 355 L185 305 C185 250, 320 250, 320 305 L320 355 Z" />
-    <path class="region" d="M205 355 L205 312 C205 275, 300 275, 300 312 L300 355 Z" />
+    <!-- دخترک با چادر نماز گل‌دار -->
+    <path class="region" d="M180 325 C170 235, 205 145, 250 145 C295 145, 330 235, 320 325 Z" />
+    <!-- چادر نماز روی سر -->
+    <path class="region" d="M188 230 C195 135, 305 135, 312 230 C318 185, 290 125, 250 125 C210 125, 182 185, 188 230 Z" />
 
-    <!-- گنبد کوچک صحن (سقاخانه) -->
-    <path class="region" d="M205 355 C205 325, 245 315, 255 315 C265 315, 305 325, 305 355 Z" />
+    <!-- صورت دخترک -->
+    <ellipse class="region" cx="250" cy="192" rx="44" ry="48" />
+    <!-- چشم‌های بسته و آرام در حال دعا -->
+    <path d="M220 192 Q230 200 240 192" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" class="no-fill"/>
+    <path d="M260 192 Q270 200 280 192" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" class="no-fill"/>
+    <!-- گونه‌ها و لبخند -->
+    <circle class="region" cx="215" cy="208" r="8" />
+    <circle class="region" cx="285" cy="208" r="8" />
+    <path d="M242 212 Q250 220 258 212" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" class="no-fill"/>
 
-    <!-- دیوارهای کاشی کاری و صحن -->
-    <rect class="region" x="15" y="280" width="130" height="75" rx="4" />
-    <rect class="region" x="365" y="220" width="120" height="135" rx="4" />
-    <rect class="region" x="15" y="355" width="470" height="35" rx="5" />
+    <!-- دست‌های کوچک رو به آسمان (قنوت) -->
+    <path class="region" d="M182 238 C160 222, 152 242, 170 260 C182 272, 198 265, 198 250 Z" />
+    <path class="region" d="M318 238 C340 222, 348 242, 330 260 C318 272, 302 265, 302 250 Z" />
+
+    <!-- مهر نماز روی سجاده -->
+    <ellipse class="region" cx="250" cy="312" rx="24" ry="15" />
+
+    <!-- گل‌های تزئینی گوشه سجاده -->
+    <circle class="region" cx="170" cy="345" r="12" />
+    <circle class="region" cx="330" cy="345" r="12" />
+
+    <!-- فانوس کوچک کنار محراب -->
+    <path class="region" d="M108 180 L136 180 L128 220 L116 220 Z" />
+    <path class="region" d="M104 180 L140 180 L122 160 Z" />
 
     <!-- راهنمای رنگی گوشه بالا-راست -->
-    <g class="ref-box" transform="translate(372, 10)">
-      <rect x="0" y="0" width="118" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
-      <rect x="6" y="6" width="106" height="68" rx="6" fill="#bae6fd"/>
-      <path d="M18 56 C18 30, 42 22, 46 22 C50 22, 74 30, 74 56 Z" fill="#fbbf24" stroke="#222" stroke-width="1.2"/>
-      <rect x="76" y="16" width="9" height="42" fill="#fbbf24" stroke="#222" stroke-width="1.2"/>
-      <rect x="52" y="56" width="44" height="14" fill="#0d9488" stroke="#222" stroke-width="1.2"/>
-      <path d="M64 70 L64 58 C64 50, 86 50, 86 58 L86 70 Z" fill="#f59e0b" stroke="#222" stroke-width="1"/>
-      <text x="59" y="91" font-size="9" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
+    <g class="ref-box" transform="translate(366, 8)">
+      <rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+      <svg x="3" y="3" width="118" height="82" viewBox="0 0 500 400">
+        <rect x="25" y="25" width="450" height="355" rx="25" fill="#e0f2fe"/>
+        <path d="M115 378 L155 215 L345 215 L385 378 Z" fill="#f472b6" stroke="#222" stroke-width="4"/>
+        <path d="M145 365 L176 232 L324 232 L355 365 Z" fill="#fde047" stroke="#222" stroke-width="3.5"/>
+        <path d="M185 355 L185 285 C185 245, 315 245, 315 285 L315 355 Z" fill="#a855f7" stroke="#222" stroke-width="3.5"/>
+        <path d="M180 325 C170 235, 205 145, 250 145 C295 145, 330 235, 320 325 Z" fill="#fef3c7" stroke="#222" stroke-width="4"/>
+        <ellipse cx="250" cy="192" rx="44" ry="48" fill="#fde68a" stroke="#222" stroke-width="4"/>
+        <ellipse cx="250" cy="312" rx="24" ry="15" fill="#d97706" stroke="#222" stroke-width="3"/>
+      </svg>
+      <text x="62" y="92" font-size="8.5" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
     </g>
   </svg>`,
 
-  kadhim: `
+  // ۴. فانوس‌های ماه رمضان و سفره افطار (سماور، خرما، چای)
+  ramadan: `
   <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
-    <!-- آسمان و خورشید درخشان (الهام از عکس دوم) -->
-    <rect class="region" x="10" y="10" width="480" height="180" rx="8" />
-    <circle class="region" cx="245" cy="105" r="42" />
+    <!-- آسمان شب‌رنگ / پس‌زمینه جشن -->
+    <rect class="region" x="15" y="15" width="470" height="370" rx="24" />
 
-    <!-- دو گنبد طلایی در کنار هم -->
-    <path class="region" d="M115 200 C115 125, 175 100, 195 100 C215 100, 275 125, 275 200 Z" />
-    <rect class="region" x="110" y="200" width="170" height="28" rx="4" />
-    <rect class="region" x="190" y="76" width="10" height="26" />
+    <!-- هلال ماه مهربان با کلاهک و ستاره‌ها -->
+    <path class="region" d="M250 150 C195 150, 160 115, 175 70 C185 40, 225 30, 250 48 C215 55, 200 85, 208 112 C215 135, 230 145, 250 150 Z" />
+    <circle class="region" cx="325" cy="75" r="16" />
+    <circle class="region" cx="140" cy="95" r="12" />
+    <circle class="region" cx="395" cy="140" r="14" />
 
-    <path class="region" d="M255 200 C255 125, 315 100, 335 100 C355 100, 415 125, 415 200 Z" />
-    <rect class="region" x="250" y="200" width="170" height="28" rx="4" />
-    <rect class="region" x="330" y="76" width="10" height="26" />
+    <!-- فانوس اول (سمت چپ بالا) -->
+    <path class="region" d="M78 55 L132 55 L122 105 L88 105 Z" />
+    <path class="region" d="M70 55 L140 55 L105 30 Z" />
+    <path class="region" d="M92 105 L118 105 L105 125 Z" />
 
-    <!-- دو مناره بلند طلایی -->
-    <rect class="region" x="75" y="45" width="24" height="195" rx="5" />
-    <rect class="region" x="66" y="90" width="42" height="20" rx="4" />
-    <polygon class="region" points="70,45 104,45 87,20" />
+    <!-- فانوس دوم (سمت راست بالا) -->
+    <path class="region" d="M355 185 L405 185 L396 232 L364 232 Z" />
+    <path class="region" d="M348 185 L412 185 L380 162 Z" />
 
-    <rect class="region" x="435" y="55" width="22" height="185" rx="5" />
-    <rect class="region" x="427" y="98" width="38" height="18" rx="4" />
-    <polygon class="region" points="431,55 461,55 446,32" />
+    <!-- میز / سفره افطار -->
+    <path class="region" d="M45 335 L455 335 L430 382 L70 382 Z" />
 
-    <!-- رواق و ستون‌های صحن -->
-    <rect class="region" x="95" y="228" width="330" height="80" rx="6" />
-    <path class="region" d="M180 308 L180 258 C180 225, 330 225, 330 258 L330 308 Z" />
-    <rect class="region" x="205" y="235" width="100" height="26" rx="4" />
+    <!-- سماور ایرانی روی سفره (سمت چپ) -->
+    <path class="region" d="M105 325 L185 325 L172 235 L118 235 Z" />
+    <!-- قوری روی سماور -->
+    <path class="region" d="M115 235 C115 205, 175 205, 175 235 Z" />
+    <circle class="region" cx="145" cy="198" r="10" />
+    <!-- شیر سماور -->
+    <path class="region" d="M112 275 L82 275 L82 292 L112 292 Z" />
 
-    <!-- چترهای صحن (سایبان‌ها) -->
-    <path class="region" d="M40 260 L75 235 L110 260 Z" />
-    <rect class="region" x="73" y="260" width="5" height="65" />
-    <path class="region" d="M115 285 L145 260 L175 285 Z" />
-    <rect class="region" x="143" y="285" width="5" height="55" />
+    <!-- کاسه خرما (وسط) -->
+    <path class="region" d="M215 335 L315 335 C308 365, 222 365, 215 335 Z" />
+    <circle class="region" cx="240" cy="326" r="14" />
+    <circle class="region" cx="266" cy="322" r="15" />
+    <circle class="region" cx="292" cy="327" r="14" />
 
-    <!-- صحن و فرش‌ها -->
-    <rect class="region" x="15" y="308" width="470" height="80" rx="6" />
+    <!-- استکان چای و نعلبکی (سمت راست) -->
+    <ellipse class="region" cx="375" cy="336" rx="44" ry="12" />
+    <path class="region" d="M348 335 L352 285 L398 285 L402 335 Z" />
+    <!-- بخار چای -->
+    <path d="M365 268 Q375 252 365 238" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" class="no-fill"/>
+    <path d="M385 268 Q395 252 385 238" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" class="no-fill"/>
+
+    <!-- دخترک کوچک با مقنعه گل‌دار کنار سفره -->
+    <path class="region" d="M335 282 C332 235, 355 200, 385 200 C415 200, 438 235, 435 282 Z" />
+    <ellipse class="region" cx="385" cy="225" rx="26" ry="28" />
+    <circle cx="376" cy="224" r="4" fill="#222" class="no-fill"/>
+    <circle cx="394" cy="224" r="4" fill="#222" class="no-fill"/>
+    <path d="M379 236 Q385 242 391 236" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" class="no-fill"/>
 
     <!-- راهنمای رنگی گوشه بالا-راست -->
-    <g class="ref-box" transform="translate(372, 10)">
-      <rect x="0" y="0" width="118" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
-      <rect x="6" y="6" width="106" height="68" rx="6" fill="#fef3c7"/>
-      <path d="M14 55 C14 30, 36 22, 40 22 C44 22, 66 30, 66 55 Z" fill="#fbbf24" stroke="#222" stroke-width="1.2"/>
-      <path d="M52 55 C52 30, 74 22, 78 22 C82 22, 104 30, 104 55 Z" fill="#fbbf24" stroke="#222" stroke-width="1.2"/>
-      <rect x="8" y="20" width="7" height="45" fill="#fbbf24" stroke="#222" stroke-width="1"/>
-      <text x="59" y="91" font-size="9" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
+    <g class="ref-box" transform="translate(366, 8)">
+      <rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+      <svg x="3" y="3" width="118" height="82" viewBox="0 0 500 400">
+        <rect x="15" y="15" width="470" height="370" rx="24" fill="#312e81"/>
+        <path d="M250 150 C195 150, 160 115, 175 70 C185 40, 225 30, 250 48 C215 55, 200 85, 208 112 C215 135, 230 145, 250 150 Z" fill="#fde047" stroke="#222" stroke-width="4"/>
+        <path d="M78 55 L132 55 L122 105 L88 105 Z" fill="#f59e0b" stroke="#222" stroke-width="3.5"/>
+        <path d="M355 185 L405 185 L396 232 L364 232 Z" fill="#ef4444" stroke="#222" stroke-width="3.5"/>
+        <path d="M45 335 L455 335 L430 382 L70 382 Z" fill="#fbcfe8" stroke="#222" stroke-width="4"/>
+        <path d="M105 325 L185 325 L172 235 L118 235 Z" fill="#fbbf24" stroke="#222" stroke-width="4"/>
+        <path d="M215 335 L315 335 C308 365, 222 365, 215 335 Z" fill="#38bdf8" stroke="#222" stroke-width="3.5"/>
+        <circle cx="266" cy="322" r="15" fill="#92400e" stroke="#222" stroke-width="3"/>
+      </svg>
+      <text x="62" y="92" font-size="8.5" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
     </g>
   </svg>`,
 
-  samarra: `
+  // ۵. مسجد کاشی‌کاری فیروزه‌ای و باغ ایرانی (سرو، حوض و گل‌ها)
+  persianGarden: `
   <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
-    <!-- آسمان -->
-    <rect class="region" x="10" y="10" width="480" height="185" rx="8" />
+    <!-- آسمان و خورشید -->
+    <rect class="region" x="15" y="15" width="470" height="210" rx="20" />
+    <circle class="region" cx="85" cy="78" r="34" />
 
-    <!-- مناره مارپیچی معروف ملویه در پس‌زمینه -->
-    <path class="region" d="M75 175 L135 175 L125 45 L85 45 Z" />
-    <ellipse class="region" cx="105" cy="120" rx="34" ry="9" />
-    <ellipse class="region" cx="105" cy="85" rx="28" ry="8" />
-    <ellipse class="region" cx="105" cy="50" rx="22" ry="7" />
-    <rect class="region" x="98" y="18" width="14" height="25" rx="3" />
+    <!-- گنبد فیروزه‌ای و طلایی مسجد -->
+    <path class="region" d="M170 180 C162 122, 212 98, 245 60 C278 98, 328 122, 320 180 Z" />
+    <rect class="region" x="162" y="178" width="166" height="28" rx="6" />
+    <rect class="region" x="241" y="35" width="8" height="26" rx="3" />
 
-    <!-- گنبد طلایی بزرگ اصلی (سرداب) -->
-    <path class="region" d="M150 195 C150 105, 230 72, 260 72 C290 72, 370 105, 370 195 Z" />
-    <rect class="region" x="145" y="195" width="230" height="30" rx="4" />
-    <rect class="region" x="255" y="45" width="10" height="30" />
+    <!-- مناره‌های دو طرف -->
+    <rect class="region" x="115" y="70" width="22" height="145" rx="5" />
+    <path class="region" d="M108 70 C108 45, 144 45, 144 70 Z" />
+    <rect class="region" x="108" y="112" width="36" height="16" rx="4" />
 
-    <!-- گنبد طلایی دوم عسکریین -->
-    <path class="region" d="M330 205 C330 145, 385 125, 405 125 C425 125, 475 145, 475 205 Z" />
-    <rect class="region" x="325" y="205" width="150" height="25" rx="4" />
+    <rect class="region" x="353" y="70" width="22" height="145" rx="5" />
+    <path class="region" d="M346 70 C346 45, 382 45, 382 70 Z" />
+    <rect class="region" x="346" y="112" width="36" height="16" rx="4" />
 
-    <!-- ایوان بزرگ کاشی‌کاری فیروزه‌ای -->
-    <rect class="region" x="120" y="225" width="260" height="125" rx="6" />
-    <rect class="region" x="145" y="235" width="210" height="34" rx="4" />
-    <path class="region" d="M165 350 L165 300 C165 250, 335 250, 335 300 L335 350 Z" />
-    <path class="region" d="M188 350 L188 306 C188 272, 312 272, 312 306 L312 350 Z" />
+    <!-- بنای مسجد و ایوان کاشی‌کاری -->
+    <rect class="region" x="130" y="206" width="230" height="105" rx="10" />
+    <path class="region" d="M175 311 L175 265 C175 222, 315 222, 315 265 L315 311 Z" />
+    <path class="region" d="M200 311 L200 275 C200 250, 290 250, 290 275 L290 311 Z" />
 
-    <!-- صحن و حیاط -->
-    <rect class="region" x="15" y="295" width="105" height="55" rx="4" />
-    <rect class="region" x="380" y="230" width="105" height="120" rx="4" />
-    <rect class="region" x="15" y="350" width="470" height="40" rx="6" />
+    <!-- باغ و چمن ایرانی -->
+    <path class="region" d="M15 305 L485 305 L485 385 L15 385 Z" />
+
+    <!-- حوض فیروزه‌ای ایرانی در جلوی باغ -->
+    <ellipse class="region" cx="250" cy="358" rx="76" ry="22" />
+    <ellipse class="region" cx="250" cy="358" rx="48" ry="12" />
+
+    <!-- درخت سرو ایرانی سمت چپ -->
+    <path class="region" d="M78 320 C52 265, 68 205, 88 175 C108 205, 124 265, 98 320 Z" />
+    <rect class="region" x="83" y="318" width="10" height="35" rx="3" />
+
+    <!-- درخت سرو کوچک‌تر سمت راست -->
+    <path class="region" d="M418 325 C398 280, 412 232, 428 208 C444 232, 458 280, 438 325 Z" />
+    <rect class="region" x="424" y="324" width="8" height="28" rx="3" />
+
+    <!-- گل‌های شاد باغچه -->
+    <circle class="region" cx="150" cy="345" r="12" />
+    <circle class="region" cx="182" cy="360" r="11" />
+    <circle class="region" cx="342" cy="358" r="12" />
+    <circle class="region" cx="368" cy="342" r="11" />
+
+    <!-- فانوس آویزان از ایوان -->
+    <path class="region" d="M245 238 L265 238 L260 262 L250 262 Z" />
 
     <!-- راهنمای رنگی گوشه بالا-راست -->
-    <g class="ref-box" transform="translate(372, 10)">
-      <rect x="0" y="0" width="118" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
-      <rect x="6" y="6" width="106" height="68" rx="6" fill="#bae6fd"/>
-      <path d="M30 62 C30 32, 55 24, 59 24 C63 24, 88 32, 88 62 Z" fill="#fbbf24" stroke="#222" stroke-width="1.3"/>
-      <rect x="34" y="62" width="50" height="14" fill="#0d9488" stroke="#222" stroke-width="1.2"/>
-      <path d="M12 64 L22 64 L20 22 L14 22 Z" fill="#e5e7eb" stroke="#222" stroke-width="1"/>
-      <text x="59" y="91" font-size="9" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
+    <g class="ref-box" transform="translate(366, 8)">
+      <rect x="0" y="0" width="124" height="96" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+      <svg x="3" y="3" width="118" height="82" viewBox="0 0 500 400">
+        <rect x="15" y="15" width="470" height="210" rx="20" fill="#bae6fd"/>
+        <circle cx="85" cy="78" r="34" fill="#fde047"/>
+        <path d="M170 180 C162 122, 212 98, 245 60 C278 98, 328 122, 320 180 Z" fill="#2dd4bf" stroke="#222" stroke-width="4"/>
+        <rect x="130" y="206" width="230" height="105" rx="10" fill="#fbbf24" stroke="#222" stroke-width="4"/>
+        <path d="M175 311 L175 265 C175 222, 315 222, 315 265 L315 311 Z" fill="#0d9488" stroke="#222" stroke-width="3.5"/>
+        <rect x="15" y="305" width="470" height="80" fill="#86efac" stroke="#222" stroke-width="4"/>
+        <ellipse cx="250" cy="358" rx="76" ry="22" fill="#38bdf8" stroke="#222" stroke-width="4"/>
+        <path d="M78 320 C52 265, 68 205, 88 175 C108 205, 124 265, 98 320 Z" fill="#15803d" stroke="#222" stroke-width="4"/>
+        <path d="M418 325 C398 280, 412 232, 428 208 C444 232, 458 280, 438 325 Z" fill="#15803d" stroke="#222" stroke-width="4"/>
+      </svg>
+      <text x="62" y="92" font-size="8.5" text-anchor="middle" fill="#92400e" font-weight="bold">راهنمای رنگ</text>
     </g>
   </svg>`
 };
@@ -630,7 +749,7 @@ function renderVectorTab(tabKey) {
   const box = document.getElementById('vectorBox');
   box.style.display = 'flex';
   document.getElementById('photoModePanel').style.display = 'none';
-  box.innerHTML = SHRINES[tabKey];
+  box.innerHTML = PAGES[tabKey];
   bindSvgRegions(box);
   playTone(560);
 }
@@ -662,9 +781,9 @@ function switchTab(tabKey, btnEl) {
   }
 }
 
-// ==========================================
-// موتور تبدیل عکس واقعی به طرح خطی + عکس اصلی گوشه بالا-راست + رنگ‌آمیزی سطلی
-// ==========================================
+// ===================================================
+// بخش عکس واقعی (حفظ شده با تمام امکانات)
+// ===================================================
 const photoCanvas = document.getElementById('photoCanvas');
 const ctx = photoCanvas.getContext('2d', { willReadFrequently: true });
 const refBox = document.getElementById('originalRefBox');
@@ -705,7 +824,6 @@ function convertPhotoToLineArt(img) {
   const imgData = ctx.getImageData(0, 0, w, h);
   const src = imgData.data;
 
-  // تبدیل به خاکستری
   const gray = new Float32Array(w * h);
   for (let i = 0; i < w * h; i++) {
     const r = src[i * 4];
@@ -714,14 +832,12 @@ function convertPhotoToLineArt(img) {
     gray[i] = 0.299 * r + 0.587 * g + 0.114 * b;
   }
 
-  // محاسبه میانگین محلی برای حذف سایه‌های شدید نور خورشید
   const localAvg = boxBlur(gray, w, h, 9);
   const out = ctx.createImageData(w, h);
 
   for (let y = 1; y < h - 1; y++) {
     for (let x = 1; x < w - 1; x++) {
       const idx = y * w + x;
-      // گرادیان سوبل
       const gx =
         -gray[(y - 1) * w + (x - 1)] + gray[(y - 1) * w + (x + 1)] +
         -2 * gray[y * w + (x - 1)] + 2 * gray[y * w + (x + 1)] +
@@ -730,12 +846,9 @@ function convertPhotoToLineArt(img) {
         -gray[(y - 1) * w + (x - 1)] - 2 * gray[(y - 1) * w + x] - gray[(y - 1) * w + (x + 1)] +
         gray[(y + 1) * w + (x - 1)] + 2 * gray[(y + 1) * w + x] + gray[(y + 1) * w + (x + 1)];
       const grad = Math.hypot(gx, gy);
-
-      // اختلاف با میانگین محلی برای استخراج جزئیات معماری
       const diff = localAvg[idx] - gray[idx];
 
       const isEdge = grad > 115 || diff > 24;
-
       const p = idx * 4;
       if (isEdge) {
         out.data[p] = 25;
@@ -793,7 +906,6 @@ function hexToRgb(hex) {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-// رنگ‌آمیزی سطلی یا قلم‌مو روی کانواس عکس
 let isBrushing = false;
 photoCanvas.addEventListener('pointerdown', (e) => {
   if (!lineArtImageData && !uploadedImage) return;
@@ -820,7 +932,6 @@ photoCanvas.addEventListener('pointermove', (e) => {
 window.addEventListener('pointerup', () => { isBrushing = false; });
 
 function paintBrush(cx, cy, hex) {
-  const [r, g, b] = hexToRgb(hex);
   const w = photoCanvas.width;
   const h = photoCanvas.height;
   const radius = 10;
@@ -829,8 +940,6 @@ function paintBrush(cx, cy, hex) {
       if (dx * dx + dy * dy > radius * radius) continue;
       const x = cx + dx, y = cy + dy;
       if (x < 0 || x >= w || y < 0 || y >= h) continue;
-      const idx = (y * w + x) * 4;
-      // خطوط مشکی را خراب نکن
       if (ctx.getImageData(x, y, 1, 1).data[0] > 80) {
         ctx.fillStyle = hex;
         ctx.fillRect(x, y, 1, 1);
@@ -848,7 +957,6 @@ function floodFill(startX, startY, hex) {
   const data = imgData.data;
   const startIdx = (startY * w + startX) * 4;
 
-  // اگر روی خط مشکی کلیک شد، کاری نکن
   if (data[startIdx] < 90 && data[startIdx + 1] < 90 && data[startIdx + 2] < 90) return;
 
   const targetR = data[startIdx];
@@ -869,8 +977,6 @@ function floodFill(startX, startY, hex) {
 
     const i = p * 4;
     const cr = data[i], cg = data[i + 1], cb = data[i + 2];
-
-    // خطوط تیره را رد نکن
     if (cr < 85 && cg < 85 && cb < 85) continue;
 
     if (
@@ -905,8 +1011,7 @@ function clearCurrent() {
   }
 }
 
-// شروع اولیه با حرم امیرالمؤمنین
-renderVectorTab('ali');
+renderVectorTab('girlRose');
 </script>
 </body>
 </html>
